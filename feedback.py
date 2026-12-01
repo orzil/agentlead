@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import datetime, timezone
 
 import config
@@ -35,6 +36,7 @@ VERDICTS = {
     "closed":   ("bad", "gate_closed"),
     "spam":     ("bad", "gate_spam"),
     "seeker":   ("bad", "gate_seeker"),
+    "promo":    ("bad", "gate_promo"),
     "lowpay":   ("bad", "gate_lowbudget"),
     "crowded":  ("bad", "gate_crowded"),
     "offtopic": ("bad", "gate_offtopic"),
@@ -95,8 +97,48 @@ def _apply(conn, lead_id: int, word: str) -> str:
     return f"lead {lead_id} marked {word}"
 
 
+def _tg(method: str, **body) -> None:
+    import httpx
+    try:
+        httpx.post(f"https://api.telegram.org/bot{config.TELEGRAM_BOT_TOKEN}/{method}",
+                   json=body, timeout=15)
+    except Exception as e:
+        log.info("telegram %s failed: %s", method, str(e)[:90])
+
+
+def _on_button(conn, cq: dict) -> str | None:
+    """A tap on a verdict button under a push: "v:<word>:<url_hash prefix>".
+    Answers the tap and leaves only the chosen verdict under the message."""
+    data = cq.get("data") or ""
+    parts = data.split(":")
+    word = parts[1] if len(parts) == 3 and parts[0] == "v" else ""
+    note = "?"
+    if word in VERDICTS and re.fullmatch(r"[0-9a-f]{8,64}", parts[2]):
+        row = conn.execute("SELECT id FROM leads WHERE url_hash LIKE ? LIMIT 1",
+                           (parts[2] + "%",)).fetchone()
+        if row:
+            log.info("%s", _apply(conn, row["id"], word))
+            note = f"marked {word}"
+        else:
+            note = "lead not in this DB yet - try again after the next sync"
+            word = ""
+    _tg("answerCallbackQuery", callback_query_id=cq.get("id"), text=note)
+    msg = cq.get("message") or {}
+    if word and msg.get("message_id"):
+        _tg("editMessageReplyMarkup", chat_id=msg.get("chat", {}).get("id"),
+            message_id=msg["message_id"],
+            reply_markup={"inline_keyboard": [[{"text": f"✓ {word}", "callback_data": data}]]})
+    return word or None
+
+
 def poll(conn) -> dict:
-    """Read replies since the last offset and act on them."""
+    """Read replies and button taps since the last offset and act on them.
+
+    Runs in the HOME loop (reddit_loop.pyw). Telegram hands each update to one
+    poller only, and until 2026-12-01 that was the cloud pass, whose DB does not
+    know the messages the home machine pushed (WhatsApp, Reddit, the Facebook
+    bell) - every verdict Or sent was consumed there and dropped. leadagent.yml
+    now skips this job while the home heartbeat is fresh."""
     import httpx
 
     if not config.TELEGRAM_BOT_TOKEN:
@@ -105,7 +147,8 @@ def poll(conn) -> dict:
     try:
         r = httpx.get(
             f"https://api.telegram.org/bot{config.TELEGRAM_BOT_TOKEN}/getUpdates",
-            params={"offset": offset + 1, "timeout": 0, "allowed_updates": '["message"]'},
+            params={"offset": offset + 1, "timeout": 0,
+                    "allowed_updates": '["message","callback_query"]'},
             timeout=25)
         r.raise_for_status()
         updates = r.json().get("result", [])
@@ -116,6 +159,11 @@ def poll(conn) -> dict:
     counts: dict[str, int] = {}
     for u in updates:
         offset = max(offset, u.get("update_id", 0))
+        if u.get("callback_query"):
+            word = _on_button(conn, u["callback_query"])
+            if word:
+                counts[word] = counts.get(word, 0) + 1
+            continue
         msg = u.get("message") or {}
         word = (msg.get("text") or "").strip().lower().split()[:1]
         word = word[0] if word else ""

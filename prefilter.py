@@ -9,6 +9,7 @@ classify() returns a reason string:
   gate_seeker      -> a job-SEEKER post (someone offering themselves)
   gate_community   -> unpaid volunteer / data-collection / survey ask
   gate_noise       -> admin/welcome post, course/workshop/event ad
+  gate_promo       -> a product launch / beta / "we built" showcase
   gate_full_time   -> full-time-only role, no freelance/contract signal
   gate_location    -> locked to another country/region (US-only, etc.); the
                       engineer is in Israel (remote or IL only)
@@ -95,8 +96,12 @@ def classify(lead: Lead) -> str:
         return "gate_seeker"
     if config.COMMUNITY_RE.search(text):
         return "gate_community"
-    if config.NOISE_RE.search(text):
+    if config.NOISE_RE.search(config.NEGATED_NOISE_RE.sub(" ", text)):
         return "gate_noise"
+    # a product launch / showcase, unless it also asks for a person or names money
+    if config.PROMO_RE.search(text) and not config.CLIENT_ASK_RE.search(text) \
+            and not config.PROMO_PAY_RE.search(text):
+        return "gate_promo"
 
     # Locked to another country/region with no Israel/worldwide/remote-anywhere
     # option -> the engineer (Israel-based) can't take it.

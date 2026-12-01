@@ -263,7 +263,137 @@ CASES = [
     ("$50/hour is fine", "r/forhire",
      "Looking for a computer vision engineer for an OCR pipeline. Rate is $50/hour, "
      "remote, ongoing contract work.", NOW, "pass"),
+    # 2026-11-24: two Claude-group asks Or wanted within a minute (paraphrased - the
+    # repo is public). "not a course" killed the second one as a course ad.
+    ("he: private Claude lessons (typo)", "facebook/קלוד",
+     "מחפשת מןרה פרטי לכמה שיעןרי קלוד לדברים ספציפיים לעסק שלי. כדי לחסוך זמן", NOW, "pass"),
+    ("he: Claude setup, not a course", "facebook/קלוד",
+     "היי לכולם, אני מחפש איש מקצוע שמתמחה בClaude שיעזור לי בבנייה והטמעה בעסק, "
+     "לא קורס אינטרנטי ולא סילבוס מאפס. אוטומציות וזרימות עבודה, ליווי 1 על 1, "
+     "שקיפות לגבי מחיר. מוזמנים להגיב ואכתוב בפרטי", NOW, "pass"),
+    ("he: bell snippet, Claude expert", "facebook/קלוד",
+     "היי לכולם, אני מחפש איש מקצוע שמתמחה בClaude ויוכל...", NOW, "pass"),
+    ("he: a real course ad is still noise", "facebook/קלוד",
+     "קורס Claude למתחילים לבעלי עסקים - 6 מפגשים בזום, הרשמה בקישור", NOW, "gate_noise"),
+    # 2026-12-01 audit of 30 days of pushes (paraphrased - the repo is public)
+    ("seeker: 'Available for small ...' title", "r/PythonJobs",
+     "Available for small Python, Excel & PDF automation\n\nI am taking up a few short-term "
+     "freelance assignments and can help with PDF tables to Excel, data cleaning and API "
+     "integrations. I can review the scope and provide a fixed quote.", NOW, "gate_seeker"),
+    ("seeker: [ForHire] without a space", "r/PythonJobs",
+     "[ForHire] [FullRemote] Python automation and OCR data extraction | $30/hr", NOW, "gate_seeker"),
+    ("seeker: 20F looking for freelancing", "r/freelances_forhire",
+     "20F looking for freelancing in machine learning and data", NOW, "gate_seeker"),
+    ("seeker: looking for a freelance AI project", "r/MachineLearningJobs",
+     "Looking for a freelance AI project, currently an AI lead with hands-on LLM and "
+     "computer vision experience.", NOW, "gate_seeker"),
+    ("he seeker: next professional challenge", "facebook/דרושים",
+     "היי לכולם, אני מחפש את האתגר המקצועי הבא שלי בתחום ה-AI", NOW, "gate_seeker"),
+    ("client: 'I'm available for a call' is not a seeker", "r/forhire",
+     "[Hiring] Need a computer vision engineer to build a defect detection POC. Budget "
+     "$3k. I'm available for a call this week.", NOW, "pass"),
+    ("he promo: lab notebook beta", "whatsapp/AgTech",
+     "שלום לכולם, אני חוקרת במעבדה. מצאתי את עצמי מחפשת פרוטוקולים ישנים, אז בנינו מחברת "
+     "מעבדה דיגיטלית משולבת AI. גרסת הבטא עלתה לאוויר! למצטרפים הראשונים 3 חודשים חינם, "
+     "לא מתאים לתקציב של סטודנטים זה נגמר", NOW, "gate_promo"),
+    ("he promo: built an AI app, open beta", "whatsapp/SaaS",
+     "היי לכולם, בניתי אפליקציית AI והיא עכשיו בבטא פתוחה, אשמח לפידבק", NOW, "gate_promo"),
+    ("he: built an MVP and seeks a developer stays", "whatsapp/SaaS",
+     "בנינו MVP לסוכן AI ואנחנו מחפשים מפתח פרילנסר להמשך, בתשלום", NOW, "pass"),
+    ("he employer: 'looking for work?' + send CV", "whatsapp/משרות",
+     "מחפשים עבודה? אנחנו חברה שבונה מערכות עם Make ו-Claude וסוכני AI. אתם מנהלים "
+     "פרויקטים מאפיון ועד הטמעה. דברו איתי ותעבירו לי קורות חיים", NOW, "gate_full_time"),
+    ("he: client hourly Claude Code expert (2026-12-01 miss)", "facebook/cladue",
+     "מחפש מומחה בקלוד קוד על בסיס שעתי, מיומן בהקמת פרויקטים וסקילים. משימות עבור כמה "
+     "לקוחות שלי, לפי בנק שעות, 100 ש\"ח לשעה מול חשבונית", NOW, "pass"),
+    ("r: 'Looking for AI/ML engineer' without article", "r/mljobs",
+     "Looking for AI/ML engineer\n\nsubmitted by /u/someone", NOW, "pass"),
+    ("r: bare 'freelance' showcase in a jobs sub", "r/PythonJobs",
+     "Built a freelance invoice parser with OCR over the weekend, here is how it works", NOW,
+     "gate_offtopic"),
 ]
+
+# Client-ask floor (scorer.enforce_client_ask): (name, source, text, model score,
+# red flags, summary, expected score). The model's verdict is stubbed - this checks
+# the deterministic guard, which is what decides a push for these short asks.
+FLOOR_CASES = [
+    ("he: private Claude lessons", "facebook/קלוד",
+     "מחפשת מןרה פרטי לכמה שיעןרי קלוד לדברים ספציפים לע...", 4,
+     ["vague scope"], "Seeks private lessons for a business.", 6),
+    ("he: Claude expert for a business", "facebook/קלוד",
+     "היי לכולם, אני מחפש איש מקצוע שמתמחה בClaude ויוכל...", 3,
+     ["vague scope", "no budget"], "Wants hands-on help, not an online course.", 6),
+    ("invented equity flag ignored", "facebook/קלוד",
+     "מחפשת מןרה פרטי לכמה שיעןרי קלוד לדברים ספציפים לע...", 4,
+     ["equity only", "may be filled"], "Seeks a private tutor for Claude.", 6),
+    ("real equity ask stays low", "facebook/קלוד",
+     "מחפש מישהו שמתמחה בקלוד לבנות סוכן, תמורת אחוזים במיזם", 4,
+     ["equity only"], "Equity for building an agent.", 4),
+    ("offer stays low", "facebook/קלוד",
+     "מחפשים מישהו ללמוד קלוד? אני נותן שיעורים פרטיים", 2,
+     ["offer"], "The author offers lessons.", 2),
+    ("off-domain ask stays low", "facebook/קלוד",
+     "מחפש מישהו שיעזור לי להעביר דירה בשבוע הבא", 2, [], "Moving help.", 2),
+]
+
+
+def run_floor() -> list[tuple]:
+    import scorer
+    from models import LeadScore
+    failed = []
+    for name, source, text, model, flags, summary, expected in FLOOR_CASES:
+        s = LeadScore(score=model, red_flags=list(flags), summary=summary)
+        got = scorer.enforce_client_ask(s, Lead(source=source, url="https://example.com/x",
+                                                raw_text=text)).score
+        ok = got == expected
+        if not ok:
+            failed.append((f"floor: {name}", expected, got))
+        print(f"{'PASS' if ok else 'FAIL'}  floor {expected:<10} got={got:<16} {name}")
+    return failed
+
+
+# Pre-push author check (scorer.confirm_client) and the bell-snippet cap, with the
+# model's answer stubbed: (name, source, text, score in, author answer or None,
+# expected score). None = no backend answered, the score must stand.
+CONFIRM_CASES = [
+    ("seller capped", "r/PythonJobs", "Available for Python automation work", 8,
+     {"author": "seller", "engineering": True, "why": "offers services"}, 2),
+    ("employer capped", "whatsapp/jobs", "We are hiring a PM, send your CV", 7,
+     {"author": "employer", "engineering": True, "why": "job ad"}, 4),
+    ("buyer of non-engineering capped", "facebook/x", "מחפשים חשבת שכר פרילנסרית", 7,
+     {"author": "buyer", "engineering": False, "why": "payroll"}, 3),
+    ("buyer of AI lessons kept", "facebook/x", "מחפשת מורה פרטי לשיעורי קלוד לעסק שלי", 7,
+     {"author": "buyer", "engineering": False, "why": "tutor"}, 7),
+    ("buyer kept", "facebook/cladue", "מחפש מומחה בקלוד קוד על בסיס שעתי, 100 ש\"ח לשעה", 8,
+     {"author": "buyer", "engineering": True, "why": "hourly Claude Code work"}, 8),
+    ("no answer keeps the score", "r/forhire", "[Hiring] OCR pipeline, $80/hr", 8, None, 8),
+    ("bell snippet without an ask capped", "facebook/x",
+     "כדי לבנות מערכת טובה לעסק חייבים לחשוב על...", 8, None, 5),
+    ("bell snippet with an ask kept", "facebook/x",
+     "מחפש מישהו שיודע לבנות סוכן AI קולי לעסק...", 7, None, 7),
+]
+
+
+def run_confirm() -> list[tuple]:
+    import config
+    import scorer
+    from models import LeadScore
+    failed = []
+    real_ask, real_flag = scorer.ask_author, config.CONFIRM_CLIENT
+    config.CONFIRM_CLIENT = True
+    try:
+        for name, source, text, model, answer, expected in CONFIRM_CASES:
+            scorer.ask_author = lambda lead, a=answer: a
+            lead = Lead(source=source, url="https://example.com/x", raw_text=text)
+            s = LeadScore(score=model, summary="x")
+            got = scorer.confirm_client(scorer.enforce_snippet(s, lead), lead).score
+            ok = got == expected
+            if not ok:
+                failed.append((f"confirm: {name}", expected, got))
+            print(f"{'PASS' if ok else 'FAIL'}  confirm {expected:<8} got={got:<16} {name}")
+    finally:
+        scorer.ask_author, config.CONFIRM_CLIENT = real_ask, real_flag
+    return failed
 
 
 def _load_user_cases() -> list[tuple]:
@@ -297,9 +427,13 @@ def run() -> int:
         if not ok:
             failed.append((name, expected, got))
         print(f"{'PASS' if ok else 'FAIL'}  {expected:16} got={got:16} {name}")
+    failed += run_floor()
+    failed += run_confirm()
+    total = len(cases) + len(FLOOR_CASES) + len(CONFIRM_CASES)
     print()
-    print(f"{len(cases) - len(failed)}/{len(cases)} passed"
-          f"  ({len(CASES)} built-in, {len(cases) - len(CASES)} from your replies)")
+    print(f"{total - len(failed)}/{total} passed"
+          f"  ({len(CASES)} built-in, {len(cases) - len(CASES)} from your replies,"
+          f" {len(FLOOR_CASES)} client-ask floor, {len(CONFIRM_CASES)} author check)")
     if failed:
         print("\nFAILURES:")
         for n, e, g in failed:

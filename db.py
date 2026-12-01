@@ -221,6 +221,9 @@ def _id_links(text: str) -> set[str]:
     return out
 
 
+_WAME_TAIL_RE = re.compile(r"(https://wa\.me/\d{8,15})\s*$")
+
+
 def insert_lead(conn: sqlite3.Connection, lead: Lead) -> int | None:
     """Insert a lead. Returns row id, or None if duplicate (by URL or fuzzy text)."""
     h = url_hash(lead.url)
@@ -266,6 +269,15 @@ def insert_lead(conn: sqlite3.Connection, lead: Lead) -> int | None:
                     "UPDATE leads SET extra_urls = extra_urls || ' ' || ? WHERE id=?",
                     (lead.url, row["id"]),
                 )
+                # The WhatsApp notification copy usually lands first and has no
+                # number; the screen-read copy that follows ends in a wa.me line.
+                # Keep the number instead of dropping it with the duplicate.
+                m = _WAME_TAIL_RE.search(lead.raw_text)
+                if m:
+                    conn.execute(
+                        "UPDATE leads SET raw_text = raw_text || ? WHERE id=?"
+                        " AND raw_text NOT LIKE '%https://wa.me/%'",
+                        ("\n\n" + m.group(1), row["id"]))
                 conn.commit()
                 return None
 

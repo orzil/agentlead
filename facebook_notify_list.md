@@ -33,6 +33,9 @@ Freelance Developers, `freelancersnetworkingIL` Freelancers Networking - Israel,
 הכול על אוטומציות AI, `482067651607538` אופק עסקי - אוטומציה ובינה מלאכותית, `israelaiorg`
 ארגון ה-AI הישראלי, `aichatgptisrael` חושבים AI, `397858149784670` בינה מלאכותית בגובה
 העיניים, `1958696927869936` ai4all, `supertool` Supertools, `ai.israel.official` (pending).
+`670451298474859` (2026-11-24) is almost certainly `cladue`'s numeric id: Or's screenshot shows
+it already on "All posts", and the two Claude asks he wanted from it sat inside a 4-post
+`cladue` bundle the bell reader read only the newest post of (fixed, see `PROJECT_STATUS.md`).
 
 **C. Founders and agency owners.**
 `223303087850326` המשבשים, `startupforstartup` Startup for Startup,

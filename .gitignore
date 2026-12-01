@@ -50,3 +50,6 @@ whatsapp_research_*.txt
 
 # Or's outbound subcontracting emails (names, addresses, his pitch)
 agency_outreach.jsonl
+
+# feedback verdicts carry lead text; the repo is public
+eval_cases.json

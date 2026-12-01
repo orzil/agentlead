@@ -36,7 +36,16 @@ circuits rather than retrying — retrying it cost ~70s per lead and never succe
 `score_lead` ends with deterministic guards, because the 7B model does not follow nuanced
 rules: `enforce_full_time` and `enforce_advice` cap scores, and `enforce_client_ask` floors a
 short direct-channel "who can build me an AI agent/bot/CV thing" ask at 6 (2026-11-21). Or's
-one-line Facebook example had scored 2 for "no budget, vague scope".
+one-line Facebook example had scored 2 for "no budget, vague scope". Since 2026-11-24 that
+includes a business owner paying for 1:1 lessons or setup of an AI tool ("מורה פרטי לקלוד",
+"Claude expert to implement it in my business"); Or wants those. A Hebrew prefix glued to a
+Latin word ("בClaude") defeats `\b`, so use lookarounds there.
+**Before any push, `confirm_client` asks one narrow question** (2026-12-01): is the author a
+buyer, employer, seller or other, and is the work engineering. Gemini first (a handful of
+calls a day), then OpenRouter, then Ollama; seller caps at 2, employer/other at 4,
+non-engineering buyer at 3, and no answer leaves the score alone. The 7B scorer had pushed
+~17 self-offers, ~15 product launches and ~7 non-engineering jobs in 30 days despite the
+rubric. There is no freshness bonus any more, only the age penalty.
 
 **Hard constraint: everything must stay free-tier.** No paid APIs, no VPS, no Apify. Scoring is
 Gemini free tier (or local Ollama); notifications are a Telegram bot; most sources are public
@@ -71,7 +80,7 @@ python -X utf8 discover_whatsapp_groups.py --search --write   # find joinable Wh
 python -X utf8 discover_fb_groups.py --write # FB group join list (add --search/--probe in CLOUD)
 python -X utf8 sync_cloud.py                 # pull + decrypt the newest cloud leads.db.enc, merge
 python -X utf8 main.py --wa-pass             # one WhatsApp phone pass (what wa_loop runs)
-python -X utf8 main.py --only reddit_trickle,cloud_sync,agency_mail,email_fb,wa_rate   # home loop (what reddit_loop.pyw runs)
+python -X utf8 main.py --only reddit_trickle,cloud_sync,agency_mail,email_fb,wa_rate,feedback   # home loop (what reddit_loop.pyw runs)
 python -X utf8 wa_night.py --rate-home       # rate the cloud's unrated WhatsApp group names with local Ollama
 python -X utf8 wa_phone.py --wifi-setup      # cable plugged in: enable the Wi-Fi adb fallback
 python -X utf8 wa_phone.py --add-targets f.txt  # queue vetted invite links (name | url) ahead of the hunt list
@@ -334,26 +343,55 @@ sign stops it for 3 days and alerts Telegram.
 `fb_bell.py` receives on 127.0.0.1:8765 and makes each entry a `facebook/<group>` lead: post
 URL plus the ~50-char snippet, through `pipeline.ingest`. Facts that cost time:
 - `multi_permalinks` is a comma list, newest first; the snippet belongs to the first post.
+  Facebook folds a group's new posts into ONE entry and updates it in place (same `notif_id`).
+  So the dedup key is `notif_id` + post list. The other posts in a bundle have no text; they
+  are only counted in the log. Bare-link pushes of them ran 11-24 to 12-01 and Or called
+  every one irrelevant: never push a post without its text.
+- The bell stops listing a group without warning (`cladue` went silent 2026-11-26 and a
+  paid ask there was missed). That is why the feed reader exists.
 - "has N new posts." entries have no text and are skipped.
 - Some entries end "22m · 1 reaction · 9 comments".
 - Entries up to 24 h old are ingested; the morning reload catches up the night, and URL dedup
   stops repeat pushes.
 - Keep httpx logging off INFO: its URLs carry the API keys.
+- A reload that fires right after the laptop wakes lands on Chrome's offline page. So every
+  reload waits for the content script's `loaded` and retries at 1/2/4/8 min (2026-11-24).
+- After an extension install or update, the old content script in the open tab is orphaned,
+  so the bell tab is reloaded. Bump `version` in `fb_bell_ext/manifest.json` with every
+  change: the extension reloads itself when the receiver's `GET /ext-version` is newer.
 
-**The receiver does not survive a reboot yet:** start `fb_bell.py` again by hand (to-do in
-`PROJECT_STATUS.md`).
+**Feed reader (0.3.0, 2026-12-01, Or approved).** The same extension keeps a second pinned
+tab that visits `config.FB_FEED_GROUPS` sorted newest first (`?sorting_setting=CHRONOLOGICAL`),
+one group per 4-min tick, each group every `FB_FEED_GAP_MIN`+0-15 min, 07:00-23:30, never while
+Or's focused tab is Facebook. The content script scrolls a few screens (its only non-reading
+action) and returns post text, cut at "See more" (~120-450 chars), plus a permalink when one
+is rendered (often not, until hover). Facebook keeps only ~5 posts' text in the DOM at a
+time, so it collects after every scroll step. The embedded page JSON holds only the pinned
+post. `fb_bell.py` keys posts by a hash of their opening text; a group's FIRST visit only
+records what is there, so everything ingested later is new since the previous visit. A feed
+post that expands an unpushed bell snippet re-runs `pipeline.process` on the full text, and a
+bell entry the feed already had is skipped. Widen the group list only after a quiet week.
+The receiver starts from the Startup shortcut `AgentLead FB bell.lnk`. When the page comes
+back after more than 45 min dark inside 07:00-23:30, it sends one Telegram line. The bell
+only covers groups set to "All posts".
 
 **Git Bash heredocs eat backslashes.** A regex written to a file through `python - <<'EOF'`
 lost its `\b` (became a literal backspace) and silently matched nothing. Edit code with the
 Edit tool or a script file, never a heredoc.
 
-## Feedback: one word from the phone
+## Feedback: one tap from the phone
 
-Or replies to a lead's Telegram message with `good` / `applied` / `fulltime` /
-`old` / `spam` / `seeker` / `lowpay`, or `less`/`more` to retune the push
-threshold live. `feedback.py` maps the reply back via the `lead_messages` table
-(which is why `notifier._send_raw` returns a **message_id**, not a bool),
-records the verdict, and appends to `eval_cases.json`. **`test_gate.py` runs
+Every lead/question push carries verdict buttons (good / applied / seeker / promo /
+job-fulltime / not relevant); `callback_data` is `v:<word>:<url_hash prefix>`, so a lead
+pushed by the cloud resolves in the home DB after `cloud_sync`. Or can also reply to a push
+with one word (`good` / `applied` / `fulltime` / `old` / `spam` / `seeker` / `promo` /
+`lowpay`), or `less`/`more` to retune the push threshold live. `feedback.py` maps a reply
+back via the `lead_messages` table (which is why `notifier._send_raw` returns a
+**message_id**, not a bool), records the verdict, and appends to `eval_cases.json`
+(gitignored: it holds lead text). **`feedback` runs in the HOME loop**: Telegram gives each
+update to one poller, and until 2026-12-01 that was the cloud, whose DB does not know the
+home-pushed messages, so zero verdicts were ever recorded. `leadagent.yml` skips it while
+the home heartbeat is fresh. **`test_gate.py` runs
 those cases plus the built-in ones — run it after touching any gate rule.** It
 tests both directions on purpose: a gate that rejects everything would score
 100% on rejections alone.
@@ -401,7 +439,9 @@ Nearly all behavior is data in `config.py`, loaded from `.env` via a minimal bui
 2. **Low competition matters** — marketplace bid-wars (20+ bids) are near-worthless; direct
    channels (Facebook/Telegram/Reddit DMs) are preferred. Freelancer.com is on trial/skepticism.
 3. **Zero cost forever, and never automate the user's Facebook account** (logged-out scraping
-   only). The single exception is the read-only bell reader `fb_bell_ext/` (Or, 2026-11-22).
+   only). The single exception is `fb_bell_ext/` in his Chrome: the bell reader (Or,
+   2026-11-22) and the group feed reader (Or, 2026-12-01). Both only read (the feed reader
+   also scrolls); never click, type, join or post.
 4. **Based in Israel — remote or on-site-in-Israel only.** Roles locked to another
    country/region with no remote-from-Israel option (US-only, US work authorization/citizenship
    required, LATAM-only, UK-only, on-site abroad) are gated out as `gate_location`; the LLM

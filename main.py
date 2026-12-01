@@ -340,7 +340,7 @@ JOBS = [
     ("linkedin", 90 * 60, job_linkedin),    # guest endpoint; self-cools 6h on a bot-wall
     ("reddit", 10 * 60, job_reddit),         # 13 subs x 8s spacing ~= 2 min/run (local)
     ("reddit_search", 20 * 60, job_reddit_search),  # sitewide search, t=week window
-    ("feedback", 5 * 60, job_feedback),        # one-word verdicts from the phone
+    ("feedback", 60, job_feedback),            # verdict buttons / one-word replies
     ("cloud_sync", 20 * 60, job_cloud_sync),   # pull cloud-found leads home
     ("linkcheck", 6 * 3600, job_linkcheck),   # drop leads whose posting died
     ("outbound", 3 * 3600, job_outbound),    # one prospect batch/day (self-limits to 20h)

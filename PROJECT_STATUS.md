@@ -1,6 +1,6 @@
 # AgentLead — Project Status & Session Log
 
-*Last updated: 2026-11-21*
+*Last updated: 2026-11-24*
 
 A zero-cost lead-generation agent that monitors freelance/contract opportunities
 across the web, filters them to Or's niches (computer vision, OCR, image
@@ -1143,16 +1143,126 @@ dedup, 0 ≥6 (nothing relevant was posted). Live entries kept arriving at night
 (00:32, 06:24). The phone probe ended with **0 `ch=group`** in ~24 h: the phone-push route is
 closed; the bell reader replaces it.
 
+## 2026-11-24: two Claude-group asks missed (Or: "I should get them 1 minute after they're on air")
+Or pasted two posts from group `670451298474859` (4 h old): a business owner seeking a private
+tutor for Claude lessons ("מחפשת מןרה פרטי לכמה שיעןרי קלוד", typo hers) and one seeking a
+Claude expert for hands-on setup in his business ("לא קורס אינטרנטי"). Neither is in `leads.db`.
+Five causes, all measured:
+1. **The bell reader read only the newest post of each bundle** (first guess "group not watched"
+   was WRONG: Or's screenshot shows the group already on "All posts"; `670451298474859` is almost
+   certainly `cladue`'s numeric id). Facebook folds a group's new posts into one bell entry
+   (`multi_permalinks` = 2-5 ids) showing only the newest post's snippet, and updates that entry
+   IN PLACE (same `notif_id`). The receiver keyed on `notif_id`, so every update after the first
+   was ignored, and the content script's change signature (ids only) did not even send it. 51 of
+   87 text entries in 2 days were bundles. A `cladue` bundle of 4 posts ("5h", newest = a learner
+   wanting a course, gated) re-surfaced only after a receiver restart, and the two asks sat in it.
+   **Fixed (0.2.1):** the key and the signature carry the post list; posts that came without
+   text from the 25 client groups in `config.FB_BELL_LINK_GROUPS` (tiers A-C) go to Telegram as
+   one "👀 new posts, no preview" message per batch with bare links, skipping any post already
+   stored or already sent (kv `fb_bell_hidden_ids`).
+2. **Laptop asleep or offline 09:12-14:35.** Sleep via the Start menu ("Application API"), woken by
+   the power button at 10:06 and 11:27 with no home Wi-Fi seen (no WLAN connection attempt; DNS
+   failed throughout), asleep again 10:31 and 12:01. Every home reader was dark 5h20m. Not a
+   power-setting problem (idle sleep is already "never"), so the settings were left alone.
+3. **Wake race.** The extension reloaded the tab 7-12 s after each wake, before the network was
+   up; the tab sat on Chrome's error page until the next alarm (33 min lost after 14:35).
+4. **Scored too low to push.** On the ~50-char bell snippets the live scorer gave 4 and 3. The
+   client-ask floor missed both: `AI_BUILD_RE` had no Claude/ChatGPT/Gemini, `CLIENT_ASK_RE` no
+   tutor/consultant/mentor ask, and "בClaude" defeats `\b`.
+5. **Full text killed as a course ad:** "לא קורס אינטרנטי" matched `NOISE_RE`.
+**Fixed:** `CLIENT_ASK_RE` + `AI_BUILD_RE` widened; `NEGATED_NOISE_RE` blanks "not a course"
+before `NOISE_RE` and in the floor's summary check; the rubric says paid 1:1 lessons/setup of an
+AI tool for a business is a lead (6-8) and a cut snippet is not "vague scope"; an "equity" flag
+blocks the floor only when the post hints at equity (qwen invented "equity only" on the lessons
+ask). After: both snippets gate `pass` and score 6 → push. Replay of the floor over 30 days lifts
+3 of 3,716 stored scores. `test_gate.py` 73/73 (new: 4 gate cases, 6 client-ask floor cases).
+**Bell reader 0.2.0:** every reload waits for the content script's `loaded` and retries at 1, 2,
+4, 8 min (only when the page never arrived, so no extra Facebook loads); an install/update
+reloads the bell tab (the old content script is orphaned otherwise); the extension self-updates
+when `fb_bell_ext/manifest.json` on disk is newer (receiver `GET /ext-version`, at most once per
+6 h). The receiver sends one Telegram line when the page comes back after >45 min dark inside
+07:00-23:30 (`fb_bell_last_ok`/`fb_bell_dark_pending` in kv). Receiver restarted; Startup
+shortcut `AgentLead FB bell.lnk` added, so it survives a reboot. **Or must click reload on the
+extension once** (chrome://extensions) to get 0.2.1; later versions load themselves.
+
 ### Next session
-- **Bell reader survives a PC restart (Or, 2026-11-22).** Today `fb_bell.py` is started by hand
-  and dies on reboot; Chrome reopens the extension, but it has nobody to POST to. Start the
-  receiver from `reddit_loop.pyw` (or its own Startup-folder shortcut, like `wa_loop`), check it
-  is alive from the home loop, and alert on Telegram when no heartbeat arrived for ~2 h in
-  07:00-23:30.
+- Confirm 0.2.1 is loaded (`fb_bell.log` shows `heartbeat loaded n=`), and that the first wake
+  after a sleep shows `retry1` then `loaded`, not a 30-45 min gap.
+- When the laptop leaves the house nothing at home reads Facebook. The only always-home device
+  is the S9 (WhatsApp phone); reading the bell there would need a browser that runs extensions
+  or a uiautomator read of m.facebook.com/notifications. Or's call.
 - After ~a week of the bell reader: count leads ≥6 from `facebook/*` vs. before. If the ~50-char
   snippet is too short to score, consider letting Or tap through from Telegram rather than
   opening posts automatically.
 - Tune `_ollama_confirm` (drops some good group names).
+
+## 2026-12-01: pushes unusable and irrelevant (Or: "didn't bring me 1 interview")
+Or's complaints: WhatsApp pushes have no number, no link and no original text; bare-link
+Facebook messages are all irrelevant; seekers offering themselves keep coming; and a paid
+100-150 NIS/h Claude Code ask in `cladue` was never caught. Audit of the 165 leads pushed in
+30 days: ~17 seeker self-offers, ~15 product launches/showcases, ~7 non-engineering jobs, and
+**not one verdict ever recorded** (`verdict` NULL everywhere, `eval_cases.json` = `[]`).
+Root causes and fixes:
+1. **The push hid the post.** `notify_lead` printed the model's English summary. Now the
+   original text comes first (700 chars), the summary is one italic line under it.
+   WhatsApp: the number comes from a wa.me line, a number typed in the text (`05X`, `+972`),
+   or the same sender's last message in the group that had one (the notification read path
+   never sees numbers); the group links as `chat.whatsapp.com/<code>` (the code is in the
+   lead url). A fuzzy duplicate's wa.me line is now appended to the stored copy.
+2. **Gate holes.** `SEEKER_RE`: "Available for <words> ..." at a line start, `[ForHire]`
+   (no space; also `reddit_fetcher._is_offering`), "taking up ... assignments", "20F
+   looking", "looking for a freelance X project", "I can ... provide a fixed quote", "מחפש
+   את האתגר". New `PROMO_RE` → `gate_promo` (we built / beta / free trial / early adopters /
+   בנינו / גרסת בטא / למצטרפים הראשונים / חודשים חינם), unless the post asks for a person
+   or names money (`PROMO_PAY_RE`; not the bare word "budget"). Bare "מחפש/מחפשים" is no
+   longer hiring intent (it matched "מחפשת פרוטוקול" and "מחפשים עבודה?"): it needs who/what
+   within two words. WhatsApp "מחפשים עבודה?" / "send me your CV" → employer ad (full-time).
+   Every `r/` sub now needs `HIRE_INTENT_RE` (r/PythonJobs passed on a bare "freelance");
+   "Looking for AI/ML engineer" (no article) added to it. 30d replay: of 160 leads ≥6, 53
+   now gate out (25 offtopic, 11 seeker, 10 AI-training, 4 full-time, 2 promo); the only
+   real ask it dropped (109118) is back via the `HIRE_INTENT_RE` fix.
+3. **The scorer ignored its own "offers score 1-2" rule.** New `scorer.confirm_client`:
+   before any push, one narrow question (buyer / employer / seller / other + engineering
+   yes/no), Gemini → OpenRouter → Ollama. Seller caps 2, employer/other 4, buyer of
+   non-engineering work 3. A direct ask naming an AI tool counts as engineering (qwen calls
+   "Claude lessons for my business" not engineering). No answer = score stands. On 14
+   audited bad pushes it caught 10; misses are 2 service-ad headlines and 2 bell snippets.
+   Rubric gained promo (1-2) and not-engineering (1-3) rules. The +1 freshness bonus is gone
+   (it sat on 135 of 165 pushes). Facebook bell snippets (<90 chars, cut "...") cap at 5
+   unless `CLIENT_ASK_RE` matches. The missed `cladue` ask now gates `pass` and scores 7.
+4. **No feedback loop, ever.** `feedback` polled Telegram only in the cloud pass, whose DB
+   does not know the messages the home machine pushes (WhatsApp, Reddit, bell) - Telegram
+   gave every reply to the cloud, which dropped it. Now the home loop (`reddit_loop.pyw`)
+   runs `feedback` every minute and `leadagent.yml` skips it while the home heartbeat is
+   fresh. Every lead/question push carries buttons (good / applied / seeker / promo /
+   job-fulltime / not relevant), `callback_data` = verdict + url_hash prefix so a
+   cloud-pushed lead resolves at home after `cloud_sync`. `eval_cases.json` untracked and
+   gitignored (it stores lead text; the repo is public).
+5. **Facebook: the bell is a keyhole.** `cladue` has had no bell entry since 11-26 22:31
+   (Startups since 11-27); bundles fell from 118-186/day to 3-31/day. Extension 0.2.1 was
+   never loaded (no `heartbeat loaded` line ever). Bare-link messages removed (counted in
+   the log only). **Feed reader (0.3.0, Or approved "1 sounds good"):** a second pinned tab
+   visits `config.FB_FEED_GROUPS` (12: tier A + `cladue` + `automationisrael`) newest-first,
+   one group per 4-min tick, each group every 45-60 min, 07:00-23:30, never while Or's
+   focused tab is Facebook; scrolls 4 screens, reads post text (cut at "See more",
+   ~120-450 chars, measured) and permalinks when present; any block sign stops everything
+   for 3 days. Receiver `POST feed`: a group's first visit only records what is there;
+   later, unseen posts (text-hash keyed) are ingested; a feed post that expands an unpushed
+   bell snippet re-runs `pipeline.process` on the full text; a bell entry the feed already
+   had is skipped; 3 empty visits in a row → one Telegram line. Probed live on `cladue` and
+   `1027511938680919`: logged-in feed loads, 5 scroll steps gave 16 posts. Unproven: that
+   the feed keeps loading when the pinned tab is in the background (`hidden=` is logged).
+**Or must reload the extension once on chrome://extensions** (0.1.0 → 0.3.0); later versions
+load themselves. Receiver and home loop restarted. `test_gate.py` 94/94.
+
+### Next session
+- Confirm 0.3.0 loaded: `fb_bell.log` has `heartbeat loaded n=` and `feed visit ... posts=N`;
+  check `hidden=True` visits still return posts. If not, open the reader tab in its own window.
+- Count button verdicts after a week; feed `gate_*` misses into `test_gate.py`.
+- `wa_notify`: check one `dumpsys notification` dump for a number in `sender_person` (needs the
+  phone, no `--wa-pass` running).
+- Optional: a MAIN-world script could read the full post behind "See more" from React props
+  (not verifiable from the Chrome tool, which runs in an isolated world).
 
 ## Open items
 - **Or's to-do (decided 2026-11-11):** sign up to **Alignerr** (one-attempt assessment: prepare)

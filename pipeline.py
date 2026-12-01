@@ -27,7 +27,13 @@ def ingest(conn: sqlite3.Connection, lead: Lead) -> str:
     lead_id = db.insert_lead(conn, lead)
     if lead_id is None:
         return "duplicate"
+    return process(conn, lead_id, lead)
 
+
+def process(conn: sqlite3.Connection, lead_id: int, lead: Lead) -> str:
+    """Gate, score and route a lead already stored as `lead_id`. Split out of
+    ingest() so a stored lead can be re-run when fuller text arrives (the Facebook
+    feed reader finding the whole post behind a 50-char bell snippet)."""
     verdict = prefilter.classify(lead)
     if verdict == "partnership":
         # equity/co-founder asks: low-priority bucket, no scoring, no pushes

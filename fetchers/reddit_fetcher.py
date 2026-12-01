@@ -28,8 +28,9 @@ _TAG_RE = re.compile(r"<[^>]+>")
 
 def _is_offering(sub: str, title: str) -> bool:
     # Reddit-wide convention: [Hiring] = seeking someone, [For Hire] = offering
-    # services. Offering posts are never leads, whatever the sub.
-    return "[for hire]" in title.lower()
+    # services. Offering posts are never leads, whatever the sub. r/PythonJobs
+    # writes "[ForHire]" (no space): three such self-offers were pushed at 7-8.
+    return bool(re.search(r"[\[(]\s*for\s*hire\s*[\])]", title, re.IGNORECASE))
 
 
 def _fetch_praw() -> list[Lead]:

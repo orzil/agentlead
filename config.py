@@ -293,6 +293,42 @@ IMAP_FOLDER = env("IMAP_FOLDER", "INBOX")
 IMAP_LOOKBACK_DAYS = int(env("IMAP_LOOKBACK_DAYS", "3"))
 
 # --- Facebook groups --------------------------------------------------------
+# Bell reader (fb_bell.py): Facebook bundles a group's new posts into ONE bell entry
+# that shows only the newest post's ~50 chars. The other posts have an id and no text.
+# 51 of 87 entries in the first 2 days were bundles of 2-5 posts, and the two Claude
+# asks Or wanted on 2026-11-24 sat inside one. A post with no text from these groups
+# (where clients ask for work: tiers A-C of facebook_notify_list.md) was sent to
+# Telegram as a bare link until 2026-12-01, when Or called every one of them
+# irrelevant: a link with no text is not a lead. Now they are only counted in
+# fb_bell.log; the feed reader below reads those posts with their text.
+FB_BELL_LINK_GROUPS = set(filter(None, env("FB_BELL_LINK_GROUPS", ",".join([
+    # A: work is posted here
+    "1027511938680919", "1129872654348077", "367262456327", "freelancersnetworkingIL",
+    "458346604817578", "1502756793303704", "freelance.hightech", "197859277728196",
+    "216499291720732", "1920854911477422",
+    # B: Israeli AI/automation communities (business owners ask "who can build ...")
+    "cladue", "670451298474859", "1266824747259615", "automationisrael", "482067651607538",
+    "israelaiorg", "aichatgptisrael", "397858149784670", "1958696927869936", "supertool",
+    "ai.israel.official",
+    # C: founders and agency owners (Israeli + outsourcing)
+    "223303087850326", "startupforstartup", "datin1", "1057648599597645",
+])).split(",")))
+
+# Feed reader (fb_bell_ext, 2026-12-01, Or: "1 sounds good"). The bell missed a paid
+# 100-150 NIS/h Claude Code ask in `cladue`: Facebook stopped listing that group in
+# the bell after 2026-11-26, and a bell entry is ~50 chars anyway. So the extension
+# also opens these groups' feeds, newest first, one group every few minutes, each
+# group about every FB_FEED_GAP_MIN minutes (07:00-23:30), scrolls a few screens and
+# reads the posts' text (cut at "See more": ~120-450 chars). No clicks, no typing.
+# Start small (tier A + the two AI communities) and widen after a quiet week.
+FB_FEED_GROUPS = [g for g in env("FB_FEED_GROUPS", ",".join([
+    "cladue", "1027511938680919", "automationisrael", "1129872654348077", "367262456327",
+    "freelancersnetworkingIL", "458346604817578", "1502756793303704", "freelance.hightech",
+    "197859277728196", "216499291720732", "1920854911477422",
+])).split(",") if g]
+FB_FEED_GAP_MIN = int(env("FB_FEED_GAP_MIN", "45"))      # per group, +0-15 min jitter
+FB_FEED_SCROLLS = int(env("FB_FEED_SCROLLS", "4"))
+
 # public=True  -> scraped logged-out by facebook_public_fetcher (zero account risk)
 # public=False -> private/closed; covered ONLY via email notifications
 # Enable the scraper with FB_PUBLIC_ENABLED=1 in .env (Playwright required).
@@ -785,6 +821,8 @@ DIGEST_HOUR = int(env("DIGEST_HOUR", "18"))           # local time
 # Draft a copy-paste first-contact reply for pushed leads (Gemini only; a few
 # extra calls per day at most). Set PITCH_DRAFTS=0 to disable.
 PITCH_DRAFTS = env("PITCH_DRAFTS", "1") in ("1", "true", "yes")
+# scorer.confirm_client: one "who wrote this?" check before any push (2026-12-01)
+CONFIRM_CLIENT = env("CONFIRM_CLIENT", "1") in ("1", "true", "yes")
 # Or's public case-study page, appended to every pitch draft (GitHub Pages,
 # repo orzil/orzil.github.io). Empty disables it.
 PORTFOLIO_URL = env("PORTFOLIO_URL", "https://orzil.github.io")
@@ -859,7 +897,13 @@ _ENGAGE_EN = [
 ]
 _ENGAGE_HE = [
     "פרילנסר", "פרילנס", "מיקור חוץ", "פרויקט", "פרוייקט", "משרה חלקית",
-    "מחפשים", "מחפש", "דרוש", "דרושה", "תקציב", "יועץ", "עבודה מהבית",
+    "דרוש", "דרושה", "תקציב", "יועץ", "עבודה מהבית",
+    # Bare "מחפש/מחפשים" was hiring intent until 2026-12-01; it matched "מצאתי את
+    # עצמי מחפשת פרוטוקול" (a product launch) and "מחפשים עבודה?" (an employer ad),
+    # both pushed. Now it needs WHO or WHAT is sought within two words.
+    r"(?<![א-ת])[וש]?מחפש(?:ת|ים|ות)?\s+(?:[^\s]+\s+){0,2}?(?:מפתח|מתכנת|פרילנסר|מישהו|מישהי|מומחה"
+    r"|איש|אשת|אנשי|חברה|חברת|עזרה|מי\s+ש|יועץ|יועצת|סטודיו|צוות|נותן|נותנת|ספק|פתרון|מהנדס"
+    r"|מעצב|מ[וןנ]רה|מדריך|ליווי|מלווה|מנטור|בונה|freelancer|developer|dev\b|engineer|expert)",
     # "מישהו מכיר / ממליצים על מפתח..." - the Israeli way of hiring in a group
     r"(מכיר|מכירה|מכירים|ממליץ|ממליצה|ממליצים|המלצה|המלצות)\s+(על\s+|ל)?(מפתח|מתכנת|פרילנסר|מומחה|יועץ"
     r"|חברה|חברת|סטודיו|מישהו\s+ש|מישהי\s+ש)",
@@ -881,8 +925,16 @@ ENGAGE_RE = re.compile("|".join(_ENGAGE_EN + _ENGAGE_HE), re.IGNORECASE)
 # to build an AI/CV thing is floored at CLIENT_ASK_FLOOR, unless the model flagged it
 # as an offer, full-time, low pay, location-locked, equity or advice. Replayed over
 # 30 days of stored leads it lifted 1 post: such asks are rare in what the agent reads.
+# 2026-11-24: two posts Or wanted within a minute scored 4 and 3 and were never pushed:
+# "מחפשת מורה פרטי לכמה שיעורי קלוד לעסק שלי" (typed "מןרה") and "מחפש איש מקצוע
+# שמתמחה בClaude" for hands-on setup in a business. A business owner paying for 1:1
+# lessons or setup of an AI tool is a client too, and "Claude" was no AI term here.
+# Note "בClaude": a Hebrew prefix letter is a word char, so \b fails - use lookarounds.
+# Replayed over 30 days: the widening floors 1 more post (on Reddit).
 CLIENT_ASK_RE = re.compile(
-    r"(מחפש|מחפשת|מחפשים)\s+(מישהו|מישהי|מי\s+ש|מפתח|מתכנת|פרילנסר|מומחה|איש\s+מקצוע|חברה\s+ש|סטודיו)"
+    r"(מחפש|מחפשת|מחפשים)\s+(מ[וןנ]רה|מדריך|מדריכה|יועץ|יועצת|מלווה|ליווי|מנטור|מנטורית)"
+    r"|looking\s+for\s+(an?\s+)?(tutor|coach|mentor|consultant)\b"
+    r"|(מחפש|מחפשת|מחפשים)\s+(מישהו|מישהי|מי\s+ש|מפתח|מתכנת|פרילנסר|מומחה|איש\s+מקצוע|חברה\s+ש|סטודיו)"
     r"|מי\s+(יודע|יודעת|יכול|יכולה|בונה|מפתח|עושה|מכיר|מכירה)\b"
     r"|(מישהו|מישהי)(\s*/\s*[יה])?\s+ש(יודע|יודעת|יודעים|יבנה|תבנה|בונה|מתמחה|יפתח|יכול|יכולה|עושה)"
     r"|צריכ?(ה|ים)?\s+(מישהו|מישהי|מפתח|מתכנת|מומחה|פרילנסר)"
@@ -894,7 +946,9 @@ CLIENT_ASK_RE = re.compile(
 AI_BUILD_RE = re.compile(
     r"סוכן|סוכני|בוט|צ.?אט\s*בוט|אוטומצי|בינה\s+מלאכותית|\bAI\b|\bGPT|\bLLM|n8n|make\.com|zapier|\bRAG\b"
     r"|ראי[י]?ה\s+ממוחשבת|עיבוד\s+תמונ|זיהוי\s+(תמונ|פנים|אובייקט|כתב)|\bOCR\b|computer\s+vision"
-    r"|image\s+processing|chat\s*bot|voice\s+(agent|bot|ai)|ai\s+agent|machine\s+learning|למידת\s+מכונה",
+    r"|image\s+processing|chat\s*bot|voice\s+(agent|bot|ai)|ai\s+agent|machine\s+learning|למידת\s+מכונה"
+    # the AI tools business owners ask about by name (2026-11-24)
+    r"|(?<![a-z])(claude|gemini|copilot)(?![a-z])|chat\s*gpt|קלוד|צ.?אט\s*ג.?י?פי?טי|ג.?מיני|קופיילוט",
     re.IGNORECASE)
 CLIENT_ASK_SOURCES = {"facebook", "whatsapp", "telegram", "r"}   # source roots
 CLIENT_ASK_MAX_CHARS = 700
@@ -910,6 +964,9 @@ HIRE_INTENT_RE = re.compile(
     r"|\$\s?\d|\d\s?(?:usd|eur|€|/h(?:r|our)?\b)"
     r"|looking\s+for\s+(?:a|an|someone|somebody|freelancers?|contractors?|developers?|devs?|engineers?"
     r"|consultants?|experts?|help\s+(?:with|building|to))\b"
+    # "Looking for AI/ML engineer" (r/mljobs, no article) - 2026-12-01
+    r"|looking\s+for\s+(?:an?\s+)?[\w/+.-]{1,20}\s+(?:engineer|developer|dev|freelancer|expert"
+    r"|consultant|programmer|specialist)s?\b"
     # a business owner asking for hands: "I'm looking for some help/guidance" (2026-11-13)
     r"|looking\s+for\s+(?:some\s+)?(?:help|assistance)\b"
     r"|anyone\s+(?:willing|able|available)\s+to\s+(?:help|build|do|take|make)\b"
@@ -1077,7 +1134,47 @@ SEEKER_RE = re.compile(
     r"|looking\s+for\s+(?:(?:remote|freelance|part[\s-]?time|full[\s-]?time|new|some|paid)\s+){0,3}"
     r"(?:work|gigs?|clients|projects)\b"
     r"|i\s*(?:'m|’m|\s+am)\s+(?:a\s+)?(?:\d{2}\s*[mf]\b|recent\s|fresh\s)"
-    r"|open\s+(?:to|for)\s+(?:freelanc|work\b|new\s+projects|projects|commissions|gigs))",
+    r"|open\s+(?:to|for)\s+(?:freelanc|work\b|new\s+projects|projects|commissions|gigs)"
+    # 2026-12-01 audit: 13 of 17 pushed self-offers in 30 days slipped past the
+    # rules above. "Available for small Python, Excel & PDF automation" (a title,
+    # r/PythonJobs) put words between "for" and the noun; r/PythonJobs tags write
+    # "[ForHire]" with no space; "I am taking up a few short-term freelance
+    # assignments"; "20F looking for freelancing"; "Looking for a freelance AI
+    # project"; "I can review the scope and provide a fixed quote".
+    r"|(?:^|\n)[ \t]*available\s+for\b"
+    r"|i\s*(?:'m|’m|\s+am)\s+(?:currently\s+|now\s+)?available\s+(?:for\s+(?:new\s+|freelance\s+|remote\s+)?"
+    r"(?:work|projects?|freelance|hire|gigs?|contracts?|clients)|to\s+(?:take|work|help|start))"
+    r"|\[\s*for\s*hire\s*\]|\(\s*for\s*hire\s*\)"
+    r"|(?:i\s*(?:'m|’m|\s+am)|currently|now)\s+taking\s+(?:up|on)\s+(?:[\w-]+\s+){0,4}"
+    r"(?:assignments|projects|clients|work|gigs|tasks)\b"
+    r"|\b\d{2}\s*[mf]\s+(?:looking|seeking|available)\b"
+    r"|looking\s+for\s+freelancing\b"
+    r"|looking\s+for\s+(?:a\s+|some\s+)?(?:freelance|remote|part[\s-]?time|new|paid|small)\s+"
+    r"(?:[\w-]+\s+){0,2}(?:projects?|gigs?|opportunit\w*|clients)\b"
+    r"|i\s+(?:can|will|'ll)\s+[\w\s]{0,30}provide\s+a\s+(?:fixed\s+)?(?:quote|estimate)"
+    r"|מחפש(?:ת)?\s+את\s+האתגר)",
+    re.IGNORECASE)
+
+# Vendor / product promos (2026-12-01): "בנינו מחברת מעבדה משולבת AI ... גרסת הבטא
+# עלתה ... למצטרפים הראשונים 3 חודשים חינם" was pushed at 9/10 as a "POC" ask; ~15
+# such launches and showcases were pushed in 30 days. prefilter skips this when
+# the post also asks for a person (CLIENT_ASK_RE) or names money.
+PROMO_RE = re.compile(
+    r"\bwe\s+(?:just\s+)?(?:built|launched|created|released)\b"
+    r"|\bi\s+(?:just\s+)?(?:built|launched|released)\s+(?:a|an|my|this)\b"
+    r"|\b(?:now\s+)?in\s+(?:open\s+|public\s+)?beta\b|\bbeta\s+(?:is\s+)?(?:live|launch|testers?|users?)\b"
+    r"|\bfree\s+trial\b|\bearly\s+(?:adopters?|access)\b|\btry\s+it\s+(?:out|free|now|here)\b"
+    r"|\b(?:would\s+love|happy\s+to\s+get|looking\s+for)\s+(?:your\s+|some\s+)?feedback\b"
+    r"|\bfeedback\s+(?:is\s+)?(?:welcome|appreciated)\b|\bproduct\s*hunt\b"
+    r"|(?<![א-ת])(?:בנינו|השקנו|פיתחנו)(?![א-ת])|גרסת\s+ה?בטא|בטא\s+פתוחה|למצטרפים\s+הראשונים"
+    r"|חודש(?:ים)?\s+(?:ב)?חינם|תקופת\s+ניסיון|מוזמנים\s+לנסות|(?:אשמח|נשמח)\s+ל(?:פידבק|משוב)"
+    r"|הפידבק\s+שלכם|(?:בניתי|פיתחתי)\s+(?:כלי|אפליקצי|מערכת|תוסף|בוט|סוכן|פלטפורמ|אתר)",
+    re.IGNORECASE)
+# What lets a promo-looking post through: an amount of money paid for work. Not
+# the bare word "budget" - the launch above said "לא מתאים לתקציב של סטודנטים".
+PROMO_PAY_RE = re.compile(
+    r"\b(?:will(?:ing)?\s+to\s+)?pay(?:ing)?\b|\d+\s*(?:₪|ש\"ח|ש״ח|שח|nis|usd|eur|\$|€)"
+    r"|[₪$€£]\s?\d|/\s*h(?:ou)?r\b|per\s+hour|לשעה|שעתי|בתשלום|אשלם|נשלם",
     re.IGNORECASE)
 
 # Unpaid community / volunteer / data-collection / survey asks
@@ -1099,6 +1196,14 @@ NOISE_RE = re.compile(
     r"|לייב\s+זום|זום\s+חינמי|פה\s+נרשמים|להיכנס\s+לסרטון|לצפייה\s+בסרטון|אני\s+מרצה"
     r"|masterclass|webinar|meetup|workshop\s+(on|for)|register\s+now|enroll"
     r"|free\s+course|bootcamp|interview\s+prep|career\s+guidance|coaching)",
+    re.IGNORECASE)
+# A client saying what it is NOT ("לא קורס אינטרנטי ולא סילבוס", "not a course") is
+# blanked before NOISE_RE: that phrasing killed a paying "set up Claude in my business"
+# ask as a course ad (2026-11-24).
+NEGATED_NOISE_RE = re.compile(
+    r"(?<![א-ת])(ו?לא|בלי|ללא)\s+(עוד\s+)?(קורס|סדנה|סדנת|וובינר)(?![א-ת])"
+    r"|\b(not|no|without|rather\s+than|instead\s+of)\s+(an?\s+|another\s+)?(online\s+)?"
+    r"(course|webinar|bootcamp|masterclass)s?\b",
     re.IGNORECASE)
 
 # Partnership / co-founder / equity-only asks -> separate low-priority bucket
@@ -1195,7 +1300,12 @@ INTENT_REQUIRED_SOURCES = {"r/computervision", "r/MachineLearningJobs",
 # Same rule as above, but keyed on the source ROOT, for sources whose label carries
 # a dynamic suffix. whatsapp/<group> messages are chat: nearly every one mentions a
 # tech word, so a post needs a domain term AND a hiring-intent term to pass.
-INTENT_REQUIRED_ROOTS = {"whatsapp"}
+# "r" since 2026-12-01: subs outside INTENT_REQUIRED_SOURCES (r/PythonJobs,
+# r/forhire, r/freelances_forhire) passed on a bare "freelance" - which every
+# self-offer there says. 30d replay of the 160 leads >=6: it dropped showcases,
+# scam KYC asks and template posts, and one real ask whose "Looking for AI/ML
+# engineer" HIRE_INTENT_RE now covers.
+INTENT_REQUIRED_ROOTS = {"whatsapp", "r"}
 
 # Domain QUESTIONS in group chat ("anyone know how to OCR Hebrew invoices?") are a
 # second kind of lead: Or answers in the group or by DM, and the asker becomes a
@@ -1209,7 +1319,12 @@ INTENT_REQUIRED_ROOTS = {"whatsapp"}
 WA_JOB_CARD_RE = re.compile(
     r"(secrethunter\.io/jobz/|hiremetech\.com/job/|Level:\s*(Junior|Mid|Senior)"
     r"|ㅤ\s*(Junior|Mid|Senior|Techlead|Teamleader|Student)\b"
-    r"|דרוש/ה|לתפקיד|למשרה|למשרת)", re.IGNORECASE)
+    r"|דרוש/ה|לתפקיד|למשרה|למשרת"
+    # an employer recruiting staff: "מחפשים עבודה? ... תעבירו לי קורות חיים" (one
+    # twodo hiring PMs, pushed at 7 on 2026-12-01)
+    r"|(?<![א-ת])מחפש(?:ים|ות)?\s+עבודה\s*\?"
+    r"|(?:שלח|שלחו|תשלחו|העבירו|תעבירו|להעביר|לשלוח|מוזמנים\s+לשלוח)\s+(?:לי\s+|אלי\s+|אליי\s+)?(?:את\s+)?"
+    r"(?:קורות\s+(?:ה)?חיים|קו\"ח|קו״ח|cv\b))", re.IGNORECASE)
 
 QUESTION_ROOTS = {"whatsapp"}
 QUESTION_RE = re.compile(

@@ -15,7 +15,9 @@ HERE = Path(__file__).resolve().parent
 os.chdir(HERE)
 sys.path.insert(0, str(HERE))
 os.environ.setdefault("AGENT_LOG", str(HERE / "reddit_loop.log"))
-sys.argv = ["main.py", "--only", "reddit_trickle,cloud_sync,agency_mail,email_fb,wa_rate"]
+# feedback (2026-12-01): Telegram replies and verdict buttons are read HERE,
+# where the pushes come from; the cloud skips it while this loop's heartbeat lives
+sys.argv = ["main.py", "--only", "reddit_trickle,cloud_sync,agency_mail,email_fb,wa_rate,feedback"]
 
 import main  # noqa: E402
 

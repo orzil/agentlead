@@ -29,8 +29,11 @@ import config
 # The +1 for a two-day-old post is not just symmetry with the penalty: being
 # early is most of the advantage on a direct channel. Few replies so far, the
 # poster is still reading the thread, and nobody has been chosen yet.
+# 2026-12-01: the +1 bonus is gone. It sat on 135 of the 165 pushes in 30 days and
+# turned a seller's 8 into a 9, so a score stopped meaning anything. Speed is still
+# the point - it comes from pushing within minutes, not from a bigger number.
 ADJUST_TIERS = [
-    (2, +1),      # posted in the last 48h - get in before the crowd
+    (2, 0),       # posted in the last 48h
     (7, 0),       # this week - full score, no adjustment
     (14, -1),     # last week
     (30, -2),     # this month
