@@ -360,8 +360,12 @@ URL plus the ~50-char snippet, through `pipeline.ingest`. Facts that cost time:
   so the bell tab is reloaded. Bump `version` in `fb_bell_ext/manifest.json` with every
   change: the extension reloads itself when the receiver's `GET /ext-version` is newer.
 
-**Feed reader (0.3.0, 2026-12-01, Or approved).** The same extension keeps a second pinned
-tab that visits `config.FB_FEED_GROUPS` sorted newest first (`?sorting_setting=CHRONOLOGICAL`),
+**Feed reader (0.3.x, 2026-12-01, Or approved).** The same extension keeps its own small
+window (0.3.1; a background tab is hidden, so Chrome stops rendering it and Facebook gave 0-1
+posts per visit). Chrome must run with `--disable-backgrounding-occluded-windows` (added to
+the taskbar and desktop shortcuts 2026-12-03), or a covered window is hidden too; with it,
+the first visit read 10 posts, `hidden=False`. If `fb_bell.log` shows `hidden=True` again,
+Chrome was started without the flag. The window visits `config.FB_FEED_GROUPS` sorted newest first (`?sorting_setting=CHRONOLOGICAL`),
 one group per 4-min tick, each group every `FB_FEED_GAP_MIN`+0-15 min, 07:00-23:30, never while
 Or's focused tab is Facebook. The content script scrolls a few screens (its only non-reading
 action) and returns post text, cut at "See more" (~120-450 chars), plus a permalink when one
