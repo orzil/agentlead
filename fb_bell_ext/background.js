@@ -141,14 +141,24 @@ const FEED_URL = "http://127.0.0.1:8765/feed-groups";
 const FEED_TICK_MIN = 4;
 const FEED_TIMEOUT_MS = 3 * 60 * 1000;
 
+// 0.3.1: the reader lives in its OWN small window. A background tab is hidden, Chrome
+// stops rendering it, and Facebook then renders 1 post however far it scrolls (measured
+// 2026-12-03: posts=1 hidden=True on 3 groups vs 16 posts visible). A separate window
+// counts as visible unless another window covers it completely.
 async function readerTab() {
-  const { readerTabId } = await chrome.storage.local.get("readerTabId");
+  const { readerTabId, readerInWindow } = await chrome.storage.local.get(["readerTabId", "readerInWindow"]);
   if (readerTabId) {
-    try { return await chrome.tabs.get(readerTabId); } catch (e) { /* closed */ }
+    try {
+      const t = await chrome.tabs.get(readerTabId);
+      if (readerInWindow) return t;
+      chrome.tabs.remove(t.id);            // the 0.3.0 pinned tab in Or's own window
+    } catch (e) { /* closed */ }
   }
-  const t = await chrome.tabs.create({ url: "about:blank", active: false, pinned: true });
+  const w = await chrome.windows.create({ url: "about:blank", focused: false, type: "normal",
+                                          width: 520, height: 900, left: 0, top: 0 });
+  const t = w.tabs[0];
   chrome.tabs.update(t.id, { autoDiscardable: false });
-  await chrome.storage.local.set({ readerTabId: t.id });
+  await chrome.storage.local.set({ readerTabId: t.id, readerInWindow: true });
   return t;
 }
 
