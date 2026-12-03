@@ -1,5 +1,6 @@
 a1tradingfxanalysis
 aiindiajobs
+alljvmjobs
 artificial_intelligence_in
 codeprogrammer
 cryptwallstreetcalls
@@ -30,6 +31,7 @@ machinelearning9
 machinelearning_deeplearning
 mohammed_alhassani1
 neuro_channel
+neuro_text
 newhrvacancies
 proglib_jobs
 py_interview_lib
