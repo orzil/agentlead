@@ -31,7 +31,9 @@ survive a cancelled run. If you add a slow fetcher, put it with them, or split t
 
 **Scoring is a hybrid** (`scorer.py`): Gemini free tier first, then **local Ollama**
 (`qwen2.5:7b`) once Gemini's daily quota dies. Measured 2026-08-06: that quota is ~20 requests/day
-on Or's key and behaves project-wide, so Ollama does most of the volume. A per-day 429 short-
+on Or's key and behaves project-wide, so Ollama does most of the volume. An Ollama error other than a refused connection pauses it 10 min only:
+until 2026-12-04 one 500 switched it off for the life of `fb_bell` and the home loop, and
+Facebook leads were stored unscored once OpenRouter's daily limit ran out. A per-day 429 short-
 circuits rather than retrying — retrying it cost ~70s per lead and never succeeded.
 `score_lead` ends with deterministic guards, because the 7B model does not follow nuanced
 rules: `enforce_full_time` and `enforce_advice` cap scores, and `enforce_client_ask` floors a
@@ -364,8 +366,10 @@ URL plus the ~50-char snippet, through `pipeline.ingest`. Facts that cost time:
 window (0.3.1; a background tab is hidden, so Chrome stops rendering it and Facebook gave 0-1
 posts per visit). Chrome must run with `--disable-backgrounding-occluded-windows` (added to
 the taskbar and desktop shortcuts 2026-12-03), or a covered window is hidden too; with it,
-the first visit read 10 posts, `hidden=False`. If `fb_bell.log` shows `hidden=True` again,
-Chrome was started without the flag. The window visits `config.FB_FEED_GROUPS` sorted newest first (`?sorting_setting=CHRONOLOGICAL`),
+the first visit read 10 posts, `hidden=False`. A MINIMIZED window is hidden even with the
+flag (2026-12-04: a whole day of `hidden=True`), so 0.3.2 parks the window at the right
+screen edge and restores it whenever it finds it minimized (`reader_unminimized` heartbeat).
+If `fb_bell.log` still shows `hidden=True`, Chrome was started without the flag. The window visits `config.FB_FEED_GROUPS` sorted newest first (`?sorting_setting=CHRONOLOGICAL`),
 one group per 4-min tick, each group every `FB_FEED_GAP_MIN`+0-15 min, 07:00-23:30, never while
 Or's focused tab is Facebook. The content script scrolls a few screens (its only non-reading
 action) and returns post text, cut at "See more" (~120-450 chars), plus a permalink when one

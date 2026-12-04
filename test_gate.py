@@ -424,6 +424,9 @@ def run() -> int:
         got = prefilter.classify(Lead(source=source, url="https://example.com/x",
                                       raw_text=text, posted_at=posted))
         ok = got == expected
+        # Or's "not relevant" tap names no gate: any rejection honours it
+        if name.startswith("user:") and expected.startswith("gate_") and got.startswith("gate_"):
+            ok = True
         if not ok:
             failed.append((name, expected, got))
         print(f"{'PASS' if ok else 'FAIL'}  {expected:16} got={got:16} {name}")

@@ -276,6 +276,12 @@ def fetch_next(conn) -> tuple[list[Lead], bool]:
         headers = ({"Authorization": f"bearer {_oauth_token(client)}"}
                    if kind == "oauth-search" else {})
         r = client.get(url, params=params, headers=headers)
+        # Arctic Shift answers a transient 422/5xx (its query timed out) on ~1 read in 4
+        # (measured 2026-12-04: every feed 24-30 times in 3 days, a repeat seconds later
+        # is a 200). Skipping it cost each feed a whole ~26-min rotation, so retry once.
+        if r.status_code == 422 or r.status_code >= 500:
+            time.sleep(6)
+            r = client.get(url, params=params, headers=headers)
     if r.status_code == 429:
         reset = float(r.headers.get("x-ratelimit-reset", "30") or 30)
         db.kv_set(conn, "reddit_trickle_wait", str(time.time() + reset + 2))

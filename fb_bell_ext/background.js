@@ -145,17 +145,57 @@ const FEED_TIMEOUT_MS = 3 * 60 * 1000;
 // stops rendering it, and Facebook then renders 1 post however far it scrolls (measured
 // 2026-12-03: posts=1 hidden=True on 3 groups vs 16 posts visible). A separate window
 // counts as visible unless another window covers it completely.
+// 0.3.2: a MINIMIZED window is hidden even with the flag (2026-12-04: 203 visits, all
+// hidden=True, 1 post each, after the window was minimized). So the window is parked
+// at the right screen edge (Chrome clamps an off-screen left to a visible sliver), and
+// restored to "normal" whenever it is found minimized. Chrome refuses bounds less than
+// half on screen, so it sits half over the right edge of the screen Or's windows use.
+const W = 520, H = 900;
+
+async function parkBounds() {
+  let right = 1280;
+  try {
+    const wins = await chrome.windows.getAll({ windowTypes: ["normal"] });
+    const max = wins.filter((w) => w.state === "maximized");
+    const pool = max.length ? max : wins.filter((w) => w.state === "normal");
+    if (pool.length) right = Math.max(...pool.map((w) => (w.left || 0) + (w.width || 0)));
+  } catch (e) { /* keep the default */ }
+  return { left: Math.max(0, right - Math.ceil(W / 2) - 8), top: 0, width: W, height: H };
+}
+
+async function keepVisible(t, park) {
+  try {
+    const w = await chrome.windows.get(t.windowId);
+    if (w.state === "minimized") {
+      await chrome.windows.update(w.id, { state: "normal", focused: false });
+      post({ type: "heartbeat", state: "reader_unminimized" });
+      park = true;
+    }
+    if (park) await chrome.windows.update(w.id, { ...(await parkBounds()), focused: false });
+  } catch (e) { post({ type: "heartbeat", state: "reader_park_failed " + String(e).slice(0, 80) }); }
+}
+
 async function readerTab() {
-  const { readerTabId, readerInWindow } = await chrome.storage.local.get(["readerTabId", "readerInWindow"]);
+  const { readerTabId, readerInWindow, readerParked } =
+    await chrome.storage.local.get(["readerTabId", "readerInWindow", "readerParked"]);
   if (readerTabId) {
     try {
       const t = await chrome.tabs.get(readerTabId);
-      if (readerInWindow) return t;
+      if (readerInWindow) {
+        await keepVisible(t, !readerParked);  // a 0.3.1 window at the left edge: move it once
+        await chrome.storage.local.set({ readerParked: true });
+        return t;
+      }
       chrome.tabs.remove(t.id);            // the 0.3.0 pinned tab in Or's own window
     } catch (e) { /* closed */ }
   }
-  const w = await chrome.windows.create({ url: "about:blank", focused: false, type: "normal",
-                                          width: 520, height: 900, left: 0, top: 0 });
+  let w;
+  try {
+    w = await chrome.windows.create({ url: "about:blank", focused: false, type: "normal", ...(await parkBounds()) });
+  } catch (e) {
+    w = await chrome.windows.create({ url: "about:blank", focused: false, type: "normal", width: W, height: H });
+  }
+  await chrome.storage.local.set({ readerParked: true });
   const t = w.tabs[0];
   chrome.tabs.update(t.id, { autoDiscardable: false });
   await chrome.storage.local.set({ readerTabId: t.id, readerInWindow: true });

@@ -1260,7 +1260,10 @@ AI_TRAINING_RE = re.compile(
     r"|\bai[\s-]+(train(ing|er)s?|evaluat(or|ion)s?)\b(?!\s+(pipeline|infrastructure|cluster|code\b))"
     r"|\bai[\s-]+code\s+(evaluation|review)"
     r"|\bevaluat\w+[^.\n]{0,60}\bai[\s-]+(generated|written)\b"
-    r"|\bfrontier\s+ai\s+(labs?|models?)\b",
+    r"|\bfrontier\s+ai\s+(labs?|models?)\b"
+    # a digest of several rated roles ("$35/hr for visual reasoning, $20-$50/hr for
+    # accounting...") is an AI-training aggregator, not one client (Or: offtopic, 12-02)
+    r"|\$\d+[^\n$]{0,12}/\s*h(ou)?r\s+for\b[^\n]{0,80}\$\d+",
     re.IGNORECASE)
 
 # Sources whose listings are full-time by default (career boards) - a post there
@@ -1348,7 +1351,10 @@ QUESTION_BLOCK_RE = re.compile(
     r"(webinar|zoom|meetup|workshop|register|sign\s*up|join\s+(us|our)|we'?re\s+hiring"
     r"|years\s+of\s+experience|press\s+release|hybrid"
     r"|הרשמה|להירשם|נרשמים|הירשמו|הצטרפו|להצטרף|מפגש|לייב|זום|וובינר|הרצאה|מרצה|כנס|סדנה"
-    r"|לכתבה|כתבה|לפרטים|דרוש|משרה|משרות|מגייס|גיוס|דרישות|שנות\s+ניסיון|היברידי|חידה)",
+    r"|לכתבה|כתבה|לפרטים|דרוש|משרה|משרות|מגייס|גיוס|דרישות|שנות\s+ניסיון|היברידי|חידה)"
+    # a reply inside a running chat ("תודה, אז זו בעצם בעיה עם כל wf engine...?") has
+    # already been answered by someone else (Or: offtopic, 12-03)
+    r"|^\s*(תודה|תנקס|thanks|thank\s+you|thx)\b",
     re.IGNORECASE)
 QUESTION_MAX_CHARS = 600     # prose (URLs stripped); longer reads as an announcement
 

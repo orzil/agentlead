@@ -422,24 +422,33 @@ _ENGLISH_NOTE = ("\n\nWrite summary and reasoning in ENGLISH only - never Chines
 _CJK_RE = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
 
 
-_ollama_unavailable = False
+_ollama_down_until = 0.0
+_OLLAMA_RETRY_SECONDS = 10 * 60
+
+
+def _ollama_unavailable() -> bool:
+    return time.time() < _ollama_down_until
 
 
 def _score_ollama_safe(lead: Lead) -> LeadScore | None:
     """Ollama scoring that degrades to None instead of raising.
 
-    The fallback has to be silent where Ollama isn't installed - notably the
-    GitHub Actions runner - so the first connection failure disables it for the
-    process rather than logging once per lead.
+    Where Ollama isn't installed (the GitHub Actions runner) a refused connection
+    disables it for the process rather than logging once per lead. Any other
+    failure is a pause: until 2026-12-04 a single 500 (model reload while wa_rate
+    used it) switched Ollama off for the life of fb_bell and the home loop, and
+    every Facebook lead after OpenRouter's daily limit was stored unscored.
     """
-    global _ollama_unavailable
-    if _ollama_unavailable:
+    global _ollama_down_until
+    if _ollama_unavailable():
         return None
     try:
         return _score_ollama(lead)
     except Exception as e:
-        _ollama_unavailable = True
-        log.warning("Ollama unavailable (%s); storing leads unscored", str(e)[:120])
+        refused = isinstance(e, httpx.ConnectError)
+        _ollama_down_until = time.time() + (10 ** 9 if refused else _OLLAMA_RETRY_SECONDS)
+        log.warning("Ollama unavailable (%s); %s", str(e)[:120],
+                    "storing leads unscored" if refused else "retrying in 10 min")
         return None
 
 
@@ -668,7 +677,7 @@ def ask_author(lead: Lead) -> dict | None:
         if out:
             return out
     if config.LLM_FALLBACK_OLLAMA or config.LLM_BACKEND == "ollama":
-        if not _ollama_unavailable:
+        if not _ollama_unavailable():
             try:
                 r = httpx.post(
                     f"{config.OLLAMA_URL}/api/chat",
@@ -735,7 +744,7 @@ def _score_lead_any(lead: Lead) -> LeadScore | None:
         # scarce, higher-quality backend is therefore reserved for pitches, and
         # scoring falls to Ollama, which is unlimited and good enough at
         # structured classification.
-        if config.GEMINI_RESERVE_FOR_PITCH and not _ollama_unavailable:
+        if config.GEMINI_RESERVE_FOR_PITCH and not _ollama_unavailable():
             s = _score_ollama_safe(lead)
             if s is not None:
                 return s
@@ -1025,7 +1034,7 @@ def score_question(lead: Lead) -> dict | None:
             "(Reply with the JSON only. \"why\" and \"angle\" in ENGLISH; \"reply\" in the "
             "message's language, Hebrew or English. No Chinese, no Korean.)")
     raw = None
-    if not _ollama_unavailable:
+    if not _ollama_unavailable():
         try:
             r = httpx.post(
                 f"{config.OLLAMA_URL}/api/chat",
