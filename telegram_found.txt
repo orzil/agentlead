@@ -33,6 +33,7 @@ mohammed_alhassani1
 neuro_channel
 neuro_text
 newhrvacancies
+official_8max_en
 proglib_jobs
 py_interview_lib
 py_problems_lib
@@ -43,3 +44,4 @@ remotegeekjob
 roboticsjobs
 sqlspecialist
 techsparks
+yetanotherru
