@@ -530,6 +530,17 @@ _IGIL = r'href="(?:https://(?:www\.)?igroupsil\.com)?(/group/[^"#?]+)"'
 IL_DIR_SEEDS: list[tuple[str, str | None]] = [
     ("https://linktr.ee/llm.org.il", None),
     ("https://klicky.co.il/whatsapp-groups/", None),
+    # 2026-12-06 web research: hub pages that list Israeli business-owner / freelance groups
+    ("https://digital-id.co.il/wa/", None),
+    ("https://liortesta.com/%d7%a7%d7%91%d7%95%d7%a6%d7%95%d7%aa-%d7%95%d7%95%d7%90%d7%98%d7%a1"
+     "%d7%90%d7%a4-%d7%90%d7%99%d7%a0%d7%93%d7%a7%d7%a1-%d7%a2%d7%9d-%d7%9e%d7%90%d7%95%d7%aa-"
+     "%d7%a7%d7%91%d7%95%d7%a6%d7%95%d7%aa/", None),
+    ("https://www.wa-groups.co.il/Categories.aspx?categoryid=17", None),
+    ("https://www.wa-groups.co.il/Categories.aspx?categoryid=20", None),
+    ("https://www.wa-groups.co.il/Categories.aspx?categoryid=22", None),
+    ("https://wp-index.co.il/%D7%99%D7%96%D7%9E%D7%95%D7%AA-%D7%95%D7%A2%D7%A1%D7%A7%D7%99%D7%9D"
+     "-%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D/", None),
+    ("https://linktr.ee/miluim_biz", None),
     ("https://www.igroupsil.com/whatsapp/category/%D7%94%D7%99%D7%99%D7%98%D7%A7", _IGIL),
     ("https://www.igroupsil.com/whatsapp/category/%D7%A2%D7%91%D7%95%D7%93%D7%94", _IGIL),
 ] + [(_GH + q, None) for q in ("פרילנסרים", "יזמים", "עצמאים", "אוטומציה", "AI", "IL",
