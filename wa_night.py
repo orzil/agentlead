@@ -204,6 +204,15 @@ CLIENT_DDG_QUERIES = [
     'site:linktr.ee "chat.whatsapp.com" founders',
     'site:lu.ma "chat.whatsapp.com" AI builders',
     'site:lu.ma "chat.whatsapp.com" founders',
+    # 2026-12-06: only work-passing / Israeli business-owner groups are joined now
+    "קבוצת וואטסאפ מעבירים עבודות פרילנס",
+    "קבוצת וואטסאפ פרויקטים לפרילנסרים בינה מלאכותית",
+    "קבוצת וואטסאפ עצמאים ובעלי עסקים קטנים",
+    "קבוצת וואטסאפ דרוש פרילנסר",
+    "קבוצת וואטסאפ פרילנסרים ישראל",
+    'site:chat.whatsapp.com "פרילנסרים"',
+    'site:chat.whatsapp.com "בעלי עסקים"',
+    'site:chat.whatsapp.com "עצמאים"',
 ]
 CLIENT_REDDIT_QUERIES = [
     '"chat.whatsapp.com" founders', '"chat.whatsapp.com" saas',
@@ -236,7 +245,9 @@ def _apply_focus(focus: str) -> None:
 # --focus auto (the cron default since 2026-10-23): each slice takes the next
 # focus, so half of every night hunts client / work-passing groups. Before this
 # the client lists only ran when someone dispatched them by hand.
-FOCUS_ROTATION = ["client", "all", "client", "cv"]
+# 2026-12-06: cv dropped - CV/ML groups gave 0 leads in 7 weeks, and select_top
+# now keeps only work-passing / Israeli business-owner names (work_group).
+FOCUS_ROTATION = ["client", "client", "all"]
 
 
 def _auto_focus(conn) -> str:
@@ -256,6 +267,20 @@ CLIENT_SIDE_RE = re.compile(
     r"|freelanc|דרושים|פרילנס|משרות|פרויקטים|אוטומציה|יזמים|בעלי עסקים|עסקים)",
     re.IGNORECASE)
 IL_NAME_RE = re.compile(r"(israel|ישראל|tel[\s-]?aviv|\bIL\b)", re.IGNORECASE)
+_HEBREW_RE = re.compile(r"[א-ת]")
+
+
+def work_group(name: str, desc: str = "", region: str | None = None) -> bool:
+    """Only groups where work is handed out (Or, 2026-12-06). Measured over 270
+    joined groups: AI/dev chat communities, foreign founder groups and job boards
+    sent most of ~500 messages a day and ~0 leads. Kept: a freelance / project /
+    work-passing name (any language), or an Israeli business-owner / founder /
+    automation-for-business group."""
+    text = f"{name} {desc}"
+    if config.WA_FREELANCE_GROUP_RE.search(text):
+        return True
+    israeli = region == "IL" or IL_NAME_RE.search(name) or _HEBREW_RE.search(name)
+    return bool(israeli and config.WA_BUYER_GROUP_RE.search(text))
 
 # Names in a language/region Or can't use. Cheap guard that runs BEFORE the LLM:
 # the first night's list was full of "Pelatihan ... AI" (Indonesian), "Sandeco ...
@@ -1222,6 +1247,8 @@ def select_top(conn, n: int = 50, exclude: set[str] | None = None) -> list[sqlit
         if llm is not None and llm < 2:
             continue
         if llm is None and not _name_ok_without_llm(r["name"] or "", r["region"]):
+            continue
+        if not work_group(r["name"] or "", region=r["region"]):
             continue
         keep.append(r)
     keep.sort(key=_rank)

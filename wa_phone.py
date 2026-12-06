@@ -854,10 +854,12 @@ def _sheet_ok(title: str, desc: str, found_via: str | None) -> bool:
     43 joined job boards gave 0 leads). Off-topic, foreign or full-time-only
     groups are skipped without spending a join slot. In-group links are
     unvetted, so they must also show on-topic vocabulary (_on_topic)."""
-    if found_via == IN_GROUP:
-        return _on_topic(title, desc)
     import discover_whatsapp_groups as dwg
     import wa_night
+    if not wa_night.work_group(title, desc):
+        return False        # only work-passing / Israeli business-owner groups (2026-12-06)
+    if found_via == IN_GROUP:
+        return _on_topic(title, desc)
     if (config.WA_SKIP_GROUP_RE.search(title) or dwg.WA_NOISE_RE.search(title)
             or wa_night.FOREIGN_RE.search(title)):
         return False
@@ -1454,6 +1456,25 @@ def _autoskip_codes(conn, titles: dict[str, str]) -> set[str]:
         code = titles.get(src.removeprefix("whatsapp/"))
         if (code and n >= config.WA_DEADSKIP_MIN_MSGS and not useful
                 and _request_msgs(conn, src, since) < DEADSKIP_KEEP_REQUESTS):
+            out.add(code)
+    # No-lead groups (Or, 2026-12-06): 65 of 270 joined groups sent 7,826
+    # messages in 30 days, most of the reading, and not one scored >= 6 or got a
+    # good/applied tap. Gate passes and request wording did not predict a lead
+    # there, so only a real lead keeps a group. A group named for freelance /
+    # project work is kept anyway (rare posts, high value), and a group must
+    # have been read for the whole window before it can be dropped.
+    since = (datetime.now(timezone.utc)
+             - timedelta(days=config.WA_NOLEAD_DAYS)).isoformat()
+    full = (datetime.now(timezone.utc)
+            - timedelta(days=config.WA_NOLEAD_DAYS - 9)).isoformat()
+    for src, n, good, first_at in conn.execute(
+            "SELECT source, COUNT(*), SUM(COALESCE(score,0) >= 6 OR verdict IN "
+            "('good','applied')), MIN(fetched_at) FROM leads "
+            "WHERE source LIKE 'whatsapp/%' AND fetched_at >= ? GROUP BY source", (since,)):
+        title = src.removeprefix("whatsapp/")
+        code = titles.get(title)
+        if (code and n >= config.WA_NOLEAD_MIN_MSGS and not good and first_at <= full
+                and not config.WA_FREELANCE_GROUP_RE.search(title)):
             out.add(code)
     return out
 

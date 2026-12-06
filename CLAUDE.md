@@ -264,6 +264,13 @@ unmuted groups only; opening the app clears them). The sender and number sit in 
 An approved join request shows no invite sheet; it is detected when its name appears in the chat list
 or in a notification. Groups that are >=90% full-time cards over 7 days stop being opened
 (`WA_AUTOSKIP_*`).
+**Work groups only (Or, 2026-12-06).** 270 joined groups sent ~500 messages a day and gave
+~13 leads >=6 in 7 weeks, none confirmed good. So: a joined group with 20+ messages in 30
+days and no lead >=6 (or good/applied tap) is not opened (`WA_NOLEAD_*`, ~54 groups), unless
+its name is freelance/project work; only `wa_night.work_group` names (freelance/project
+wording, or an Israeli business-owner/founder group) are selected or pass the join sheet;
+the night drops the cv slice; and ❓ question pushes are off (`QUESTION_PUSH=0`, they were
+chat noise). Questions are still scored and stored as `question_low`.
 **Never run `--wa-pass` by hand while `wa_loop` is running one.** `dump()` pkills uiautomator on
 retry, so two passes kill each other's dumps (exit 137). Check for a running `--wa-pass` process
 first. The link is USB first, then the Wi-Fi address in the gitignored `.adb_wifi`. A phone

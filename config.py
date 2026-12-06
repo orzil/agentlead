@@ -748,7 +748,8 @@ WA_BUYER_GROUP_RE = re.compile(
     r"|saas|e-?commerce|startups?\b|סטארטאפ|product\s+managers?\s+(club|forum|community)"
     # client/work-passing communities (2026-10-20): where work is asked for or handed on
     r"|מנהלי\s+מוצר|העברת\s+(עבודות|פרויקטים)|לעסקים|אוטומצי(?:ה|ות)|n8n|no[\s-]?code|make\.com"
-    r"|zapier|small\s+business|business\s+owners)",
+    r"|zapier|small\s+business|business\s+owners|עצמאים|עסקים\s+קטנים|מעבירים\s+עבודות"
+    r"|(?<!מנהלי\s)פרוייקטים)",
     re.IGNORECASE)
 WA_SKIP_GROUP_RE = re.compile(
     r"(secret\s+(?!freelance|remote|machine)[\w&\s]+jobs?\b|career|קריירה|מחפשי\s+עבודה|job\s*seekers?|referal+y?|מנוסים"
@@ -779,6 +780,11 @@ WA_AUTOSKIP_FT_SHARE = float(env("WA_AUTOSKIP_FT_SHARE", "0.9"))
 # none scored >= 5 or became a question (wa_phone._autoskip_codes, 2026-11-11)
 WA_DEADSKIP_DAYS = int(env("WA_DEADSKIP_DAYS", "21"))
 WA_DEADSKIP_MIN_MSGS = int(env("WA_DEADSKIP_MIN_MSGS", "40"))
+# a joined group with >= MIN messages in DAYS and no lead >= 6 is not opened
+WA_NOLEAD_DAYS = int(env("WA_NOLEAD_DAYS", "30"))
+WA_NOLEAD_MIN_MSGS = int(env("WA_NOLEAD_MIN_MSGS", "20"))
+# ❓ question pushes from group chat: off (Or, 2026-12-06: they were chat noise)
+QUESTION_PUSH = env("QUESTION_PUSH", "0") == "1"
 
 # --- Night search rotation ----------------------------------------------------
 # DuckDuckGo challenges an IP after ~1-2 queries, so the three query families

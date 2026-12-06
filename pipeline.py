@@ -122,7 +122,7 @@ def _route_question(conn: sqlite3.Connection, lead_id: int, lead: Lead) -> str:
     conn.execute("UPDATE leads SET score=?, category='question', work_type='unclear', "
                  "summary=?, reasoning=?, reply_draft=? WHERE id=?",
                  (q["score"], q["why"], q["angle"], q.get("reply") or None, lead_id))
-    if q["score"] >= push_at:
+    if config.QUESTION_PUSH and q["score"] >= push_at:
         row = conn.execute("SELECT * FROM leads WHERE id=?", (lead_id,)).fetchone()
         msg_id = notifier.notify_question(row)
         if msg_id:
