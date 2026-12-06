@@ -749,7 +749,10 @@ WA_BUYER_GROUP_RE = re.compile(
     # client/work-passing communities (2026-10-20): where work is asked for or handed on
     r"|מנהלי\s+מוצר|העברת\s+(עבודות|פרויקטים)|לעסקים|אוטומצי(?:ה|ות)|n8n|no[\s-]?code|make\.com"
     r"|zapier|small\s+business|business\s+owners|עצמאים|עסקים\s+קטנים|מעבירים\s+עבודות"
-    r"|(?<!מנהלי\s)פרוייקטים)",
+    r"|(?<!מנהלי\s)פרוייקטים"
+    # Israeli business communities (2026-12-06): city / regional / industrial-zone owners
+    r"|קהיל[תה]\s+(?:ה)?עסקים|עסקים\s+(?:ב(?!מכירה)|מרחבי)|אזור\s+(?:ה)?(?:תעשי|תעסוקה)"
+    r"|א\.\s*(?:ה)?תעשי|נטוורקינג|דרופשיפינג|dropship|ספקים\s+ל|ux\s*/\s*ui)",
     re.IGNORECASE)
 WA_SKIP_GROUP_RE = re.compile(
     r"(secret\s+(?!freelance|remote|machine)[\w&\s]+jobs?\b|career|קריירה|מחפשי\s+עבודה|job\s*seekers?|referal+y?|מנוסים"
