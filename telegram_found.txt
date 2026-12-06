@@ -24,6 +24,7 @@ forgamedev
 forhr
 forproducts
 forpython
+generativeai_gpt
 getjobss
 jobforpr
 jobfortm
