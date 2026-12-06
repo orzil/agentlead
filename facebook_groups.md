@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-06T11:17:47+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-06T23:07:08+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
