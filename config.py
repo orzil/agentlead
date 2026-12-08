@@ -237,7 +237,12 @@ REDDIT_SEARCH_SUBS = ["jobboardsearch", "b2bforhire", "programmers_forhire",
                       "gameDevClassifieds", "RemoteJobs", "DevOpsJobs", "remotepython",
                       "WebDevJobs", "hiringcafe", "jobbit", "remotejs", "n8n_ai_agents",
                       "AI_developers"]
-REDDIT_SEARCH_TITLE_RE = re.compile(r"\b(hiring|task|paid)\b", re.I)
+# Widened 2026-12-08: clients also title a post "Looking for ...", "Need a ...",
+# "Freelance ...", or lead with the budget. Offers ("[For Hire]") that slip
+# through still die at SEEKER_RE / PROMO_RE in the gate.
+REDDIT_SEARCH_TITLE_RE = re.compile(
+    r"\b(hiring|task|paid|looking\s+for|need(s|ed)?|seeking|wanted|contract|freelance|budget)\b"
+    r"|\$\s?\d", re.I)
 # Consecutive non-200, non-429 answers from one feed label before the trickle
 # raises (-> one throttled Telegram alert). The 403 above ran 6 days unseen.
 REDDIT_FEED_FAIL_ALERT = 30
@@ -878,6 +883,14 @@ _DOMAIN_EN = [
     # 2026-11-16: the SMB-automation stack was only in _STRONG_EN, so "אוטומציה
     # בn8n" style asks died as offtopic. No \b: a Hebrew prefix glues on ("בn8n").
     r"n8n", r"make\.com", r"zapier", r"(web\s+)?scrap(ing|er)", r"\bAPI\s+integration",
+    # 2026-12-08: holes found by reading the gate against how clients write.
+    # "ChatGPT" never matched \bGPT\b, "chat bot" never matched "chatbot", and
+    # the tool names business owners ask about were only in AI_BUILD_RE.
+    # Lookarounds, not \b: a Hebrew prefix glues on ("בClaude").
+    r"chat\s+bot", r"(?<![a-z])(chat\s?gpt|claude|openai|langchain|llamaindex|agentic)(?![a-z])",
+    r"(?<![A-Za-z])MCP(?![A-Za-z])", r"voice\s+(agent|bot|ai)", r"prompt\s+engineer",
+    r"(whatsapp|telegram|discord|slack|trading|voice|sms)\s+bots?\b",
+    r"(?<![a-z])(airtable|gohighlevel|vapi|retell)(?![a-z])",
 ]
 # Hebrew client vocabulary that is too weak to count as a STRONG term (it must
 # not rescue spam or turn chat into a "question" lead), but is how Israeli
@@ -893,8 +906,10 @@ _DOMAIN_HE = [
     "ראייה ממוחשבת", "ראיה ממוחשבת", "עיבוד תמונה", "למידת מכונה",
     "בינה מלאכותית", "אלגוריתם", "זיהוי אובייקטים", "מודל שפה",
     "דאטה", "ויזואליזציה", "עיבוד וידאו", "זיהוי טקסט", "לגורתם",
-    "זיהוי תמונה", "בקרת איכות", "הדמיה רפואית", "אוטומציה", "סוכני AI",
+    "זיהוי תמונה", "בקרת איכות", "הדמיה רפואית", "אוטומצי", "סוכני AI",
     "דשבורד", "חשבוניות", "סריקת מסמכים", "בינה מלאכותית יוצרת",
+    # 2026-12-08 ("אוטומצי" above also covers the plural "אוטומציות", missed before)
+    "למידה עמוקה", "רשתות נוירונים", "זיהוי פנים", "זיהוי כתב", "סוכן קולי", "סוכנים קוליים",
 ]
 _ENGAGE_EN = [
     r"freelanc", r"contract", r"\bPOC\b", r"proof\s+of\s+concept", r"part[\s-]?time",
