@@ -29,8 +29,9 @@ tail (measured 2026-08-13); it is 50 now. Since 2026-10-23 `linkedin`, `reddit` 
 survive a cancelled run. If you add a slow fetcher, put it with them, or split the pass with
 `--only`/`--skip`.
 
-**Scoring is a hybrid** (`scorer.py`): Gemini free tier first, then **local Ollama**
-(`qwen2.5:7b`) once Gemini's daily quota dies. Measured 2026-08-06: that quota is ~20 requests/day
+**Scoring is a hybrid** (`scorer.py`). With `GEMINI_RESERVE_FOR_PITCH=1` (the default) the
+order is **local Ollama** (`qwen2.5:7b`) first, then Gemini, then OpenRouter/Groq/Cerebras; on a
+cloud runner Ollama is refused at once, so the cloud order is Gemini, then the providers. Measured 2026-08-06: that quota is ~20 requests/day
 on Or's key and behaves project-wide, so Ollama does most of the volume. An Ollama error other than a refused connection pauses it 10 min only:
 until 2026-12-04 one 500 switched it off for the life of `fb_bell` and the home loop, and
 Facebook leads were stored unscored once OpenRouter's daily limit ran out. A per-day 429 short-
@@ -45,7 +46,12 @@ Latin word ("בClaude") defeats `\b`, so use lookarounds there.
 **Before any push, `confirm_client` asks one narrow question** (2026-12-01): is the author a
 buyer, employer, seller or other, and is the work engineering. Gemini first (a handful of
 calls a day), then OpenRouter, then Ollama; seller caps at 2, employer/other at 4,
-non-engineering buyer at 3, and no answer leaves the score alone. The 7B scorer had pushed
+non-engineering buyer at 3, and no answer leaves the score alone. Its first week it cut
+pushes from 6.9 to 2.7 a day; ~44 of 50 caps were right and ~5 were real leads, so three
+deterministic overrides follow the answer (2026-12-08): a hiring title with
+freelance/contract/part-time is a buyer, a "lacking a supplier" post is a buyer, and a bell
+snippet with a visible ask is not capped as a seller. **A drop in pushes after this check is
+mostly garbage removed, not leads lost. Do not loosen it globally.** The 7B scorer had pushed
 ~17 self-offers, ~15 product launches and ~7 non-engineering jobs in 30 days despite the
 rubric. There is no freshness bonus any more, only the age penalty.
 
@@ -82,7 +88,7 @@ python -X utf8 discover_whatsapp_groups.py --search --write   # find joinable Wh
 python -X utf8 discover_fb_groups.py --write # FB group join list (add --search/--probe in CLOUD)
 python -X utf8 sync_cloud.py                 # pull + decrypt the newest cloud leads.db.enc, merge
 python -X utf8 main.py --wa-pass             # one WhatsApp phone pass (what wa_loop runs)
-python -X utf8 main.py --only reddit_trickle,cloud_sync,agency_mail,email_fb,wa_rate,feedback   # home loop (what reddit_loop.pyw runs)
+python -X utf8 main.py --only reddit_trickle,cloud_sync,agency_mail,email_fb,wa_rate,feedback,discourse   # home loop (what reddit_loop.pyw runs)
 python -X utf8 wa_night.py --rate-home       # rate the cloud's unrated WhatsApp group names with local Ollama
 python -X utf8 wa_phone.py --wifi-setup      # cable plugged in: enable the Wi-Fi adb fallback
 python -X utf8 wa_phone.py --add-targets f.txt  # queue vetted invite links (name | url) ahead of the hunt list
@@ -188,6 +194,20 @@ one job tuple.
   (r/jobboardsearch alone posts ~1,350/day). The queries below run only with
   `REDDIT_CLIENT_ID/SECRET` (app-only OAuth, `_oauth_token`). A feed failing 30 times in a
   row raises so `run_job_safe` alerts.
+- **Discourse forums** (`discourse_fetcher.py`, 2026-12-08) — job categories of tool communities
+  (Make "Hire Help", n8n Jobs, OpenCV, image.sc, Bubble, PyTorch, ROS) as `discourse/<label>`,
+  from the open `/c/<slug>/<id>.json` + `/t/<id>.json`. Cursor per feed in kv `discourse_<label>`
+  (highest topic id). Low volume (a few asks a week), almost no competition. n8n marks every
+  Jobs topic `closed`; that is not a signal. The client-ask categories use the loose gate, the
+  mixed ones are in `INTENT_REQUIRED_SOURCES` with `HIRE_INTENT_RE`. It runs in the home loop
+  and the cloud skips it while the home heartbeat is fresh, like Reddit.
+- **Web search** (`websearch_fetcher.py`, 2026-12-08, a trial) — Tavily API (1,000 free
+  searches/month, no card; the only free search API left) for LinkedIn posts (`linkedin/post`)
+  and Facebook group posts (`facebook/search`). No-op without `TAVILY_API_KEY`. 4 queries per
+  cloud pass, daily cap in kv `websearch_day`. `linkedin` is a DOMAIN_REQUIRED root, so the
+  fetcher itself keeps only posts with hiring intent.
+- **Silent boards alert** — most fetchers catch their own errors and return `[]`. `main._watched`
+  raises after 8 empty runs in a row (aijobs was a 403 for three months unnoticed; it is off now).
 - **Reddit sitewide search** (`reddit_fetcher.fetch_search`) — plain keyword queries rank
   semantically and return career-advice threads and seeker self-promos (measured: 14/20 passed
   the gate, 0 real). Queries anchor on `title:(hiring OR task)` instead. `search.rss` also mixes
@@ -202,7 +222,8 @@ adding or renaming a fetcher. Sources fall back gracefully (e.g. `reddit_fetcher
 Shift when no API creds are set).
 
 **Facebook group discovery runs at night, in many small cloud runs.**
-`.github/workflows/fbnight.yml` fires every 30 min from 20:00–05:00 Israel. The cadence *is* the
+`.github/workflows/fbnight.yml` is scheduled every 15 min from 20:00–08:00 Israel (GitHub
+actually fires it only 3–5 times a day, measured 2026-12-08). The cadence *is* the
 design: DuckDuckGo challenges an IP after ~1 query and Facebook throttles after a handful of group
 loads, but **every GitHub run gets a fresh IP**, so ~20 small runs beat one long one that would be
 walled in minutes. Cursors in `discover_fb_groups.py` carry state between runs. Per run: 2 DDG
@@ -317,7 +338,7 @@ leads >=6 in 30 days, 32 of them from sitewide search). Anonymous Reddit allows 
 request per 10-20 s window from *any* IP, home included (`x-ratelimit-remaining: 0` after a
 single call), so the cloud's 19-feed bursts mostly collected 429s. `reddit_loop.pyw` (Startup
 folder, log `reddit_loop.log`) reads ONE feed every 40 s (`REDDIT_TRICKLE_SECONDS`), rotating
-`REDDIT_SUBS` + `REDDIT_SEARCH_SUBS` through Arctic Shift since 2026-11-17
+`SUBREDDITS` + `REDDIT_SEARCH_SUBS` through Arctic Shift since 2026-11-17
 (cursor in kv `reddit_trickle_i`; a 429 waits out `x-ratelimit-reset` without advancing it), so
 each feed is checked every ~26 min (39 feeds: 16 subs + 23 search-subs). It sets the repo variable `REDDIT_HOME_AT` every 20 min;
 `leadagent.yml` skips `reddit,reddit_search` while that is < 2h old, so the cloud takes Reddit

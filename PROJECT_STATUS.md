@@ -1,6 +1,6 @@
 # AgentLead — Project Status & Session Log
 
-*Last updated: 2026-11-24*
+*Last updated: 2026-12-08*
 
 A zero-cost lead-generation agent that monitors freelance/contract opportunities
 across the web, filters them to Or's niches (computer vision, OCR, image
@@ -1264,7 +1264,60 @@ load themselves. Receiver and home loop restarted. `test_gate.py` 94/94.
 - Optional: a MAIN-world script could read the full post behind "See more" from React props
   (not verifiable from the Chrome tool, which runs in an isolated world).
 
+## 2026-12-08: why pushes fell (Or: "barely got leads… more relevant, not garbage, more channels")
+
+**Measured.** Supply did not fall (~2,170 inserted/day, ~170 gate-passed/day). Pushes fell
+6.9/day -> 2.7/day on 12-02, the day `confirm_client` went live: it capped 50 of 77 leads that
+scored >=6 in the week. Read by hand, ~44 were the garbage Or complained about and ~4-6 were real
+leads. So the honest flow is ~2-3 good leads a day. All 3 "good" verdicts so far are Israeli
+Facebook group asks from the bell / feed reader. Only 5 verdicts exist in total.
+
+**Done.**
+- `confirm_client` overrides: a hiring title with freelance/contract/part-time is a buyer; "חסר לי
+  ספק" style supplier asks are buyers; a bell snippet with a visible ask is not capped as a seller.
+  `enforce_advice` now also reads the post for tool-recommendation asks. 14 new cases in `test_gate.py`.
+- Gate keywords: ChatGPT / Claude / OpenAI / "chat bot" / MCP / voice agent / X bot / אוטומציות
+  (plural) etc. **Measured weak**: of 9,038 offtopic rows in 7 days, 55 now pass and the sample was
+  all chatter. Wider `REDDIT_SEARCH_TITLE_RE` (looking for / need / freelance / contract / $):
+  on 7 subs' newest posts it added 24 kept posts, 5 passed the gate, at most 1 real. Kept because
+  cheap; do not expect leads from either.
+- Feed reader: 12 -> 18 groups (the ones with leads >=6 it did not visit), and a Telegram alert
+  when the reader window is hidden >30 daytime minutes (it was blind ~22 h on 12-07/08).
+- **New source `discourse/<label>`** (`fetchers/discourse_fetcher.py`): 8 forum job categories.
+  First real pass: 9 topics in 4 days, 0 pushed (best: an n8n accounting pilot that needs
+  Portuguese, scored 4). A 10-day dry run had 7 gate-passes, 3-4 of them real asks. Low volume,
+  near-zero competition.
+- **New job `websearch`** (Tavily API, LinkedIn posts + Facebook posts). Built, **never run**:
+  no key yet. It is a trial; see the fetcher docstring for the switch-off rule.
+- `leadagent.yml` uploads `leads.db.enc` too, so cloud finds come home after every pass, not only
+  after an `fbnight` run (those fire 3-5x a day, not 48).
+- Dead weight: aijobs off (403 since 09-02 from everywhere), Comeet Hailo removed (400),
+  LinkedIn scraper only in the 23:17 / 01:17 UTC passes, boards that return nothing 8 runs in a
+  row now alert, title-only Reddit cross-posts dedup (a $120-150/hr lead was pushed twice).
+
+**Channels checked and rejected 2026-12-08 (do not re-propose):** Telegram expansion (~150 handles
+probed: Russian marketing gigs or full-time feeds, 0 usable); Google Custom Search API (closed to
+new users); Brave Search API (needs a card); Serper (one-off credits); public SearXNG (429/403);
+Marginalia; Guru / Freelancehunt (403); Contra / Arc (JS shell); Codementor, Truelancer (404);
+Workana / Useme / Kwork (captcha, bid wars); Kolabtree (science consulting, ~0 ML); drushim /
+alljobs (full-time); mr.gov.il, World Bank, UNGM tenders (firm-scale); HN full-text search
+(only seekers outside the monthly threads); Discourse forums with no live job category
+(Hugging Face, Ultralytics, Roboflow, LangChain, OpenAI, Cursor, Streamlit, Retool, CrewAI,
+Latenode, Rasa, KNIME, Camunda); Make "Offer Help" (freelancers advertising).
+
+### Next session
+- After a week: pushes/day and verdicts vs the 12-02 -> 12-08 baseline (2.7/day); Discourse yield
+  per label (drop labels with 0 gate-passes); did any `confirm_client` override admit junk.
+- If `TAVILY_API_KEY` was set: `websearch` leads >=6 after 7 days, else switch it off.
+- `fb_bell.log`: the 6 new feed groups show "first visit" lines; any `hidden-window alert`.
+
 ## Open items
+- **Or's 5 minutes (2026-12-08), all free, no card:**
+  1. tavily.com sign-up -> `TAVILY_API_KEY=` in `.env` (turns on the LinkedIn/Facebook post search).
+  2. console.groq.com and cloud.cerebras.ai keys -> `GROQ_API_KEY=` / `CEREBRAS_API_KEY=` in
+     `.env`. The cloud's Gemini and OpenRouter quotas are spent most of the day, so cloud finds
+     are scored late.
+  Then tell Claude: the three become repo secrets with `gh secret set`.
 - **Or's to-do (decided 2026-11-11):** sign up to **Alignerr** (one-attempt assessment: prepare)
   and **Mercor** (CV + about 20 min AI interview). The profile text is in `talent_networks.md`.
   Don't buy equipment for a project before it has actually started.
