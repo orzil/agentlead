@@ -491,6 +491,15 @@ _ADVICE_CLAIM_RE = re.compile(
 # thread at 8
 _PAYS_RE = re.compile(r"\b(hire|hiring|paid|pay(ing)?\b(?!\s+attention)|budget|contractor|freelancer|"
                       r"quote|\$\s?\d)|שכר|תשלום|תקציב|פרילנסר|בתשלום", re.IGNORECASE)
+# The post itself asks which TOOL to use, not for a person. Pushed at 7 on
+# 2026-12-08: "מישהו מכיר תוכנה להפקת חשבוניות" and "free or low-cost AI avatar".
+_TOOL_REC_RE = re.compile(
+    r"(מכיר|מכירה|מכירים|ממליץ|ממליצה|ממליצים|המלצה|המלצות)\s+(על\s+|ל)?"
+    r"(תוכנה|תוכנת|תוכנות|כלי|כלים|אפליקצי|מערכת|פלטפורמ|אתר\s)"
+    r"|\b(recommend|know|suggest)\s+(a|an|any|some)\s+(good\s+|free\s+|cheap\s+|reliable\s+)*"
+    r"(tools?|software|apps?|platforms?|librar(y|ies)|services?)\b"
+    r"|\bfree\s+or\s+(low[\s-]cost|cheap)\b",
+    re.IGNORECASE)
 
 
 def enforce_advice(score: LeadScore | None, lead: Lead) -> LeadScore | None:
@@ -501,7 +510,9 @@ def enforce_advice(score: LeadScore | None, lead: Lead) -> LeadScore | None:
     if score is None or score.score <= ADVICE_CAP or score.budget_mentioned:
         return score
     said = " ".join(filter(None, (score.reasoning, score.summary)))
-    if _ADVICE_CLAIM_RE.search(said) and not _PAYS_RE.search(lead.raw_text or ""):
+    raw = lead.raw_text or ""
+    if ((_ADVICE_CLAIM_RE.search(said) or _TOOL_REC_RE.search(raw))
+            and not _PAYS_RE.search(raw)):
         score.reasoning = f"[advice only: was {score.score}/10] {score.reasoning or ''}".strip()
         score.score = ADVICE_CAP
         score.red_flags = list(score.red_flags or []) + ["advice only"]
@@ -623,6 +634,9 @@ Clues: a headline speaking TO the reader about their needs ("Got a project?",
 "Install a chatbot on your website", "Built an app? Now how do you get users")
 is an ad, so "seller". A cut preview ending in "..." that does not itself show
 someone looking for a person to do work is "other".
+A post titled "[Hiring] Freelance ..." or "Hiring a part-time / contract ..." is
+"buyer", not "employer". Someone who describes what they built and then says they
+lack or are looking for a supplier, developer or subcontractor is "buyer".
 engineering - true when the work asked for is software, AI, ML, data, computer
   vision or automation building, OR teaching, setting up or configuring AI tools
   (Claude, ChatGPT, agents, n8n) for someone; false when it is project/product
@@ -642,6 +656,14 @@ CONFIRM_SCHEMA = {
     "required": ["author", "engineering", "why"],
 }
 CONFIRM_CAPS = {"seller": 2, "other": 4, "employer": 4}
+_HIRING_TITLE_RE = re.compile(r"\bhiring\b|דרוש|מחפש", re.IGNORECASE)
+_SUPPLIER_ASK_RE = re.compile(
+    r"(חסר|חסרה)\s+לי\s+(ספק|מפתח|מתכנת|איש\s+מקצוע)"
+    r"|(מחפש|מחפשת|מחפשים)\s+(ספק|קבלן\s+משנה|שותף\s+טכנולוגי\s+לביצוע)"
+    r"|looking\s+for\s+(an?\s+)?(reliable\s+|trusted\s+)?(vendor|supplier|sub-?contractor"
+    r"|(dev(elopment)?|technical|implementation)\s+partner\s+to\s+(build|deliver|take))"
+    r"|need\s+(an?\s+)?sub-?contractor",
+    re.IGNORECASE)
 NOT_ENGINEERING_CAP = 3
 
 
@@ -711,6 +733,23 @@ def confirm_client(score: LeadScore | None, lead: Lead) -> LeadScore | None:
     # names an AI tool is Or's work (2026-11-24 decision)
     if not who["engineering"] and config.CLIENT_ASK_RE.search(raw) and config.AI_BUILD_RE.search(raw):
         who["engineering"] = True
+    # Real leads the check capped in its first week (2026-12-08 audit of 50 caps):
+    first = raw.strip().splitlines()[0] if raw.strip() else ""
+    if (who["author"] == "employer" and _HIRING_TITLE_RE.search(first)
+            and config.FLEX_RE.search(first)):
+        # "[Hiring] Freelance AI Developer", "Hiring a part-time Remote Backend
+        # Engineer": the title itself says it is not a salaried role
+        who["author"] = "buyer"
+    elif who["author"] in ("seller", "other") and _SUPPLIER_ASK_RE.search(raw):
+        # "בניתי לידידה מערכת... חסר לי ספק שאפשר לסמוך עליו": opens like a
+        # showcase, but the author is looking for someone to give work to
+        who["author"] = "buyer"
+    elif (who["author"] == "seller" and lead.source.split("/")[0] == "facebook"
+          and len(raw.strip()) < 90 and _SNIPPET_END_RE.search(raw.strip())
+          and config.CLIENT_ASK_RE.search(raw)):
+        # a cut bell snippet that visibly asks for a person: too little text to
+        # call it an ad; the feed reader re-scores it with the full post
+        return score
     cap = CONFIRM_CAPS.get(who["author"])
     flag = None
     if cap is None and not who["engineering"]:

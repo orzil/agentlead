@@ -371,7 +371,58 @@ CONFIRM_CASES = [
      "כדי לבנות מערכת טובה לעסק חייבים לחשוב על...", 8, None, 5),
     ("bell snippet with an ask kept", "facebook/x",
      "מחפש מישהו שיודע לבנות סוכן AI קולי לעסק...", 7, None, 7),
+    # 2026-12-08: real leads the check capped in its first week, and the caps
+    # next to them that were right
+    ("hiring title with freelance is a buyer", "r/forhire",
+     "[Hiring] Job spotlight: Freelance AI Developer\n\nWe need help with an agent.", 8,
+     {"author": "employer", "engineering": True, "why": "job ad"}, 8),
+    ("hiring title with part-time is a buyer", "hn/whoishiring",
+     "Hiring a part-time Remote Backend Engineer\n\nPython, some ML.", 6,
+     {"author": "employer", "engineering": True, "why": "job ad"}, 6),
+    ("hiring title, salaried, stays capped", "r/MachineLearningJobs",
+     "[Hiring] Senior AI Engineer\n\nJoin our team, send your CV.", 7,
+     {"author": "employer", "engineering": True, "why": "job ad"}, 4),
+    ("freelance only in the body stays capped", "r/hiring",
+     "We are hiring a Head of AI\n\nOur freelance network is growing.", 7,
+     {"author": "employer", "engineering": True, "why": "job ad"}, 4),
+    ("he: lacks a supplier is a buyer", "facebook/x",
+     "בניתי לידידה מערכת לניהול לקוחות, חסר לי ספק שאפשר לסמוך עליו להמשך הפיתוח", 7,
+     {"author": "seller", "engineering": True, "why": "showcase"}, 7),
+    ("showcase without an ask stays capped", "facebook/x",
+     "בניתי לידידה מערכת לניהול לקוחות, מוזמנים לנסות ולתת פידבק", 7,
+     {"author": "seller", "engineering": True, "why": "showcase"}, 2),
+    ("bell snippet with an ask survives a seller answer", "facebook/x",
+     "מחפש מפתח שיבנה לי בוט לוואטסאפ לעסק שלי, מי ש...", 7,
+     {"author": "seller", "engineering": True, "why": "ad"}, 7),
+    ("service ad stays capped", "facebook/x",
+     "בונים סוכני AI לעסקים, הקמה תוך שבוע, דברו איתנו", 6,
+     {"author": "seller", "engineering": True, "why": "ad"}, 2),
 ]
+
+# Tool-recommendation posts are advice, not leads (scorer.enforce_advice on the
+# post text): (name, source, text, score in, expected)
+ADVICE_CASES = [
+    ("he: knows an invoicing program", "facebook/x",
+     "מישהו מכיר תוכנה להפקת חשבוניות אוטומטית שעובדת עם AI?", 7, 4),
+    ("free or low-cost avatar tool", "r/AI_Agents",
+     "Is there a free or low-cost AI avatar I can use for my videos?", 7, 4),
+    ("recommend a developer is not a tool ask", "facebook/x",
+     "מישהו מכיר מפתח שיכול לבנות לי תוכנה להפקת חשבוניות? בתשלום", 7, 7),
+]
+
+
+def run_advice() -> list[tuple]:
+    import scorer
+    from models import LeadScore
+    failed = []
+    for name, source, text, model, expected in ADVICE_CASES:
+        lead = Lead(source=source, url="https://example.com/x", raw_text=text)
+        got = scorer.enforce_advice(LeadScore(score=model, summary="x"), lead).score
+        ok = got == expected
+        if not ok:
+            failed.append((f"advice: {name}", expected, got))
+        print(f"{'PASS' if ok else 'FAIL'}  advice  {expected:<8} got={got:<16} {name}")
+    return failed
 
 
 def run_confirm() -> list[tuple]:
@@ -432,11 +483,13 @@ def run() -> int:
         print(f"{'PASS' if ok else 'FAIL'}  {expected:16} got={got:16} {name}")
     failed += run_floor()
     failed += run_confirm()
-    total = len(cases) + len(FLOOR_CASES) + len(CONFIRM_CASES)
+    failed += run_advice()
+    total = len(cases) + len(FLOOR_CASES) + len(CONFIRM_CASES) + len(ADVICE_CASES)
     print()
     print(f"{total - len(failed)}/{total} passed"
           f"  ({len(CASES)} built-in, {len(cases) - len(CASES)} from your replies,"
-          f" {len(FLOOR_CASES)} client-ask floor, {len(CONFIRM_CASES)} author check)")
+          f" {len(FLOOR_CASES)} client-ask floor, {len(CONFIRM_CASES)} author check,"
+          f" {len(ADVICE_CASES)} tool-advice)")
     if failed:
         print("\nFAILURES:")
         for n, e, g in failed:
