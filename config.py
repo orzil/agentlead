@@ -259,6 +259,35 @@ REDDIT_TRICKLE_SECONDS = int(env("REDDIT_TRICKLE_SECONDS", "40"))
 # variable, epoch seconds) is younger than this.
 REDDIT_HOME_FRESH_SECONDS = 2 * 3600
 
+# --- Discourse forum job categories (fetchers/discourse_fetcher.py) ----------
+# (label, forum base, category JSON path, title filter or None). Probed
+# 2026-12-08: all open logged-out, real dates, most asks have 0-5 replies.
+# Estimated yield per week: make-hire 2-3, n8n-jobs 2, bubble 0.5-1, n8n-build
+# 0.5, ros 0.3, opencv / imagesc / pytorch ~0.25 each (those three are the
+# precise computer-vision ones). Dead or empty when probed, do not re-add
+# without a new measurement: Hugging Face, Ultralytics, Roboflow, LangChain,
+# OpenAI, Cursor, Streamlit, Retool, CrewAI, Latenode, Rasa, KNIME, Camunda;
+# Make "Offer Help" (cat 75) is freelancers advertising, 0 client asks.
+_DISCOURSE_PAY_TITLE_RE = re.compile(
+    r"\b(hir(e|ing)|paid|pay(ing)?|budget|freelanc|contractor|quote|estimate|for\s+hire"
+    r"|(looking|need|seeking)\s+(for\s+)?(someone|somebody|an?\s+(developer|dev|expert|freelancer)|help\s+building))\b",
+    re.I)
+DISCOURSE_FEEDS = [
+    ("make-hire", "https://community.make.com", "/c/hire-a-pro/hire-help/74.json", None),
+    ("n8n-jobs", "https://community.n8n.io", "/c/jobs/13.json", None),
+    ("n8n-build", "https://community.n8n.io", "/c/help-me-build-my-workflow/36.json",
+     _DISCOURSE_PAY_TITLE_RE),
+    ("opencv", "https://forum.opencv.org", "/c/gigs-and-jobs/10.json", None),
+    ("imagesc", "https://forum.image.sc", "/c/job-opportunities/11.json", None),
+    ("bubble", "https://forum.bubble.io", "/c/jobs-freelance/13.json", None),
+    ("pytorch", "https://discuss.pytorch.org", "/c/jobs/24.json", None),
+    ("ros", "https://discourse.ros.org", "/c/jobs/15.json", None),
+]
+DISCOURSE_FIRST_DAYS = 4          # how far back a feed's first run reaches
+DISCOURSE_TOPICS_PER_FEED = 8     # detail fetches per feed per run
+DISCOURSE_GAP_SECONDS = 1.5
+DISCOURSE_FAIL_ALERT = 12         # consecutive failed runs of one feed -> alert
+
 # --- LinkedIn ---------------------------------------------------------------
 # Logged-out "jobs-guest" endpoints; no account, no key. Searched with
 # f_JT=P,C,T (part-time/contract/temporary) - but LinkedIn applies that filter
@@ -980,7 +1009,7 @@ AI_BUILD_RE = re.compile(
     # the AI tools business owners ask about by name (2026-11-24)
     r"|(?<![a-z])(claude|gemini|copilot)(?![a-z])|chat\s*gpt|קלוד|צ.?אט\s*ג.?י?פי?טי|ג.?מיני|קופיילוט",
     re.IGNORECASE)
-CLIENT_ASK_SOURCES = {"facebook", "whatsapp", "telegram", "r"}   # source roots
+CLIENT_ASK_SOURCES = {"facebook", "whatsapp", "telegram", "r", "discourse"}   # source roots
 CLIENT_ASK_MAX_CHARS = 700
 CLIENT_ASK_FLOOR = 6
 
@@ -1328,7 +1357,13 @@ INTENT_REQUIRED_SOURCES = {"r/computervision", "r/MachineLearningJobs",
                            "r/hiring", "r/AI_Agents", "r/n8n", "r/automation",
                            "r/deeplearning", "r/LocalLLaMA", "r/search",
                            "facebook/Machine & Deep Learning Israel",
-                           "facebook/ML & Data Science Jobs Israel"}
+                           "facebook/ML & Data Science Jobs Israel",
+                           # forum categories that mix staff jobs, self-offers and
+                           # how-to threads in with client asks (2026-12-08); the
+                           # client-ask categories (make-hire, n8n-jobs, opencv)
+                           # use the loose gate
+                           "discourse/pytorch", "discourse/ros", "discourse/imagesc",
+                           "discourse/bubble", "discourse/n8n-build"}
 
 # Same rule as above, but keyed on the source ROOT, for sources whose label carries
 # a dynamic suffix. whatsapp/<group> messages are chat: nearly every one mentions a

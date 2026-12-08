@@ -19,7 +19,7 @@ SOURCE_ICONS = {
     "facebook": "\U0001F4D8", "upwork": "\U0001F7E2", "wellfound": "\U0001F680",
     "xplace": "\U0001F1EE\U0001F1F1", "secrettelaviv": "\U0001F1EE\U0001F1F1",
     "hn": "\U0001F7E0", "r": "\U0001F916", "linkedin": "\U0001F537",
-    "whatsapp": "\U0001F4AC",
+    "whatsapp": "\U0001F4AC", "discourse": "\U0001F9E9",
 }
 
 

@@ -26,6 +26,7 @@ from fetchers import (
     aijobs_fetcher,
     braintrust_fetcher,
     companies_fetcher,
+    discourse_fetcher,
     email_fetcher,
     facebook_public_fetcher,
     fbsearch_fetcher,
@@ -199,6 +200,10 @@ def job_jobicy(conn) -> None:
     pipeline.ingest_many(conn, jobicy_fetcher.fetch(), "jobicy")
 
 
+def job_discourse(conn) -> None:
+    pipeline.ingest_many(conn, discourse_fetcher.fetch(conn), "discourse")
+
+
 def job_mercor(conn) -> None:
     pipeline.ingest_many(conn, mercor_fetcher.fetch(), "mercor")
 
@@ -320,6 +325,9 @@ JOBS = [
     # (name, interval seconds, function)
     ("email", 5 * 60, job_email),           # Facebook / Upwork / Wellfound / LinkedIn alerts
     ("hn", 60 * 60, job_hn),
+    # forum job categories (Make, n8n, OpenCV, ...): direct client asks, ~20 s a
+    # run. Also in the home loop; the cloud skips it while the home heartbeat is fresh
+    ("discourse", 20 * 60, job_discourse),
     ("secrettlv", 2 * 3600, job_secrettlv),
     ("braintrust", 2 * 3600, job_braintrust),  # 100%-freelance marketplace
     ("aijobs", 2 * 3600, job_aijobs),          # dedicated AI/ML board

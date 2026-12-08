@@ -114,7 +114,7 @@ jobs:
           if [ -n "$BEAT" ] && [ $(( $(date +%s) - BEAT )) -lt 7200 ]; then
             # feedback too: Telegram gives each update to one poller, and the home
             # DB is the one that knows which message is which lead (2026-12-01)
-            SKIP="--skip reddit,reddit_search,feedback"
+            SKIP="--skip reddit,reddit_search,feedback,discourse"
             echo "home Reddit trickle alive - skipping Reddit and feedback here"
             # the same home loop reads Facebook group mail every 5 min
             export EMAIL_SKIP_SOURCES=facebook
