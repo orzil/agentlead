@@ -90,6 +90,9 @@ jobs:
           # constraint on how much the cloud can score. See PROJECT_STATUS.md.
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          # Search API for LinkedIn / Facebook posts (websearch job). Inert
+          # until the secret exists.
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           IMAP_USER: ${{ secrets.IMAP_USER }}
@@ -169,6 +172,31 @@ jobs:
         with:
           path: leads.db
           key: leadsdb-${{ github.run_id }}
+
+      # Encrypted snapshot for sync_cloud.py, same as fbnight.yml (2026-12-08).
+      # fbnight is scheduled 48x a night but GitHub fires it 3-5 times a day, so
+      # what this pass found waited up to ~12 h to reach the home DB. sync_cloud
+      # takes the newest leadsdb-* artifact whichever workflow made it.
+      # PUBLIC REPO: only the AES file is uploaded, never leads.db itself.
+      - name: Encrypt DB snapshot
+        if: always()
+        env:
+          DB_EXPORT_KEY: ${{ secrets.DB_EXPORT_KEY }}
+        run: |
+          if [ -n "$DB_EXPORT_KEY" ] && [ -f leads.db ]; then
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in leads.db -out leads.db.enc -pass env:DB_EXPORT_KEY
+          else
+            echo "no DB_EXPORT_KEY or no leads.db - snapshot skipped"
+          fi
+
+      - name: Upload DB snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: leadsdb-${{ github.run_id }}
+          path: leads.db.enc
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Upload run log
         if: always()

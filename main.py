@@ -39,6 +39,7 @@ from fetchers import (
     remotive_fetcher,
     secrettlv_fetcher,
     telegram_fetcher,
+    websearch_fetcher,
     weworkremotely_fetcher,
 )
 
@@ -200,6 +201,12 @@ def job_jobicy(conn) -> None:
     pipeline.ingest_many(conn, jobicy_fetcher.fetch(), "jobicy")
 
 
+def job_websearch(conn) -> None:
+    """LinkedIn posts + Facebook group posts through the Tavily search API.
+    No-op without TAVILY_API_KEY."""
+    pipeline.ingest_many(conn, websearch_fetcher.fetch(conn), "websearch")
+
+
 def job_discourse(conn) -> None:
     pipeline.ingest_many(conn, discourse_fetcher.fetch(conn), "discourse")
 
@@ -328,6 +335,7 @@ JOBS = [
     # forum job categories (Make, n8n, OpenCV, ...): direct client asks, ~20 s a
     # run. Also in the home loop; the cloud skips it while the home heartbeat is fresh
     ("discourse", 20 * 60, job_discourse),
+    ("websearch", 3 * 3600, job_websearch),    # search API, 4 queries a run; no-op without a key
     ("secrettlv", 2 * 3600, job_secrettlv),
     ("braintrust", 2 * 3600, job_braintrust),  # 100%-freelance marketplace
     ("aijobs", 2 * 3600, job_aijobs),          # dedicated AI/ML board

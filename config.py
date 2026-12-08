@@ -283,6 +283,44 @@ DISCOURSE_FEEDS = [
     ("pytorch", "https://discuss.pytorch.org", "/c/jobs/24.json", None),
     ("ros", "https://discourse.ros.org", "/c/jobs/15.json", None),
 ]
+# --- Search API (fetchers/websearch_fetcher.py): LinkedIn posts + Facebook posts
+# Tavily free tier: 1,000 searches a month, no card. 28 a day (4 per cloud pass)
+# stays under it. A trial: see the fetcher's docstring for the switch-off rule.
+TAVILY_API_KEY = env("TAVILY_API_KEY")
+WEBSEARCH_ENABLED = env("WEBSEARCH_ENABLED", "1") in ("1", "true", "yes")
+WEBSEARCH_DAILY_CAP = int(env("WEBSEARCH_DAILY_CAP", "30"))
+WEBSEARCH_QUERIES_PER_RUN = int(env("WEBSEARCH_QUERIES_PER_RUN", "4"))
+WEBSEARCH_TIME_RANGE = env("WEBSEARCH_TIME_RANGE", "week")
+_LINKEDIN_POST_QUERIES = [
+    '"looking for a freelance" computer vision engineer',
+    '"looking for a freelancer" AI agent automation',
+    '"need a contractor" OR "looking for a contractor" machine learning',
+    '"looking for someone" to build AI chatbot for our business',
+    '"freelance" OCR document extraction project help needed',
+    '"looking for a consultant" computer vision OR "image processing"',
+    '"recommend a" developer AI automation n8n freelance',
+    'מחפש פרילנסר בינה מלאכותית',
+    'מחפשים מפתח AI פרילנס לפרויקט',
+    'מחפש מומחה אוטומציה לעסק n8n',
+    'מחפשים פרילנסר ראייה ממוחשבת OR "עיבוד תמונה"',
+    'דרוש פרילנסר לבניית סוכן AI OR בוט',
+]
+
+
+def websearch_queries() -> list[tuple[str, str, str]]:
+    """(kind, domain, query), LinkedIn and Facebook interleaved. The Facebook
+    half reuses the intent queries written for the DuckDuckGo path, minus the
+    `site:` operator (the API takes the domain as a parameter)."""
+    fb = [q.replace("site:facebook.com/groups", "").strip() for q in FB_POST_INTENT_QUERIES]
+    out: list[tuple[str, str, str]] = []
+    for i in range(max(len(_LINKEDIN_POST_QUERIES), len(fb))):
+        if i < len(_LINKEDIN_POST_QUERIES):
+            out.append(("linkedin", "linkedin.com", _LINKEDIN_POST_QUERIES[i]))
+        if i < len(fb):
+            out.append(("facebook", "facebook.com", fb[i]))
+    return out
+
+
 DISCOURSE_FIRST_DAYS = 4          # how far back a feed's first run reaches
 DISCOURSE_TOPICS_PER_FEED = 8     # detail fetches per feed per run
 DISCOURSE_GAP_SECONDS = 1.5
