@@ -330,6 +330,12 @@ FB_FEED_GROUPS = [g for g in env("FB_FEED_GROUPS", ",".join([
     "cladue", "1027511938680919", "automationisrael", "1129872654348077", "367262456327",
     "freelancersnetworkingIL", "458346604817578", "1502756793303704", "freelance.hightech",
     "197859277728196", "216499291720732", "1920854911477422",
+    # 2026-12-08, after the first week: all 3 leads Or marked good came from this
+    # reader. Added the groups with leads >=6 in 30 days that it did not visit; the
+    # bell went silent on the first one after 2026-11-27 (4 leads >=6 before that).
+    # 18 groups at one per 4-min tick = each group about every 72 min.
+    "startups.investors.entrepreneurs.mentors.founders", "482067651607538",
+    "1958696927869936", "supertool", "1266824747259615", "high.tech.part.time.jobs.israel",
 ])).split(",") if g]
 FB_FEED_GAP_MIN = int(env("FB_FEED_GAP_MIN", "45"))      # per group, +0-15 min jitter
 FB_FEED_SCROLLS = int(env("FB_FEED_SCROLLS", "4"))

@@ -187,10 +187,39 @@ def _ingest_feed_post(conn, lead) -> str:
     return "upgraded:" + pipeline.process(conn, row["id"], lead)
 
 
+HIDDEN_ALERT_MIN = 30       # daytime minutes of hidden=True visits before one alert
+
+
+def _note_hidden(conn, hidden: bool, now: float) -> None:
+    """One Telegram line when the reader window has been hidden for a while.
+    2026-12-07/08: ~22 h of hidden=True visits (0-1 posts each) went unnoticed.
+    Chrome renders nothing in a hidden window, so the feed reader is blind."""
+    import db
+    import notifier
+    since = float(db.kv_get(conn, "fb_feed_hidden_since") or 0)
+    if not hidden:
+        if since:
+            db.kv_set(conn, "fb_feed_hidden_since", "0")
+        return
+    if not since:
+        db.kv_set(conn, "fb_feed_hidden_since", str(now))
+        return
+    if (_day_minutes(since, now) >= HIDDEN_ALERT_MIN
+            and db.kv_get(conn, "fb_feed_hidden_alerted") != str(since)):
+        sent = notifier._send_raw(
+            "⚠️ Facebook feed reader is blind: its Chrome window has been hidden since "
+            f"{datetime.fromtimestamp(since).strftime('%H:%M')}. Un-minimize the small "
+            "Facebook window, or restart Chrome from the taskbar shortcut.")
+        if sent:
+            db.kv_set(conn, "fb_feed_hidden_alerted", str(since))
+        log.info("hidden-window alert sent=%s", bool(sent))
+
+
 def _ingest_feed(conn, job: dict) -> None:
     import db
     import notifier
     from models import Lead
+    _note_hidden(conn, bool(job.get("hidden")), time.time())
     slug, name = job["slug"], job.get("name") or job["slug"]
     posts = [p for p in job.get("posts") or [] if len(feed_text(p.get("text") or "")) >= 25]
     empty = int(db.kv_get(conn, FEED_EMPTY_KV + slug) or 0)
