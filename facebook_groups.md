@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-07T12:33:17+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-08T05:34:07+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -25,6 +25,16 @@ it over IMAP. This is the ban-proof channel and it scales to unlimited groups.
 | 1 | GLOBAL | Mobile Developers Israel | https://www.facebook.com/groups/Mobile.Developers.Israel/ |
 | 1 | IL | מפתחים בשביל אחוזים | https://www.facebook.com/groups/1644220639231386/ |
 | 1 | IL | עבודה למפתחי אינטרנט (Web Devs IL) | https://www.facebook.com/groups/111444215533299/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/3501761776707095/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/1162970365658943/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/datin1/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/810244532098547/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/startups.investors.entrepreneurs.mentors.founders/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/1894771051403942/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/720332212292765/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/facebook.comgroupsaiforsmallbusinessowners/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/aiforsmallbusinessgrowth/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/352958686292104/ |
 
 ## Scraped automatically (public, 22)
 
@@ -55,23 +65,17 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (1348)
+## Not yet probed (1342)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
-- `352958686292104` (found via ddg)
 - `359828897763788` (found via ddg)
 - `1461801731341539` (found via ddg)
 - `732307635974765` (found via ddg)
 - `realaiforsmallbusiness` (found via ddg)
-- `facebook.comgroupsaiforsmallbusinessowners` (found via ddg)
-- `aiforsmallbusinessgrowth` (found via ddg)
 - `1368272169970017` (found via ddg)
 - `californiaentrepreneursstartups` (found via ddg)
-- `datin1` (found via ddg)
-- `810244532098547` (found via ddg)
 - `losangelesentrepreneursstartups` (found via ddg)
-- `startups.investors.entrepreneurs.mentors.founders` (found via ddg)
 - `289504808119115` (found via ddg)
 - `agencyacquisitionautomationcommunity` (found via ddg)
 - `2004638959986462` (found via ddg)
