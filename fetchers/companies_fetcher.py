@@ -32,7 +32,7 @@ GREENHOUSE = [  # slug -> label
 ]
 COMEET = [  # (uid, token, label) - tokens are long-lived, embedded in careers pages
     ("BA.00B", "ABB4B1D4062203155D855D8203155D815762031", "Pixellot (IL)"),
-    ("D5.007", "5D71D33348F348F1D331D3311852EB85D7BAE", "Hailo (IL)"),
+    # Hailo (IL) removed 2026-12-08: its Comeet token answers HTTP 400 (rotated)
     ("A6.005", "6A527DED4A6A52E8321396A503528D4A", "Trigo (IL)"),
     ("43.00F", "34F108B69E34F108B13DA17299ED13DAD3C", "Nanox AI (IL)"),
 ]

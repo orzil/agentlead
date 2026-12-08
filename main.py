@@ -190,15 +190,17 @@ def job_remotive(conn) -> None:
 
 
 def job_weworkremotely(conn) -> None:
-    pipeline.ingest_many(conn, weworkremotely_fetcher.fetch(), "weworkremotely")
+    pipeline.ingest_many(conn, _watched(conn, "weworkremotely", weworkremotely_fetcher.fetch()),
+                         "weworkremotely")
 
 
 def job_jobboards(conn) -> None:
-    pipeline.ingest_many(conn, jobboards_fetcher.fetch(), "jobboards")
+    pipeline.ingest_many(conn, _watched(conn, "jobboards", jobboards_fetcher.fetch()),
+                         "jobboards")
 
 
 def job_jobicy(conn) -> None:
-    pipeline.ingest_many(conn, jobicy_fetcher.fetch(), "jobicy")
+    pipeline.ingest_many(conn, _watched(conn, "jobicy", jobicy_fetcher.fetch()), "jobicy")
 
 
 def job_websearch(conn) -> None:
@@ -215,8 +217,29 @@ def job_mercor(conn) -> None:
     pipeline.ingest_many(conn, mercor_fetcher.fetch(), "mercor")
 
 
+EMPTY_RUNS_ALERT = 8
+
+
+def _watched(conn, name: str, leads: list) -> list:
+    """These fetchers catch their own errors and return [], so a dead source is
+    silent: aijobs answered 403 from 2026-09-02 and nobody was told for three
+    months. A board always lists something, so EMPTY_RUNS_ALERT empty runs in a
+    row raise, and run_job_safe sends its one throttled alert."""
+    key = f"empty_runs_{name}"
+    if leads:
+        if db.kv_get(conn, key, "0") != "0":
+            db.kv_set(conn, key, "0")
+        return leads
+    n = int(db.kv_get(conn, key, "0") or 0) + 1
+    db.kv_set(conn, key, str(n))
+    if n % EMPTY_RUNS_ALERT == 0:
+        raise RuntimeError(f"{name} returned nothing {n} runs in a row - source dead or blocked?")
+    return leads
+
+
 def job_braintrust(conn) -> None:
-    pipeline.ingest_many(conn, braintrust_fetcher.fetch(), "braintrust")
+    pipeline.ingest_many(conn, _watched(conn, "braintrust", braintrust_fetcher.fetch()),
+                         "braintrust")
 
 
 def job_aijobs(conn) -> None:
@@ -224,7 +247,8 @@ def job_aijobs(conn) -> None:
 
 
 def job_companies(conn) -> None:
-    pipeline.ingest_many(conn, companies_fetcher.fetch(), "companies")
+    pipeline.ingest_many(conn, _watched(conn, "companies", companies_fetcher.fetch()),
+                         "companies")
 
 
 def job_telegram(conn) -> None:
@@ -338,7 +362,9 @@ JOBS = [
     ("websearch", 3 * 3600, job_websearch),    # search API, 4 queries a run; no-op without a key
     ("secrettlv", 2 * 3600, job_secrettlv),
     ("braintrust", 2 * 3600, job_braintrust),  # 100%-freelance marketplace
-    ("aijobs", 2 * 3600, job_aijobs),          # dedicated AI/ML board
+    # aijobs: off since 2026-12-08. aijobs.net has answered 403 to every request
+    # since 2026-09-02, from the cloud and from home, plain and browser headers.
+    # ("aijobs", 2 * 3600, job_aijobs),
     ("companies", 6 * 3600, job_companies),    # curated AI/CV company boards
     ("telegram", 45 * 60, job_telegram),       # public channel previews
     ("weworkremotely", 2 * 3600, job_weworkremotely),

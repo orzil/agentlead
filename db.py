@@ -241,8 +241,11 @@ def insert_lead(conn: sqlite3.Connection, lead: Lead) -> int | None:
         prefix = title + "\n"
         row = conn.execute(
             "SELECT id FROM leads WHERE fetched_at > ? AND source LIKE 'r/%'"
-            " AND substr(raw_text, 1, ?) = ? LIMIT 1",
-            (week_ago, len(prefix), prefix)).fetchone()
+            # a title-only copy is stored stripped, with no "\n" after the title:
+            # 2026-12-07 a $120-150/hr contract was pushed from r/forhire and
+            # again from r/search because only the prefix form was compared
+            " AND (substr(raw_text, 1, ?) = ? OR trim(raw_text) = ?) LIMIT 1",
+            (week_ago, len(prefix), prefix, title)).fetchone()
         if row:
             conn.execute("UPDATE leads SET extra_urls = extra_urls || ' ' || ? WHERE id=?",
                          (lead.url, row["id"]))

@@ -122,6 +122,14 @@ jobs:
             # the same home loop reads Facebook group mail every 5 min
             export EMAIL_SKIP_SOURCES=facebook
           fi
+          # The LinkedIn guest scraper is bot-walled on most runs (429 -> 6 h
+          # cooldown) and gave 2 leads >=6 in 8 weeks, for 5-7 min a pass. It
+          # runs only in the 23:17 and 01:17 UTC passes; the alert-mail path
+          # (the `email` job) is unaffected. 2026-12-08.
+          HOUR=$(date -u +%H)
+          if [ "$HOUR" != "23" ] && [ "$HOUR" != "01" ]; then
+            if [ -n "$SKIP" ]; then SKIP="$SKIP,linkedin"; else SKIP="--skip linkedin"; fi
+          fi
           python -X utf8 main.py --once $SKIP
 
       # Mop up leads an EARLIER pass had to store unscored.
