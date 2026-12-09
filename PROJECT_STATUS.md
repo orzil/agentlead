@@ -1338,7 +1338,10 @@ Latenode, Rasa, KNIME, Camunda); Make "Offer Help" (freelancers advertising).
   theory: a link opened as a second tab in the reader's window, leaving the reader tab in the
   background. Extension 0.3.4 re-selects its own tab before a visit and logs
   `reader_reactivated`. **Unverified** - check `fb_bell.log` after 07:00: if visits are still
-  hidden without that heartbeat, the theory is wrong. The hidden-window Telegram alert fired
+  hidden without that heartbeat, the theory is wrong. 23:15: the extension reloaded itself to
+  0.3.4 and visits were visible again at once (12-13 posts), but with NO `reader_reactivated`
+  line - so the reload cured it and the cause is still not known. If it goes blind again, an
+  extension reload is the known cure; consider reloading it automatically after N hidden visits. The hidden-window Telegram alert fired
   twice that evening, as built.
 - **Held leads re-checked**: 47 caps from 6 days re-run; 2 pushed late (the "בניתי לידידה...
   ביקשה בוט AI" supplier ask and "[Hiring] Freelance AI Developer"). A daily **"Held back
