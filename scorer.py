@@ -569,7 +569,16 @@ _ASK_BLOCK_SUMMARY_RE = re.compile(
     # the floor overrides the model's budget doubts, never its domain judgment: an
     # "AI startup hiring a social marketer" matched AI_BUILD_RE on the company blurb
     r"no\s+(clear\s+|direct\s+)?(connection|relation|link)|not\s+(directly\s+|clearly\s+)?"
-    r"(related|aligned|relevant|connected)|unrelated|outside\s+(the\s+)?(engineer|his)", re.IGNORECASE)
+    r"(related|aligned|relevant|connected)|unrelated|outside\s+(the\s+)?(engineer|his)"
+    # 2026-12-09: "מחפש איש מכירות לשותפות... בנו את Aria מנהלת לקוחות AI" scored 1
+    # ("seeks a sales person") and was floored to 6 and pushed
+    r"|sales\s?(person|people|rep|man|partner)|salesperson|not\s+(an?\s+)?engineering"
+    r"|non.?(engineering|technical)", re.IGNORECASE)
+# ... and the same in the post itself: who is sought is not a builder
+_ASK_NOT_BUILDER_RE = re.compile(
+    r"(מחפש|מחפשת|מחפשים|דרוש|דרושה|דרושים)\s+(?:[^\s]+\s+){0,2}?"
+    r"(איש\s+מכירות|אשת\s+מכירות|אנשי\s+מכירות|סוכן\s+מכירות|סוכני\s+מכירות|איש\s+שיווק|שותף|שותפה|משקיע)"
+    r"|looking\s+for\s+(an?\s+)?(sales|marketing)\s|\bco-?founder\b", re.IGNORECASE)
 
 
 def enforce_client_ask(score: LeadScore | None, lead: Lead) -> LeadScore | None:
@@ -591,7 +600,9 @@ def enforce_client_ask(score: LeadScore | None, lead: Lead) -> LeadScore | None:
     if (_ASK_BLOCK_FLAG_RE.search(flags)
             or (_ASK_MONEY_FLAG_RE.search(flags) and _MONEY_IN_TEXT_RE.search(raw))
             or (_ASK_EQUITY_FLAG_RE.search(flags) and _EQUITY_IN_TEXT_RE.search(raw))
-            or _ASK_BLOCK_SUMMARY_RE.search(summary)):
+            or _ASK_BLOCK_SUMMARY_RE.search(summary)
+            or _ASK_BLOCK_SUMMARY_RE.search(score.reasoning or "")
+            or _ASK_NOT_BUILDER_RE.search(raw)):
         return score
     score.reasoning = f"[client ask: was {score.score}/10] {score.reasoning or ''}".strip()
     score.score = config.CLIENT_ASK_FLOOR

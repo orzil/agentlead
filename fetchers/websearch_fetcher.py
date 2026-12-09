@@ -20,7 +20,7 @@ from __future__ import annotations
 import logging
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import config
 import db
@@ -44,9 +44,59 @@ def _li_url(url: str) -> str | None:
 def _is_ask(text: str) -> bool:
     """A post is a candidate only when it is in the domain AND someone is being
     sought. The `linkedin` root is a DOMAIN_REQUIRED job-board source in the
-    gate, which would pass any post that merely mentions AI."""
+    gate, which would pass any post that merely mentions AI; and the loose
+    Facebook gate passes on an engagement word alone, which for a search query
+    like "דרוש פרילנסר" means delivery drivers and flats for sale (dry run
+    2026-12-09: 134 gate survivors, about a third of them that kind)."""
     return bool(config.DOMAIN_RE.search(text)
-                and (config.HIRE_INTENT_RE.search(text) or config.CLIENT_ASK_RE.search(text)))
+                and (config.HIRE_INTENT_RE.search(text) or config.CLIENT_ASK_RE.search(text)
+                     or config.ENGAGE_RE.search(text)))
+
+
+_LI_ACTIVITY_RE = re.compile(r"activity[-:](\d{19})")
+# Facebook's own age marker when the snippet carries it: "5w · Public"
+_FB_AGE_RE = re.compile(r"(?<![\w.])(\d{1,2})\s?(h|hrs?|d|w|mo|y)\s*·")
+_FB_AGE_DAYS = {"h": 0, "hr": 0, "hrs": 0, "d": 1, "w": 7, "mo": 30, "y": 365}
+
+
+def _li_posted(url: str) -> datetime | None:
+    """A LinkedIn activity id carries its creation time: the top 41 bits are
+    milliseconds since the epoch. The search API returns no date, and its
+    time_range is loose, so this is the only reliable age for a post."""
+    m = _LI_ACTIVITY_RE.search(url or "")
+    if not m:
+        return None
+    try:
+        return datetime.fromtimestamp((int(m.group(1)) >> 22) / 1000, tz=timezone.utc)
+    except (ValueError, OverflowError, OSError):
+        return None
+
+
+def lead_from(kind: str, res: dict) -> Lead | None:
+    """One search result -> Lead, or None when it is not a fresh, in-domain ask."""
+    text = f"{res.get('title') or ''}\n\n{res.get('content') or ''}".strip()
+    if len(text) < 40 or not _is_ask(text):
+        return None
+    now = datetime.now(timezone.utc)
+    if kind == "facebook":
+        url = canonical_post_url(res.get("url") or "")
+        if not url:
+            return None
+        posted = None
+        m = _FB_AGE_RE.search(text)
+        if m:
+            days = int(m.group(1)) * _FB_AGE_DAYS[m.group(2)]
+            if days > config.WEBSEARCH_MAX_AGE_DAYS:
+                return None
+            posted = now - timedelta(days=days)
+        return Lead(source="facebook/search", url=url, raw_text=text[:3000], posted_at=posted)
+    url = _li_url(res.get("url") or "")
+    if not url:
+        return None
+    posted = _li_posted(url)
+    if posted is None or (now - posted).days > config.WEBSEARCH_MAX_AGE_DAYS:
+        return None                 # undated LinkedIn post: cannot tell 2 days from 2 years
+    return Lead(source="linkedin/post", url=url, raw_text=text[:3000], posted_at=posted)
 
 
 def _budget(conn, want: int) -> int:
@@ -93,17 +143,11 @@ def fetch(conn) -> list[Lead]:
                 done += 1
                 found = 0
                 for res in r.json().get("results") or []:
-                    text = f"{res.get('title') or ''}\n\n{res.get('content') or ''}".strip()
-                    if kind == "facebook":
-                        url, source = canonical_post_url(res.get("url") or ""), "facebook/search"
-                    else:
-                        url, source = _li_url(res.get("url") or ""), "linkedin/post"
-                        if url and not _is_ask(text):
-                            url = None
-                    if not url or url in seen or len(text) < 40:
+                    lead = lead_from(kind, res)
+                    if lead is None or lead.url in seen:
                         continue
-                    seen.add(url)
-                    leads.append(Lead(source=source, url=url, raw_text=text[:3000]))
+                    seen.add(lead.url)
+                    leads.append(lead)
                     found += 1
                 log.info("  %-9s %-50s -> %d", kind, q[:50], found)
     finally:

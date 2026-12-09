@@ -314,19 +314,23 @@ WEBSEARCH_ENABLED = env("WEBSEARCH_ENABLED", "1") in ("1", "true", "yes")
 WEBSEARCH_DAILY_CAP = int(env("WEBSEARCH_DAILY_CAP", "30"))
 WEBSEARCH_QUERIES_PER_RUN = int(env("WEBSEARCH_QUERIES_PER_RUN", "4"))
 WEBSEARCH_TIME_RANGE = env("WEBSEARCH_TIME_RANGE", "week")
+# The API's time_range is loose (a "5w" Facebook post came back under "week"), so
+# age is checked again from the LinkedIn activity id / Facebook's own age marker.
+WEBSEARCH_MAX_AGE_DAYS = int(env("WEBSEARCH_MAX_AGE_DAYS", "10"))
 _LINKEDIN_POST_QUERIES = [
     '"looking for a freelance" computer vision engineer',
     '"looking for a freelancer" AI agent automation',
     '"need a contractor" OR "looking for a contractor" machine learning',
-    '"looking for someone" to build AI chatbot for our business',
     '"freelance" OCR document extraction project help needed',
-    '"looking for a consultant" computer vision OR "image processing"',
     '"recommend a" developer AI automation n8n freelance',
-    'מחפש פרילנסר בינה מלאכותית',
-    'מחפשים מפתח AI פרילנס לפרויקט',
     'מחפש מומחה אוטומציה לעסק n8n',
-    'מחפשים פרילנסר ראייה ממוחשבת OR "עיבוד תמונה"',
-    'דרוש פרילנסר לבניית סוכן AI OR בוט',
+    # 2026-12-09 dry run (44 queries, 56 gate survivors, ~15 real asks on reading):
+    # the Hebrew LinkedIn queries and "looking for a consultant" / "to build AI
+    # chatbot" returned no usable post and were dropped; these three are worded
+    # like the real asks that did come back.
+    '"I need" developer "AI agents" OR "AI agent" expert project',
+    '"contract opportunity" OR "contractor role" AI engineer OR "machine learning"',
+    '"looking to connect with" experts n8n OR "AI agents" OR "computer vision" project',
 ]
 
 

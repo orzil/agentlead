@@ -317,6 +317,9 @@ CASES = [
 # red flags, summary, expected score). The model's verdict is stubbed - this checks
 # the deterministic guard, which is what decides a push for these short asks.
 FLOOR_CASES = [
+    ("he: seeks a sales partner, not a builder", "facebook/search",
+     "מחפש איש מכירות לשותפות אנחנו שני שותפים שבנו את Aria מנהלת לקוחות AI לעסקים", 1,
+     [], "Seeks a sales person.", 1),
     ("he: private Claude lessons", "facebook/קלוד",
      "מחפשת מןרה פרטי לכמה שיעןרי קלוד לדברים ספציפים לע...", 4,
      ["vague scope"], "Seeks private lessons for a business.", 6),
