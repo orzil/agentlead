@@ -1311,13 +1311,43 @@ Latenode, Rasa, KNIME, Camunda); Make "Offer Help" (freelancers advertising).
 - If `TAVILY_API_KEY` was set: `websearch` leads >=6 after 7 days, else switch it off.
 - `fb_bell.log`: the 6 new feed groups show "first visit" lines; any `hidden-window alert`.
 
+## 2026-12-09 night: both keys in (Groq, Tavily), the search source goes live
+
+- **Groq** (`GROQ_API_KEY`, in `.env` and repo secrets). `llama-3.3-70b-versatile` left the free
+  plan on 2026-08-16, so the provider entry would have failed; now `openai/gpt-oss-120b` with
+  `qwen/qwen3.8-27b` and `openai/gpt-oss-20b` as backups. Measured: ~2,100 tokens a lead,
+  1,000 req/day and 8K tokens/min PER MODEL. The backlog step fired a call a second and every
+  model 429'd after 3 leads, so providers take a `min_gap` (17 s) and the chain waits for the
+  soonest one. Cloud pass after the fix: 25 backlog leads scored, 0 Groq 429s.
+- **Tavily / `websearch` is ON.** Dry run of 44 queries: 56 gate survivors, ~15 real asks on
+  reading. Then all cached results through the pipeline: **92 posts -> 13 pushed, 12 of them
+  real client asks** (LinkedIn "AI Chatbot Developer or Solution Provider", Facebook "מחפש מפתח/ת
+  AI פרקטי/ת לבניית סוכנים", "מחפשת מישהו... אוטומציות ובניית סוכנים. כמובן בתשלום", ...). The one
+  miss (a sales-partner ask floored to 6) is fixed in `enforce_client_ask`. Rules that came out
+  of the dry run: both kinds need DOMAIN + an intent word (the Hebrew "דרוש פרילנסר" queries
+  return drivers and flats); the API returns no date and `time_range` is loose, so a LinkedIn
+  post is dated from its activity id (top 41 bits = ms) and dropped after 10 days; Facebook
+  posts are dated only when the snippet carries "5w ·", **otherwise their age is unknown** -
+  watch for "old" verdicts. LinkedIn asks often have 10-60 comments: competition is real there.
+- **The local Ollama model vanished on 12-09 ~10:38** (`~/.ollama/models` recreated empty, most
+  likely an Ollama update; not this project's doing). Home scoring fell to Gemini/OpenRouter and
+  145 leads sat unscored until the Groq key arrived. `ollama pull qwen2.5:7b` restored it and
+  the backlog was scored. Nothing alerts on this: `scoring_watch` runs in the cloud pass only.
+- **Feed reader blind again, 12-09 18:08 -> night** (hidden=True, 1 post a visit), window
+  neither minimized nor covered (raising it changed nothing), Chrome had the flag. Working
+  theory: a link opened as a second tab in the reader's window, leaving the reader tab in the
+  background. Extension 0.3.4 re-selects its own tab before a visit and logs
+  `reader_reactivated`. **Unverified** - check `fb_bell.log` after 07:00: if visits are still
+  hidden without that heartbeat, the theory is wrong. The hidden-window Telegram alert fired
+  twice that evening, as built.
+- **Held leads re-checked**: 47 caps from 6 days re-run; 2 pushed late (the "בניתי לידידה...
+  ביקשה בוט AI" supplier ask and "[Hiring] Freelance AI Developer"). A daily **"Held back
+  yesterday"** Telegram message (home loop, `job_held_report`, after 08:00) now lists leads
+  scored 7+ then capped, so a wrong cap is visible.
+- First day of round 1: the 6 new feed groups are visited (13 visits each, first-visit recorded);
+  Discourse: 9 topics, 0 pushed; no loop errors.
+
 ## Open items
-- **Or's 5 minutes (2026-12-08), all free, no card:**
-  1. tavily.com sign-up -> `TAVILY_API_KEY=` in `.env` (turns on the LinkedIn/Facebook post search).
-  2. console.groq.com and cloud.cerebras.ai keys -> `GROQ_API_KEY=` / `CEREBRAS_API_KEY=` in
-     `.env`. The cloud's Gemini and OpenRouter quotas are spent most of the day, so cloud finds
-     are scored late.
-  Then tell Claude: the three become repo secrets with `gh secret set`.
 - **Or's to-do (decided 2026-11-11):** sign up to **Alignerr** (one-attempt assessment: prepare)
   and **Mercor** (CV + about 20 min AI interview). The profile text is in `talent_networks.md`.
   Don't buy equipment for a project before it has actually started.
