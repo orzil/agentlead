@@ -88,7 +88,7 @@ python -X utf8 discover_whatsapp_groups.py --search --write   # find joinable Wh
 python -X utf8 discover_fb_groups.py --write # FB group join list (add --search/--probe in CLOUD)
 python -X utf8 sync_cloud.py                 # pull + decrypt the newest cloud leads.db.enc, merge
 python -X utf8 main.py --wa-pass             # one WhatsApp phone pass (what wa_loop runs)
-python -X utf8 main.py --only reddit_trickle,cloud_sync,agency_mail,email_fb,wa_rate,feedback,discourse   # home loop (what reddit_loop.pyw runs)
+python -X utf8 main.py --only reddit_trickle,cloud_sync,agency_mail,email_fb,wa_rate,feedback,discourse,held_report,scoring_watch   # home loop (what reddit_loop.pyw runs)
 python -X utf8 wa_night.py --rate-home       # rate the cloud's unrated WhatsApp group names with local Ollama
 python -X utf8 wa_phone.py --wifi-setup      # cable plugged in: enable the Wi-Fi adb fallback
 python -X utf8 wa_phone.py --add-targets f.txt  # queue vetted invite links (name | url) ahead of the hunt list
@@ -201,11 +201,21 @@ one job tuple.
   Jobs topic `closed`; that is not a signal. The client-ask categories use the loose gate, the
   mixed ones are in `INTENT_REQUIRED_SOURCES` with `HIRE_INTENT_RE`. It runs in the home loop
   and the cloud skips it while the home heartbeat is fresh, like Reddit.
-- **Web search** (`websearch_fetcher.py`, 2026-12-08, a trial) — Tavily API (1,000 free
+- **Web search** (`websearch_fetcher.py`, live 2026-12-09) — Tavily API (1,000 free
   searches/month, no card; the only free search API left) for LinkedIn posts (`linkedin/post`)
-  and Facebook group posts (`facebook/search`). No-op without `TAVILY_API_KEY`. 4 queries per
-  cloud pass, daily cap in kv `websearch_day`. `linkedin` is a DOMAIN_REQUIRED root, so the
-  fetcher itself keeps only posts with hiring intent.
+  and Facebook group posts (`facebook/search`). First batch: 92 posts, 13 pushed, 12 real asks.
+  No-op without `TAVILY_API_KEY`. 4 queries per cloud pass, daily cap in kv `websearch_day`.
+  `lead_from` keeps a result only with DOMAIN + an intent word (the gate alone is too loose for
+  search results). The API gives no date and its `time_range` is loose: a LinkedIn post is dated
+  from its activity id (`id >> 22` = ms epoch) and dropped after 10 days; a Facebook post's age
+  is unknown unless the snippet shows "5w ·".
+- **Groq** (2026-12-09) — free, per model: 1,000 req/day, 8K tokens/min, ~2,100 tokens a lead.
+  Three models in `LLM_PROVIDERS`, each with `min_gap` 17 s; `_score_via_providers` waits for
+  the soonest paced provider instead of dropping the lead. Check Groq's deprecations page when
+  a model starts failing (llama-3.3-70b left the free plan in 2026-08). Re-scoring the 7B
+  model's 3-5 leads on Groq found nothing (45 tried); its lows are right.
+- **Ollama can lose its models** (2026-12-09: `ollama list` empty after an update, 145 leads
+  unscored). `ollama pull qwen2.5:7b` restores it. The home loop runs `scoring_watch` now.
 - **Silent boards alert** — most fetchers catch their own errors and return `[]`. `main._watched`
   raises after 8 empty runs in a row (aijobs was a 403 for three months unnoticed; it is off now).
 - **Reddit sitewide search** (`reddit_fetcher.fetch_search`) — plain keyword queries rank
@@ -397,7 +407,11 @@ the taskbar and desktop shortcuts 2026-12-03), or a covered window is hidden too
 the first visit read 10 posts, `hidden=False`. A MINIMIZED window is hidden even with the
 flag (2026-12-04: a whole day of `hidden=True`), so 0.3.2 parks the window at the right
 screen edge and restores it whenever it finds it minimized (`reader_unminimized` heartbeat).
-If `fb_bell.log` still shows `hidden=True`, Chrome was started without the flag. The window visits `config.FB_FEED_GROUPS` sorted newest first (`?sorting_setting=CHRONOLOGICAL`),
+If `fb_bell.log` still shows `hidden=True`, Chrome was started without the flag, or the reader
+tab is no longer the active tab of its window (0.3.4 re-selects it and logs
+`reader_reactivated`; theory from 2026-12-09, unverified). `fb_bell.py` sends one Telegram
+line after 30 daytime minutes of hidden visits. A daily "Held back yesterday" message
+(`job_held_report`, home loop) lists leads scored 7+ and then capped by the author check. The window visits `config.FB_FEED_GROUPS` sorted newest first (`?sorting_setting=CHRONOLOGICAL`),
 one group per 4-min tick, each group every `FB_FEED_GAP_MIN`+0-15 min, 07:00-23:30, never while
 Or's focused tab is Facebook. The content script scrolls a few screens (its only non-reading
 action) and returns post text, cut at "See more" (~120-450 chars), plus a permalink when one

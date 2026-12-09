@@ -1344,6 +1344,11 @@ Latenode, Rasa, KNIME, Camunda); Make "Offer Help" (freelancers advertising).
   ביקשה בוט AI" supplier ask and "[Hiring] Freelance AI Developer"). A daily **"Held back
   yesterday"** Telegram message (home loop, `job_held_report`, after 08:00) now lists leads
   scored 7+ then capped, so a wrong cap is visible.
+- **Groq second opinion on low scores: measured, NOT built.** 353 leads in 14 days sat at 3-5
+  on direct channels with an ask regex (328 of them Reddit). 45 re-scored on Groq: 39 went to
+  <=2, 1 went to 7 (a paid "expert panel" ad). The 7B model's lows are right; the misses are
+  not there. Do not re-propose. The day's 145-lead backlog scored on Groq gave 5 pushes.
+- The home loop now also runs `scoring_watch` (alert when >30 leads of the last 24 h are unscored).
 - First day of round 1: the 6 new feed groups are visited (13 visits each, first-visit recorded);
   Discourse: 9 topics, 0 pushed; no loop errors.
 
