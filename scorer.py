@@ -833,7 +833,9 @@ def _score_lead_any(lead: Lead) -> LeadScore | None:
         if not _daily_quota_exhausted and time.time() >= _provider_down_until.get("gemini", 0.0):
             try:
                 score = _score_gemini(lead)
-            except (httpx.HTTPError, RuntimeError) as e:
+            # ValueError: Gemini returned broken JSON (2026-12-09, one cloud lead was
+            # stored as 'error' and never re-scored); the providers get it instead
+            except (httpx.HTTPError, RuntimeError, ValueError) as e:
                 # 2026-10-24: every Gemini call timed out for a whole cloud run;
                 # the error escaped, each lead cost ~2 min and was stored as
                 # 'error' without the free providers ever being asked.
