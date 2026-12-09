@@ -130,7 +130,27 @@ LLM_PROVIDERS = [
         "name": "groq",
         "base": "https://api.groq.com/openai/v1",
         "key": env("GROQ_API_KEY"),
-        "model": env("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        # 2026-12-09: llama-3.3-70b-versatile left Groq's free plan on 2026-08-16
+        # (deprecations page; replacement openai/gpt-oss-120b). Free limits read
+        # from the docs that day, PER MODEL: 30 req/min, 1,000 req/day, 8K
+        # tokens/min, 200K tokens/day. One scoring call is ~2,700 tokens, so one
+        # model covers ~70 leads a day; the two backups below have their own
+        # buckets (~220 a day in all; the cloud scores ~50, ~150 with home off).
+        # UNTESTED until a key exists: check JSON output and max_tokens on the
+        # first real call.
+        "model": env("GROQ_MODEL", "openai/gpt-oss-120b"),
+    },
+    {
+        "name": "groq-backup",
+        "base": "https://api.groq.com/openai/v1",
+        "key": env("GROQ_API_KEY"),
+        "model": env("GROQ_BACKUP_MODEL", "qwen/qwen3.8-27b"),
+    },
+    {
+        "name": "groq-backup2",
+        "base": "https://api.groq.com/openai/v1",
+        "key": env("GROQ_API_KEY"),
+        "model": env("GROQ_BACKUP2_MODEL", "openai/gpt-oss-20b"),
     },
     {
         "name": "cerebras",
