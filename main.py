@@ -309,6 +309,50 @@ def job_digest(conn) -> None:
     log.info("digest: sent %d leads", len(rows))
 
 
+HELD_REPORT_HOUR = 8        # local time on the home PC
+HELD_REPORT_MAX = 8
+
+
+def held_report_text(conn, hours: int = 24) -> str | None:
+    """Leads the author check (scorer.confirm_client) capped from >=7 in the last
+    `hours`, newest first. A wrong cap is invisible otherwise: its first week it
+    held ~5 real leads among 50 and nobody could have known (2026-12-08)."""
+    import html
+    import re
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
+    rows = conn.execute(
+        "SELECT source, url, raw_text, reasoning FROM leads WHERE fetched_at >= ? "
+        "AND reasoning LIKE '[author=%' ORDER BY id DESC", (cutoff,)).fetchall()
+    lines = []
+    for r in rows:
+        m = re.match(r"\[author=(\w+), engineering=(\w+): was (\d+)/10", r["reasoning"] or "")
+        if not m or int(m.group(3)) < 7:
+            continue
+        first = " ".join((r["raw_text"] or "").split())[:90]
+        url = r["url"] if r["url"].startswith("http") else ""
+        link = f' <a href="{html.escape(url, quote=True)}">open</a>' if url else ""
+        lines.append(f"• <b>{m.group(3)}→held</b> ({m.group(1)}) "
+                     f"{html.escape(r['source'][:28])}: {html.escape(first)}{link}")
+    if not lines:
+        return None
+    more = f"\n…and {len(lines) - HELD_REPORT_MAX} more" if len(lines) > HELD_REPORT_MAX else ""
+    return ("\U0001F50E <b>Held back yesterday</b> (scored 7+, then judged not a client). "
+            "Skim for a real one:\n" + "\n".join(lines[:HELD_REPORT_MAX]) + more)
+
+
+def job_held_report(conn) -> None:
+    """Home loop only (the home DB is the one that scores Reddit and Facebook):
+    once a day after HELD_REPORT_HOUR, one Telegram message."""
+    today = datetime.now().strftime("%Y-%m-%d")
+    if datetime.now().hour < HELD_REPORT_HOUR or db.kv_get(conn, "held_report_date") == today:
+        return
+    text = held_report_text(conn)
+    if text:
+        notifier._send_raw(text)
+    db.kv_set(conn, "held_report_date", today)
+    log.info("held report: %s", "sent" if text else "nothing held")
+
+
 def job_scorecard(conn) -> None:
     """Sunday (Israel) Telegram: what each source produced this week and what
     Or's outreach got back - so dead sources get cut on numbers, not hunches.
@@ -423,7 +467,8 @@ def run_forever(only: str | None = None, skip: str | None = None) -> None:
     loop_only = [("reddit_trickle", config.REDDIT_TRICKLE_SECONDS, job_reddit_trickle),
                  ("agency_mail", 10 * 60, agency_mail.job),
                  ("email_fb", 5 * 60, job_email_fb),
-                 ("wa_rate", 6 * 3600, job_wa_rate)]
+                 ("wa_rate", 6 * 3600, job_wa_rate),
+                 ("held_report", 15 * 60, job_held_report)]
     pool = JOBS + loop_only
     jobs = [j for j in pool if (j[0] in wanted if wanted else j not in loop_only)
             and j[0] not in unwanted]
