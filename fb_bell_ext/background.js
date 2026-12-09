@@ -171,6 +171,15 @@ async function keepVisible(t, park) {
       post({ type: "heartbeat", state: "reader_unminimized" });
       park = true;
     }
+    // 0.3.4: the reader tab must be the ACTIVE tab of its window. 2026-12-09 18:08 the
+    // visits turned hidden=True (1 post each) for the rest of the day with the window
+    // neither minimized nor covered: a link opened as a second tab in the reader's
+    // window leaves the reader tab in the background, and a background tab is hidden.
+    // Selecting its own tab does not focus the window or touch Facebook.
+    if (!t.active) {
+      await chrome.tabs.update(t.id, { active: true });
+      post({ type: "heartbeat", state: "reader_reactivated" });
+    }
     if (park) await chrome.windows.update(w.id, { ...(await parkBounds()), focused: false });
   } catch (e) { post({ type: "heartbeat", state: "reader_park_failed " + String(e).slice(0, 80) }); }
 }

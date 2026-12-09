@@ -783,6 +783,8 @@ def confirm_client(score: LeadScore | None, lead: Lead) -> LeadScore | None:
         # "בניתי לידידה מערכת... חסר לי ספק שאפשר לסמוך עליו": opens like a
         # showcase, but the author is looking for someone to give work to
         who["author"] = "buyer"
+        if config.AI_BUILD_RE.search(raw):
+            who["engineering"] = True
     elif (who["author"] == "seller" and lead.source.split("/")[0] == "facebook"
           and len(raw.strip()) < 90 and _SNIPPET_END_RE.search(raw.strip())
           and config.CLIENT_ASK_RE.search(raw)):
