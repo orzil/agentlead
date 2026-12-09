@@ -319,6 +319,14 @@ def _openai_chat(provider: dict, system: str, user: str,
     name = provider["name"]
     if time.time() < _provider_down_until.get(name, 0.0):
         return None
+    # A per-minute token budget (Groq free: 8K tokens/min a model, ~3 scoring
+    # calls). 2026-12-09: the backlog step fired a call a second, so every Groq
+    # model answered 429 after its third lead and 20 leads stayed unscored.
+    gap = provider.get("min_gap", 0)
+    if gap:
+        if time.time() - _provider_last_call.get(name, 0.0) < gap:
+            return None             # not ready; the chain tries the next one
+        _provider_last_call[name] = time.time()
     for attempt in (1, 2):
         result, outcome = _openai_chat_once(provider, system, user, json_mode,
                                             max_tokens, temperature)
@@ -384,15 +392,35 @@ def _score_via_providers(lead: Lead) -> LeadScore | None:
     """Walk the free-provider chain until one returns a usable score."""
     schema_hint = (SYSTEM_PROMPT + "\n\nRespond with ONLY the JSON object, "
                    "no prose before or after.")
-    for p in config.active_providers():
-        raw = _openai_chat(p, schema_hint, _lead_prompt(lead))
-        if not raw:
-            continue
-        try:
-            return LeadScore.from_dict(json.loads(raw))
-        except (json.JSONDecodeError, KeyError, TypeError) as e:
-            log.info("%s returned unparseable JSON: %s", p["name"], str(e)[:60])
+    for round_ in (1, 2):
+        for p in config.active_providers():
+            raw = _openai_chat(p, schema_hint, _lead_prompt(lead))
+            if not raw:
+                continue
+            try:
+                return LeadScore.from_dict(json.loads(raw))
+            except (json.JSONDecodeError, KeyError, TypeError) as e:
+                log.info("%s returned unparseable JSON: %s", p["name"], str(e)[:60])
+        # nobody answered: if a paced provider is merely between calls, wait for
+        # the soonest one and go round once more instead of losing the lead
+        wait = _soonest_paced_provider()
+        if round_ == 2 or wait is None:
+            break
+        time.sleep(wait)
     return None
+
+
+_provider_last_call: dict[str, float] = {}
+
+
+def _soonest_paced_provider() -> float | None:
+    """Seconds until the first min_gap provider may be called again (None when
+    there is none, or it is parked)."""
+    now = time.time()
+    waits = [max(0.0, _provider_last_call.get(p["name"], 0.0) + p["min_gap"] - now)
+             for p in config.active_providers()
+             if p.get("min_gap") and now >= _provider_down_until.get(p["name"], 0.0)]
+    return min(waits) + 0.2 if waits else None
 
 
 def _score_ollama(lead: Lead) -> LeadScore:

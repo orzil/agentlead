@@ -139,18 +139,21 @@ LLM_PROVIDERS = [
         # UNTESTED until a key exists: check JSON output and max_tokens on the
         # first real call.
         "model": env("GROQ_MODEL", "openai/gpt-oss-120b"),
+        "min_gap": 17,     # 8K tokens/min a model = ~3.5 scoring calls
     },
     {
         "name": "groq-backup",
         "base": "https://api.groq.com/openai/v1",
         "key": env("GROQ_API_KEY"),
         "model": env("GROQ_BACKUP_MODEL", "qwen/qwen3.8-27b"),
+        "min_gap": 17,     # 8K tokens/min a model = ~3.5 scoring calls
     },
     {
         "name": "groq-backup2",
         "base": "https://api.groq.com/openai/v1",
         "key": env("GROQ_API_KEY"),
         "model": env("GROQ_BACKUP2_MODEL", "openai/gpt-oss-20b"),
+        "min_gap": 17,     # 8K tokens/min a model = ~3.5 scoring calls
     },
     {
         "name": "cerebras",
