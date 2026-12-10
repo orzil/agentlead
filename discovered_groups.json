@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T12:36:58+00:00",
- "count": 1366,
+ "generated": "2026-12-10T17:37:04+00:00",
+ "count": 1368,
  "groups": [
   {
    "slug": "1368272169970017",
@@ -10938,6 +10938,21 @@
    "last_checked": null
   },
   {
+   "slug": "1674742502744274",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T15:34:46+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1683018152704933",
    "name": null,
    "status": "pending",
@@ -18615,6 +18630,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-31T10:14:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "lovable.il",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T15:34:46+00:00",
    "last_checked": null
   },
   {
