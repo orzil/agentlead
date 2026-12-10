@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T06:37:18+00:00",
- "count": 1347,
+ "generated": "2026-12-10T12:36:58+00:00",
+ "count": 1366,
  "groups": [
   {
    "slug": "1368272169970017",
@@ -9438,6 +9438,21 @@
    "last_checked": null
   },
   {
+   "slug": "1025166646935100",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T09:56:59+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1025345130878473",
    "name": "Bubbles IQ",
    "status": "pending",
@@ -9738,6 +9753,21 @@
    "last_checked": null
   },
   {
+   "slug": "1116532432316685",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1117064764178434",
    "name": null,
    "status": "pending",
@@ -9903,6 +9933,21 @@
    "last_checked": null
   },
   {
+   "slug": "1206009149864028",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T09:56:59+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1224465495385964",
    "name": "Medical Practice Management Forum",
    "status": "pending",
@@ -9990,6 +10035,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-24T04:31:27+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1283855437217819",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T09:56:59+00:00",
    "last_checked": null
   },
   {
@@ -11043,6 +11103,21 @@
    "last_checked": null
   },
   {
+   "slug": "1738168866424224",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1744966859135739",
    "name": null,
    "status": "pending",
@@ -11370,6 +11445,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-09-25T00:17:09+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "192036031472131",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
    "last_checked": null
   },
   {
@@ -12078,6 +12168,21 @@
    "last_checked": null
   },
   {
+   "slug": "2361152124148725",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "238724269036673",
    "name": null,
    "status": "pending",
@@ -12105,6 +12210,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-31T10:14:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "2424974257725140",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
    "last_checked": null
   },
   {
@@ -12615,6 +12735,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-10T06:27:31+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "3071227019586423",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T09:56:59+00:00",
    "last_checked": null
   },
   {
@@ -13380,6 +13515,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-11-09T11:52:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "394931884559784",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T09:56:59+00:00",
    "last_checked": null
   },
   {
@@ -14223,6 +14373,21 @@
    "last_checked": null
   },
   {
+   "slug": "555018647134607",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T09:56:59+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "557768901584634",
    "name": "שיווק דיגיטלי",
    "status": "pending",
@@ -14370,6 +14535,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-09-21T09:30:28+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "582348725223952",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
    "last_checked": null
   },
   {
@@ -15693,6 +15873,21 @@
    "last_checked": null
   },
   {
+   "slug": "926737556348507",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T09:56:59+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "929987341305436",
    "name": "Real Estate Investors Forum",
    "status": "pending",
@@ -16200,6 +16395,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-21T19:58:18+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "MDLearing",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
    "last_checked": null
   },
   {
@@ -17463,6 +17673,21 @@
    "last_checked": null
   },
   {
+   "slug": "cvonly",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "cxforumsgroup",
    "name": "CX Forums Customer Experience Group",
    "status": "pending",
@@ -18168,6 +18393,21 @@
    "last_checked": null
   },
   {
+   "slug": "itjobinbangladesh",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T09:56:59+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "itjobsaustralia",
    "name": null,
    "status": "pending",
@@ -18525,6 +18765,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-21T22:04:47+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "mozikaim",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
    "last_checked": null
   },
   {
@@ -19248,6 +19503,21 @@
    "last_checked": null
   },
   {
+   "slug": "scoai.community",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "seestar",
    "name": null,
    "status": "pending",
@@ -19575,6 +19845,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-10-26T09:28:37+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "statistician",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T11:29:47+00:00",
    "last_checked": null
   },
   {

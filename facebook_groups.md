@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-10T06:37:18+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-10T12:36:58+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -65,7 +65,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (1354)
+## Not yet probed (1373)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -1172,6 +1172,25 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `kerjakosongit` (found via leads_db)
 - `351026295515616` (found via leads_db)
 - `469131266520886` (found via leads_db)
+- `3071227019586423` (found via leads_db)
+- `394931884559784` (found via leads_db)
+- `1206009149864028` (found via leads_db)
+- `1283855437217819` (found via leads_db)
+- `1025166646935100` (found via leads_db)
+- `555018647134607` (found via leads_db)
+- `926737556348507` (found via leads_db)
+- `itjobinbangladesh` (found via leads_db)
+- `statistician` (found via leads_db)
+- `2361152124148725` (found via leads_db)
+- `MDLearing` (found via leads_db)
+- `1738168866424224` (found via leads_db)
+- `cvonly` (found via leads_db)
+- `scoai.community` (found via leads_db)
+- `2424974257725140` (found via leads_db)
+- `582348725223952` (found via leads_db)
+- `1116532432316685` (found via leads_db)
+- `mozikaim` (found via leads_db)
+- `192036031472131` (found via leads_db)
 - `offroad4wdtrackssydney` (found via ddg)
 - `1271378943826323` (found via config)
 - `1164103449222930` (found via ddg)
