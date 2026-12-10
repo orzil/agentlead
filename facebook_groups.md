@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-09T15:51:49+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-10T06:37:18+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -65,7 +65,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (1342)
+## Not yet probed (1354)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -1160,6 +1160,18 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `1687253686318894` (found via reddit_search)
 - `907011792365862` (found via leads_db)
 - `vibecodingforbeginners` (found via leads_db)
+- `370231967704681` (found via leads_db)
+- `161616437580654` (found via leads_db)
+- `747676345313952` (found via leads_db)
+- `119236565416688` (found via leads_db)
+- `contentkingbd` (found via leads_db)
+- `freelancepakistan2.0` (found via leads_db)
+- `299683311179009` (found via leads_db)
+- `220623222829761` (found via leads_db)
+- `694365114624247` (found via leads_db)
+- `kerjakosongit` (found via leads_db)
+- `351026295515616` (found via leads_db)
+- `469131266520886` (found via leads_db)
 - `offroad4wdtrackssydney` (found via ddg)
 - `1271378943826323` (found via config)
 - `1164103449222930` (found via ddg)

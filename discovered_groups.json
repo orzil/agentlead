@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09T15:51:49+00:00",
- "count": 1335,
+ "generated": "2026-12-10T06:37:18+00:00",
+ "count": 1347,
  "groups": [
   {
    "slug": "1368272169970017",
@@ -9843,6 +9843,21 @@
    "last_checked": null
   },
   {
+   "slug": "119236565416688",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T01:51:21+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1203250850698031",
    "name": null,
    "status": "pending",
@@ -10725,6 +10740,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-24T04:31:27+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "161616437580654",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-09T21:30:21+00:00",
    "last_checked": null
   },
   {
@@ -11748,6 +11778,21 @@
    "last_checked": null
   },
   {
+   "slug": "220623222829761",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T06:27:31+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "2210352085",
    "name": null,
    "status": "pending",
@@ -12558,6 +12603,21 @@
    "last_checked": null
   },
   {
+   "slug": "299683311179009",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T06:27:31+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "310218192405322",
    "name": null,
    "status": "pending",
@@ -13023,6 +13083,21 @@
    "last_checked": null
   },
   {
+   "slug": "351026295515616",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T06:27:31+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "3511306142526440",
    "name": "USA Construction Network",
    "status": "pending",
@@ -13095,6 +13170,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-31T10:11:27+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "370231967704681",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-09T21:30:21+00:00",
    "last_checked": null
   },
   {
@@ -13680,6 +13770,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-19T02:16:52+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "469131266520886",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T06:27:31+00:00",
    "last_checked": null
   },
   {
@@ -14643,6 +14748,21 @@
    "last_checked": null
   },
   {
+   "slug": "694365114624247",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T06:27:31+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "694793288259574",
    "name": null,
    "status": "pending",
@@ -14850,6 +14970,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-09-07T08:51:27+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "747676345313952",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-09T21:30:21+00:00",
    "last_checked": null
   },
   {
@@ -17253,6 +17388,21 @@
    "last_checked": null
   },
   {
+   "slug": "contentkingbd",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T01:51:21+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "coolstories",
    "name": null,
    "status": "pending",
@@ -17673,6 +17823,21 @@
    "last_checked": null
   },
   {
+   "slug": "freelancepakistan2.0",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T01:51:21+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "freelancerim",
    "name": null,
    "status": "pending",
@@ -18075,6 +18240,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-10-12T11:22:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "kerjakosongit",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-10T06:27:31+00:00",
    "last_checked": null
   },
   {
