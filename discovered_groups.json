@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-11T18:57:14+00:00",
- "count": 1381,
+ "generated": "2026-12-12T08:38:37+00:00",
+ "count": 1390,
  "groups": [
   {
    "slug": "1368272169970017",
@@ -11193,6 +11193,21 @@
    "last_checked": null
   },
   {
+   "slug": "174667083116391",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T04:19:41+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "174889539972621",
    "name": null,
    "status": "pending",
@@ -11508,6 +11523,21 @@
    "last_checked": null
   },
   {
+   "slug": "1916314478688072",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-11T19:38:24+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "192036031472131",
    "name": null,
    "status": "pending",
@@ -11535,6 +11565,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-24T04:31:27+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1942419502675158",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T04:19:41+00:00",
    "last_checked": null
   },
   {
@@ -12813,6 +12858,21 @@
    "last_checked": null
   },
   {
+   "slug": "300943201846",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T04:19:41+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "3071227019586423",
    "name": null,
    "status": "pending",
@@ -13233,6 +13293,21 @@
    "last_checked": null
   },
   {
+   "slug": "333731511359282",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T04:19:41+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "3347199695494901",
    "name": "ChatGPT - ישראל הקהילה",
    "status": "pending",
@@ -13440,6 +13515,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-22T19:36:40+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "372449470053725",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-11T22:07:12+00:00",
    "last_checked": null
   },
   {
@@ -16518,6 +16608,21 @@
    "last_checked": null
   },
   {
+   "slug": "JobsInChiangMai",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-11T19:38:24+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "KsharimBiz",
    "name": "קשרים - עסקים קטנים ובעלי מקצוע בכל התחומים",
    "status": "pending",
@@ -16968,6 +17073,21 @@
    "last_checked": null
   },
   {
+   "slug": "aijob.co.il",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T08:25:24+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "aisaas",
    "name": null,
    "status": "pending",
@@ -17040,6 +17160,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-09-28T10:14:07+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "alltypejobs",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T08:25:24+00:00",
    "last_checked": null
   },
   {
