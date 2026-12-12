@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-12T08:38:37+00:00",
- "count": 1390,
+ "generated": "2026-12-12T13:24:11+00:00",
+ "count": 1399,
  "groups": [
   {
    "slug": "1368272169970017",
@@ -9888,6 +9888,21 @@
    "last_checked": null
   },
   {
+   "slug": "1177181149089821",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T12:26:36+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1184731602357959",
    "name": null,
    "status": "pending",
@@ -11973,6 +11988,21 @@
    "last_checked": null
   },
   {
+   "slug": "217943755213924",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T11:18:42+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "2199028780253564",
    "name": null,
    "status": "pending",
@@ -12345,6 +12375,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-10T11:29:47+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "243048502993203",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T12:26:36+00:00",
    "last_checked": null
   },
   {
@@ -13035,6 +13080,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-10-30T17:26:54+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "3152214751535420",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T12:26:36+00:00",
    "last_checked": null
   },
   {
@@ -14643,6 +14703,21 @@
    "last_checked": null
   },
   {
+   "slug": "566841691090259",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T11:18:42+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "567281480430235",
    "name": null,
    "status": "pending",
@@ -15513,6 +15588,21 @@
    "last_checked": null
   },
   {
+   "slug": "762003151097148",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T12:26:36+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "763044283717023",
    "name": null,
    "status": "pending",
@@ -16290,6 +16380,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-09-21T09:30:28+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "997316161549398",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T12:26:36+00:00",
    "last_checked": null
   },
   {
@@ -18408,6 +18513,21 @@
    "last_checked": null
   },
   {
+   "slug": "freelancersfrompak",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T12:26:36+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "friendbringsfriend",
    "name": "חבר מביא חבר",
    "status": "pending",
@@ -18720,6 +18840,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-31T10:11:27+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "istudymatechina",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T11:18:42+00:00",
    "last_checked": null
   },
   {
