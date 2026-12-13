@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-12T17:39:19+00:00",
- "count": 1400,
+ "generated": "2026-12-13T06:47:14+00:00",
+ "count": 1405,
  "groups": [
   {
    "slug": "1368272169970017",
@@ -12438,6 +12438,21 @@
    "last_checked": null
   },
   {
+   "slug": "2500731320140594",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T18:14:57+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "250636145007603",
    "name": "פרסום נדל\"ן מסחרי",
    "status": "pending",
@@ -16143,6 +16158,21 @@
    "last_checked": null
   },
   {
+   "slug": "899348570088410",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-13T03:05:31+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "900308687031185",
    "name": "Vigo connect",
    "status": "pending",
@@ -16380,6 +16410,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-10-26T09:25:00+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "980298767865372",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-13T06:32:59+00:00",
    "last_checked": null
   },
   {
@@ -18378,6 +18423,21 @@
    "last_checked": null
   },
   {
+   "slug": "faqatfree",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T20:52:32+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "fbabeginners",
    "name": "Amazon FBA for Beginners",
    "status": "pending",
@@ -18435,6 +18495,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-18T17:37:35+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "fixwebsoft",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-12T20:52:32+00:00",
    "last_checked": null
   },
   {
