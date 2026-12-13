@@ -430,7 +430,7 @@ def _score_ollama(lead: Lead) -> LeadScore:
             "model": config.OLLAMA_MODEL,
             "stream": False,
             "format": "json",
-            "options": {"temperature": 0.1},
+            "options": {"temperature": 0.1, "num_ctx": config.OLLAMA_NUM_CTX},
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": _lead_prompt(lead) + _ENGLISH_NOTE},
@@ -743,7 +743,7 @@ def ask_author(lead: Lead) -> dict | None:
                 r = httpx.post(
                     f"{config.OLLAMA_URL}/api/chat",
                     json={"model": config.OLLAMA_MODEL, "stream": False, "format": "json",
-                          "options": {"temperature": 0.0},
+                          "options": {"temperature": 0.0, "num_ctx": config.OLLAMA_NUM_CTX},
                           "messages": [{"role": "system", "content": CONFIRM_PROMPT},
                                        {"role": "user", "content": user}]},
                     timeout=300)
@@ -984,7 +984,7 @@ def _pitch_ollama(lead: Lead) -> str | None:
             f"{config.OLLAMA_URL}/api/chat",
             json={
                 "model": config.OLLAMA_MODEL, "stream": False, "format": "json",
-                "options": {"temperature": 0.5},
+                "options": {"temperature": 0.5, "num_ctx": config.OLLAMA_NUM_CTX},
                 "messages": [
                     {"role": "system", "content": PITCH_PROMPT},
                     {"role": "user", "content": _pitch_user_prompt(lead)},
@@ -1121,7 +1121,7 @@ def score_question(lead: Lead) -> dict | None:
             r = httpx.post(
                 f"{config.OLLAMA_URL}/api/chat",
                 json={"model": config.OLLAMA_MODEL, "stream": False, "format": "json",
-                      "options": {"temperature": 0.1},
+                      "options": {"temperature": 0.1, "num_ctx": config.OLLAMA_NUM_CTX},
                       "messages": [{"role": "system", "content": QUESTION_PROMPT},
                                    {"role": "user", "content": user}]},
                 timeout=300)

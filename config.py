@@ -61,6 +61,11 @@ GEMINI_MODEL_PREFERENCE = [
 ]
 OLLAMA_URL = env("OLLAMA_URL", "http://localhost:11434")
 OLLAMA_MODEL = env("OLLAMA_MODEL", "qwen2.5:7b")
+# Ollama's default window is 4096 tokens and it cuts silently: the scoring rubric
+# is ~1,650 tokens, so a 6,000-char Hebrew post got only 2,050 of its 4,174 tokens
+# read (measured 2026-12-13). One value for every call also stops Ollama reloading
+# the model when wa_night (8192) and the scorer alternate.
+OLLAMA_NUM_CTX = int(env("OLLAMA_NUM_CTX", "8192"))
 # Hybrid scoring: use Gemini while its (small) free daily quota lasts, then fall
 # back to local Ollama, which has no quota at all. Gemini gives the better
 # judgement; Ollama gives unlimited volume - together they clear a backlog that
@@ -207,11 +212,13 @@ SUBREDDITS = ["MachineLearningJobs", "computervision", "forhire",
               # hits since August): mljobs 6/60, menajobs 6/76 (MENA = Israel's
               # region), aijobs 2/14, freelances_forhire 3/8. A direct feed also
               # catches posts whose TITLE lacks "hiring"/"task".
-              "mljobs", "menajobs", "aijobs", "freelances_forhire",
+              # menajobs removed 2026-12-13: 272 scored as a direct feed, 0 >=6
+              "mljobs", "aijobs", "freelances_forhire",
               # discussion / firehose subs -> listed in INTENT_REQUIRED_SOURCES
               # below, so they need DOMAIN *and* ENGAGE to become candidates
-              "hiring", "AI_Agents", "n8n", "automation", "deeplearning",
-              "LocalLLaMA"]
+              # LocalLLaMA removed 2026-12-13: 664 scored, 7 >=6, every one a
+              # discussion or showcase, never a paid ask
+              "hiring", "AI_Agents", "n8n", "automation", "deeplearning"]
 
 # Sitewide Reddit search (search.rss, no key needed) - catches hiring posts in
 # subs we don't poll.
@@ -260,6 +267,14 @@ REDDIT_SEARCH_SUBS = ["jobboardsearch", "b2bforhire", "programmers_forhire",
                       "gameDevClassifieds", "RemoteJobs", "DevOpsJobs", "remotepython",
                       "WebDevJobs", "hiringcafe", "jobbit", "remotejs", "n8n_ai_agents",
                       "AI_developers"]
+# Aggregator subs whose reposts carry their real topic in the TITLE and a
+# "Type: Full-time" field in the body. r/jobboardsearch matched DOMAIN_RE in its
+# footer ("AI Human Jobs" board name) on nurse/counsel/radiology ads: ~74 LLM
+# calls a day for 0 leads >=6 since its November format. Replay of 1,687 scored
+# posts (2026-12-13): title-domain + no Full-time field skips 1,109; every >=6
+# among them is already gate_ai_training or gate_stale today.
+REDDIT_TITLE_DOMAIN_SUBS = {"jobboardsearch"}
+REDDIT_FT_FIELD_RE = re.compile(r"Type:\**\s*Full[\s_-]?time", re.IGNORECASE)
 # Widened 2026-12-08: clients also title a post "Looking for ...", "Need a ...",
 # "Freelance ...", or lead with the budget. Offers ("[For Hire]") that slip
 # through still die at SEEKER_RE / PROMO_RE in the gate.
@@ -1039,8 +1054,12 @@ _ENGAGE_HE = [
     r"יש\s+(פה|כאן)\s+(מישהו|מישהי)\s+ש",
 ]
 
+# Russian hire wording, for the Telegram job channels (2026-12-13)
+_ENGAGE_RU = [r"ищем", r"ищу", r"нужен", r"нужна", r"нужны", r"требуется", r"фриланс",
+              r"проект"]
+
 DOMAIN_RE = re.compile("|".join(_DOMAIN_EN + _DOMAIN_HE + _DOMAIN_HE_WEAK), re.IGNORECASE)
-ENGAGE_RE = re.compile("|".join(_ENGAGE_EN + _ENGAGE_HE), re.IGNORECASE)
+ENGAGE_RE = re.compile("|".join(_ENGAGE_EN + _ENGAGE_HE + _ENGAGE_RU), re.IGNORECASE)
 
 # Client-ask floor (scorer.enforce_client_ask), 2026-11-21. Or's example from a
 # Facebook group, "מחפש מישהו/י שיודעים לבנות סוכן AI קולי לעסקים", scored 2/10:
@@ -1406,7 +1425,8 @@ GATE_BYPASS_SOURCES = {"upwork", "wellfound"}
 # German board where the loose DOMAIN_RE ("AI", "data") matches everything. It
 # must hit a STRONG term (CV/OCR/ML/...) in its HEADER to cost a scoring call:
 # 30d replay = 95 of 2,565 survive, incl. the Document Intelligence winner.
-STRONG_DOMAIN_SOURCES = {"arbeitnow", "mercor"}   # mercor: every listing says "AI"
+# jobspresso since 2026-12-13: 195 scored, 1 >=6; header-only skips 151, loses none
+STRONG_DOMAIN_SOURCES = {"arbeitnow", "mercor", "jobspresso"}   # mercor: every listing says "AI"
 
 DOMAIN_REQUIRED_SOURCES = {"weworkremotely", "remotive",
                            "arbeitnow", "workingnomads", "aijobs",
@@ -1438,7 +1458,11 @@ INTENT_REQUIRED_SOURCES = {"r/computervision", "r/MachineLearningJobs",
 # self-offer there says. 30d replay of the 160 leads >=6: it dropped showcases,
 # scam KYC asks and template posts, and one real ask whose "Looking for AI/ML
 # engineer" HIRE_INTENT_RE now covers.
-INTENT_REQUIRED_ROOTS = {"whatsapp", "r"}
+# "telegram" since 2026-12-13: on DOMAIN-or-ENGAGE it sent ~32 posts a day to the
+# LLM (channel news, tutorials, crypto calls) for 6 scores >=6 in 1,700, none
+# rated good. Requiring both skips 1,323 of the 1,700; the two >=6 it drops were
+# a self-promo and a news post. _ENGAGE_RU keeps Russian hire asks ("Ищем AI-...").
+INTENT_REQUIRED_ROOTS = {"whatsapp", "r", "telegram"}
 
 # Domain QUESTIONS in group chat ("anyone know how to OCR Hebrew invoices?") are a
 # second kind of lead: Or answers in the group or by DM, and the asker becomes a

@@ -1048,7 +1048,7 @@ def _ollama_batch(names: list[str]) -> dict[int, int] | None:
     try:
         r = httpx.post(f"{config.OLLAMA_URL}/api/chat", timeout=600, json={
             "model": config.OLLAMA_MODEL, "stream": False, "format": "json",
-            "options": {"temperature": 0.0, "num_ctx": 8192},
+            "options": {"temperature": 0.0, "num_ctx": config.OLLAMA_NUM_CTX},
             "messages": [{"role": "system", "content": _LLM_SYSTEM + (
                 '\nAnswer with JSON only: {"items": [{"i": <number>, "s": <0-3>}, ...]} '
                 "with one item for EVERY numbered name.")},
@@ -1085,7 +1085,7 @@ def _ollama_confirm(name: str) -> bool:
     try:
         r = httpx.post(f"{config.OLLAMA_URL}/api/chat", timeout=120, json={
             "model": config.OLLAMA_MODEL, "stream": False, "format": "json",
-            "options": {"temperature": 0.0},
+            "options": {"temperature": 0.0, "num_ctx": config.OLLAMA_NUM_CTX},
             "messages": [{"role": "system", "content": _CONFIRM_SYSTEM},
                          {"role": "user", "content": name}]})
         r.raise_for_status()

@@ -223,9 +223,19 @@ def _title_filtered(leads: list[Lead]) -> list[Lead]:
     would have kept. The domain check happens here, not only in the gate:
     r/jobboardsearch alone posts ~1,350 a day, and storing them all as gated
     rows would double the DB and the fuzzy-dedup work for nothing."""
-    return [l for l in leads
-            if config.REDDIT_SEARCH_TITLE_RE.search(l.raw_text.split("\n", 1)[0])
-            and config.DOMAIN_RE.search(l.raw_text)]
+    out = []
+    for l in leads:
+        title = l.raw_text.split("\n", 1)[0]
+        if not config.REDDIT_SEARCH_TITLE_RE.search(title):
+            continue
+        m = re.search(r"/r/([^/]+)/", l.url or "")
+        if m and m.group(1).lower() in config.REDDIT_TITLE_DOMAIN_SUBS:
+            # aggregator reposts: topic must be in the title, and no Full-time field
+            if config.DOMAIN_RE.search(title) and not config.REDDIT_FT_FIELD_RE.search(l.raw_text):
+                out.append(l)
+        elif config.DOMAIN_RE.search(l.raw_text):
+            out.append(l)
+    return out
 
 
 def _trickle_feeds() -> list[tuple[str, str, dict, str]]:
