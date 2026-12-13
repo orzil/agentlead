@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-13T06:47:14+00:00",
- "count": 1405,
+ "generated": "2026-12-13T11:19:06+00:00",
+ "count": 1410,
  "groups": [
   {
    "slug": "1368272169970017",
@@ -10413,6 +10413,21 @@
    "last_checked": null
   },
   {
+   "slug": "1427869272255595",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-13T09:18:12+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1429763737480567",
    "name": "Call For Papers Journal and Conference",
    "status": "pending",
@@ -12648,6 +12663,21 @@
    "last_checked": null
   },
   {
+   "slug": "273752936124937",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-13T09:18:12+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "2750181251878414",
    "name": "De Online Ondernemers",
    "status": "pending",
@@ -13995,6 +14025,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-10-10T10:11:56+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "423980376358408",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-13T10:05:24+00:00",
    "last_checked": null
   },
   {
@@ -19338,6 +19383,21 @@
    "last_checked": null
   },
   {
+   "slug": "mldatascience",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-13T09:18:12+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "mozikaim",
    "name": null,
    "status": "pending",
@@ -20580,6 +20640,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-18T22:02:51+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "thaiworkfromhomefreestyle",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-13T09:18:12+00:00",
    "last_checked": null
   },
   {
