@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-13T16:57:12+00:00",
- "count": 1412,
+ "generated": "2026-12-14T06:57:57+00:00",
+ "count": 1414,
  "groups": [
   {
    "slug": "1368272169970017",
@@ -14043,6 +14043,21 @@
    "last_checked": null
   },
   {
+   "slug": "418977675096",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-14T02:38:01+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "419902899262510",
    "name": "Amazon FBA Wholesale & Private Label Sellers Community",
    "status": "pending",
@@ -16530,6 +16545,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-12T12:26:36+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "AppDevelopersBd",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-14T02:38:01+00:00",
    "last_checked": null
   },
   {
