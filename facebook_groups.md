@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-14T18:22:21+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-15T13:13:06+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -25,6 +25,8 @@ it over IMAP. This is the ban-proof channel and it scales to unlimited groups.
 | 1 | GLOBAL | Mobile Developers Israel | https://www.facebook.com/groups/Mobile.Developers.Israel/ |
 | 1 | IL | מפתחים בשביל אחוזים | https://www.facebook.com/groups/1644220639231386/ |
 | 1 | IL | עבודה למפתחי אינטרנט (Web Devs IL) | https://www.facebook.com/groups/111444215533299/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/2133987156657804/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/aiautomationagency.aaa/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/3501761776707095/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/1162970365658943/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/datin1/ |
@@ -34,7 +36,15 @@ it over IMAP. This is the ban-proof channel and it scales to unlimited groups.
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/720332212292765/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/facebook.comgroupsaiforsmallbusinessowners/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/aiforsmallbusinessgrowth/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/1461801731341539/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/352958686292104/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/289504808119115/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/losangelesentrepreneursstartups/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/359828897763788/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/732307635974765/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/1368272169970017/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/realaiforsmallbusiness/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/californiaentrepreneursstartups/ |
 
 ## Scraped automatically (public, 22)
 
@@ -69,19 +79,10 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
-- `359828897763788` (found via ddg)
-- `1461801731341539` (found via ddg)
-- `732307635974765` (found via ddg)
-- `realaiforsmallbusiness` (found via ddg)
-- `1368272169970017` (found via ddg)
-- `californiaentrepreneursstartups` (found via ddg)
-- `losangelesentrepreneursstartups` (found via ddg)
-- `289504808119115` (found via ddg)
 - `agencyacquisitionautomationcommunity` (found via ddg)
 - `2004638959986462` (found via ddg)
 - `ai.agents.n8n.artificial.intelligence` (found via ddg)
 - `aiagentsforsmallbusiness` (found via ddg)
-- `aiautomationagency.aaa` (found via config)
 - `676763367129189` (found via ddg)
 - `670629268019461` (found via ddg)
 - `aiautomationagencyhub` (found via ddg)
@@ -100,7 +101,6 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `2109860309355224` (found via ddg)
 - `e4nepal` (found via ddg)
 - `freelanceoutsourcingprojects` (found via ddg)
-- `2133987156657804` (found via config)
 - `1418563452142232` (found via ddg)
 - `agencybusinessowners` (found via ddg)
 - `1527705608867878` (found via ddg)
@@ -1249,6 +1249,16 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `621216618800704` (found via leads_db)
 - `know.more.about.call.centre` (found via leads_db)
 - `1069300507766365` (found via leads_db)
+- `748970176600954` (found via leads_db)
+- `claudeph` (found via leads_db)
+- `217283521814832` (found via leads_db)
+- `aibuildersph` (found via leads_db)
+- `IMSoftwareEngineer` (found via leads_db)
+- `1249952533686355` (found via leads_db)
+- `418402075562436` (found via leads_db)
+- `qajob` (found via leads_db)
+- `141731599757253` (found via leads_db)
+- `hatulfinancy` (found via leads_db)
 - `offroad4wdtrackssydney` (found via ddg)
 - `1271378943826323` (found via config)
 - `1164103449222930` (found via ddg)
