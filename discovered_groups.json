@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T13:13:06+00:00",
- "count": 1434,
+ "generated": "2026-12-15T17:58:53+00:00",
+ "count": 1440,
  "groups": [
   {
    "slug": "1129871225741454",
@@ -10038,6 +10038,21 @@
    "last_checked": null
   },
   {
+   "slug": "1225415652546071",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-15T15:34:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1230748938462579",
    "name": null,
    "status": "pending",
@@ -12723,6 +12738,21 @@
    "last_checked": null
   },
   {
+   "slug": "2704314973185724",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-15T16:57:26+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "270931709946261",
    "name": "יזמי איקומרס ודיגיטל בישראל eCom Israel- הקבוצה הרשמית",
    "status": "pending",
@@ -14550,6 +14580,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-08-24T04:31:27+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "489819372565651",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-15T15:34:47+00:00",
    "last_checked": null
   },
   {
@@ -18183,6 +18228,21 @@
    "last_checked": null
   },
   {
+   "slug": "californiacontractorconnection",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-15T15:34:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "cardiffstart",
    "name": null,
    "status": "pending",
@@ -19368,6 +19428,21 @@
    "last_checked": null
   },
   {
+   "slug": "jobs.and.careers.in.lahore",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-15T16:57:26+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "jobthaiwfh",
    "name": null,
    "status": "pending",
@@ -20130,6 +20205,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-10-19T02:54:39+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "phvirtualassistantjobhiring",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-15T15:34:47+00:00",
    "last_checked": null
   },
   {
