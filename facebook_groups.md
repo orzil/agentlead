@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-16T13:54:31+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-16T23:21:29+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -55,7 +55,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (32)
+## Not yet probed (45)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -90,4 +90,17 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `1129871225741454` (found via leads_db)
 - `aisaas` (found via leads_db)
 - `1455341017901467` (found via leads_db)
+- `3249731265344500` (found via leads_db)
+- `thaiworkfromhomefreestyle` (found via leads_db)
+- `1249952533686355` (found via leads_db)
+- `IMSoftwareEngineer` (found via leads_db)
+- `2424974257725140` (found via leads_db)
+- `372449470053725` (found via leads_db)
+- `1684554685829832` (found via leads_db)
+- `talkingautomation` (found via leads_db)
+- `1027511938680919` (found via leads_db)
+- `2554796524766408` (found via leads_db)
+- `entrepreneurs.israel` (found via leads_db)
+- `375782036238798` (found via leads_db)
+- `456477388858373` (found via leads_db)
 - `1271378943826323` (found via config)
