@@ -2,6 +2,7 @@ a1tradingfxanalysis
 aiindiajobs
 alljvmjobs
 artificial_intelligence_in
+changellenge
 codeprogrammer
 cryptwallstreetcalls
 dataanalyticsx
@@ -9,6 +10,7 @@ datasciencefree
 datasciencefun
 datasciencey
 datasets1
+denissexy
 ds_interview_lib
 ds_problems_lib
 dsproglib
