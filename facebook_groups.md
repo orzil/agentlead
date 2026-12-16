@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-16T08:27:16+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-16T10:50:45+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -55,7 +55,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (19)
+## Not yet probed (25)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -77,4 +77,10 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `nodemation` (found via config)
 - `ITRecruitmentPhilippines` (found via leads_db)
 - `220623222829761` (found via leads_db)
+- `dotnetdevelopers` (found via leads_db)
+- `claudeaicommunity` (found via leads_db)
+- `vibecodinglife` (found via leads_db)
+- `1967905846766337` (found via leads_db)
+- `1916314478688072` (found via leads_db)
+- `software.devopers.jobs` (found via leads_db)
 - `1271378943826323` (found via config)
