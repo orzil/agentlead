@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-17T09:10:14+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-17T20:59:35+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -55,7 +55,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (58)
+## Not yet probed (68)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -116,4 +116,14 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `269023394723019` (found via leads_db)
 - `752790164383176` (found via leads_db)
 - `system.automation.ai.agents.n8n.zapier.ifttt` (found via leads_db)
+- `576722936616593` (found via leads_db)
+- `wordpresswebsitesdevelopers` (found via leads_db)
+- `1562283074220912` (found via leads_db)
+- `112378794365352` (found via leads_db)
+- `193702951370450` (found via leads_db)
+- `1448345665237998` (found via leads_db)
+- `217283521814832` (found via leads_db)
+- `1250950572946518` (found via leads_db)
+- `997316161549398` (found via leads_db)
+- `1661983438866806` (found via leads_db)
 - `1271378943826323` (found via config)
