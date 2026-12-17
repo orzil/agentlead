@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T23:21:29+00:00",
- "count": 28,
+ "generated": "2026-12-17T03:26:58+00:00",
+ "count": 41,
  "groups": [
   {
    "slug": "1027511938680919",
@@ -15,6 +15,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T16:14:02+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1051251699515135",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T03:26:15+00:00",
    "last_checked": null
   },
   {
@@ -63,6 +78,36 @@
    "last_checked": null
   },
   {
+   "slug": "1529224014488136",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T02:05:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1645456215749261",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T02:05:23+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1684554685829832",
    "name": null,
    "status": "pending",
@@ -75,6 +120,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T14:33:46+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1893150674690901",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T02:05:23+00:00",
    "last_checked": null
   },
   {
@@ -153,6 +213,36 @@
    "last_checked": null
   },
   {
+   "slug": "269023394723019",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T03:26:15+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "2786770884931764",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T02:05:23+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "3249731265344500",
    "name": null,
    "status": "pending",
@@ -198,6 +288,36 @@
    "last_checked": null
   },
   {
+   "slug": "418977675096",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T03:26:15+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "4478714448882966",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T03:26:15+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "456477388858373",
    "name": null,
    "status": "pending",
@@ -210,6 +330,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T23:08:49+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "530685908228943",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T02:05:23+00:00",
    "last_checked": null
   },
   {
@@ -243,6 +378,21 @@
    "last_checked": null
   },
   {
+   "slug": "752790164383176",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T03:26:15+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "926737556348507",
    "name": null,
    "status": "pending",
@@ -270,6 +420,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T12:35:31+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "AppDevelopersBd",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T03:26:15+00:00",
    "last_checked": null
   },
   {
@@ -375,6 +540,36 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T10:19:28+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "superface.marketing.digital",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T02:05:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "system.automation.ai.agents.n8n.zapier.ifttt",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-17T03:26:15+00:00",
    "last_checked": null
   },
   {

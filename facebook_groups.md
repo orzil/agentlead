@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-16T23:21:29+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-17T03:26:58+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -55,7 +55,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (45)
+## Not yet probed (58)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -103,4 +103,17 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `entrepreneurs.israel` (found via leads_db)
 - `375782036238798` (found via leads_db)
 - `456477388858373` (found via leads_db)
+- `2786770884931764` (found via leads_db)
+- `530685908228943` (found via leads_db)
+- `1645456215749261` (found via leads_db)
+- `1893150674690901` (found via leads_db)
+- `1529224014488136` (found via leads_db)
+- `superface.marketing.digital` (found via leads_db)
+- `418977675096` (found via leads_db)
+- `4478714448882966` (found via leads_db)
+- `1051251699515135` (found via leads_db)
+- `AppDevelopersBd` (found via leads_db)
+- `269023394723019` (found via leads_db)
+- `752790164383176` (found via leads_db)
+- `system.automation.ai.agents.n8n.zapier.ifttt` (found via leads_db)
 - `1271378943826323` (found via config)
