@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-18T09:04:23+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-18T20:58:56+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -55,7 +55,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (75)
+## Not yet probed (89)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -133,4 +133,18 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `378713093769333` (found via leads_db)
 - `257230967082904` (found via leads_db)
 - `scoai.community` (found via leads_db)
+- `hiring.here` (found via leads_db)
+- `214771051909207` (found via leads_db)
+- `californiacontractorconnection` (found via leads_db)
+- `331399459887663` (found via leads_db)
+- `248897241358988` (found via leads_db)
+- `712598980499660` (found via leads_db)
+- `cladue` (found via leads_db)
+- `1189745284496187` (found via leads_db)
+- `775313484905684` (found via leads_db)
+- `2090021601404911` (found via leads_db)
+- `claudeph` (found via leads_db)
+- `techjobsbd` (found via leads_db)
+- `342043664298173` (found via leads_db)
+- `503614587414188` (found via leads_db)
 - `1271378943826323` (found via config)

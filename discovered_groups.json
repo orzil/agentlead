@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-18T09:04:23+00:00",
- "count": 58,
+ "generated": "2026-12-18T20:58:56+00:00",
+ "count": 72,
  "groups": [
   {
    "slug": "1027511938680919",
@@ -60,6 +60,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T12:35:31+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1189745284496187",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T11:27:23+00:00",
    "last_checked": null
   },
   {
@@ -273,6 +288,36 @@
    "last_checked": null
   },
   {
+   "slug": "2090021601404911",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T11:27:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "214771051909207",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T09:43:10+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "217283521814832",
    "name": null,
    "status": "pending",
@@ -315,6 +360,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T14:33:46+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "248897241358988",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T09:43:10+00:00",
    "last_checked": null
   },
   {
@@ -408,6 +468,36 @@
    "last_checked": null
   },
   {
+   "slug": "331399459887663",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T09:43:10+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "342043664298173",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T20:37:00+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "372449470053725",
    "name": null,
    "status": "pending",
@@ -498,6 +588,21 @@
    "last_checked": null
   },
   {
+   "slug": "503614587414188",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T20:37:00+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "530685908228943",
    "name": null,
    "status": "pending",
@@ -558,6 +663,21 @@
    "last_checked": null
   },
   {
+   "slug": "712598980499660",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T09:43:10+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "748970176600954",
    "name": null,
    "status": "pending",
@@ -585,6 +705,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-17T03:26:15+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "775313484905684",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T11:27:23+00:00",
    "last_checked": null
   },
   {
@@ -708,6 +843,36 @@
    "last_checked": null
   },
   {
+   "slug": "californiacontractorconnection",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T09:43:10+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "cladue",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T09:43:10+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "claudeaicommunity",
    "name": null,
    "status": "pending",
@@ -720,6 +885,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T09:45:12+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "claudeph",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T11:27:23+00:00",
    "last_checked": null
   },
   {
@@ -750,6 +930,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T16:14:02+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "hiring.here",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T09:43:10+00:00",
    "last_checked": null
   },
   {
@@ -825,6 +1020,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T16:14:02+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "techjobsbd",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T20:37:00+00:00",
    "last_checked": null
   },
   {
