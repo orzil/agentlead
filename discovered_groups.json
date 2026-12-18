@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-18T03:41:12+00:00",
- "count": 55,
+ "generated": "2026-12-18T09:04:23+00:00",
+ "count": 58,
  "groups": [
   {
    "slug": "1027511938680919",
@@ -348,6 +348,21 @@
    "last_checked": null
   },
   {
+   "slug": "257230967082904",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T06:48:17+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "269023394723019",
    "name": null,
    "status": "pending",
@@ -420,6 +435,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T20:21:36+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "378713093769333",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T06:48:17+00:00",
    "last_checked": null
   },
   {
@@ -720,6 +750,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T16:14:02+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "scoai.community",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-18T06:48:17+00:00",
    "last_checked": null
   },
   {
