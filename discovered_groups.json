@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19T00:18:43+00:00",
- "count": 72,
+ "generated": "2026-12-19T03:37:35+00:00",
+ "count": 77,
  "groups": [
   {
    "slug": "1027511938680919",
@@ -105,6 +105,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-17T20:41:57+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1293557705218419",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T02:20:23+00:00",
    "last_checked": null
   },
   {
@@ -420,6 +435,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T06:48:17+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "2614587088838165",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T00:37:17+00:00",
    "last_checked": null
   },
   {
@@ -813,6 +843,21 @@
    "last_checked": null
   },
   {
+   "slug": "MATLABandSIMULINK",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T02:20:23+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "aisaas",
    "name": null,
    "status": "pending",
@@ -933,6 +978,21 @@
    "last_checked": null
   },
   {
+   "slug": "freelancer.tn",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T02:20:23+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "hiring.here",
    "name": null,
    "status": "pending",
@@ -1050,6 +1110,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T14:33:46+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "thearchitectsgroup",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T02:20:23+00:00",
    "last_checked": null
   },
   {
