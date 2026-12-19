@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-19T03:37:35+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-19T08:51:14+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -55,7 +55,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (94)
+## Not yet probed (99)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -152,4 +152,9 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `MATLABandSIMULINK` (found via leads_db)
 - `freelancer.tn` (found via leads_db)
 - `thearchitectsgroup` (found via leads_db)
+- `aidevsbd` (found via leads_db)
+- `877463346484050` (found via leads_db)
+- `n8n.automations.ai.agents.support.group` (found via leads_db)
+- `267330199599984` (found via leads_db)
+- `1248313253326186` (found via leads_db)
 - `1271378943826323` (found via config)

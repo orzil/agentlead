@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19T03:37:35+00:00",
- "count": 77,
+ "generated": "2026-12-19T08:51:14+00:00",
+ "count": 82,
  "groups": [
   {
    "slug": "1027511938680919",
@@ -75,6 +75,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T11:27:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1248313253326186",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T06:31:13+00:00",
    "last_checked": null
   },
   {
@@ -453,6 +468,21 @@
    "last_checked": null
   },
   {
+   "slug": "267330199599984",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T06:31:13+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "269023394723019",
    "name": null,
    "status": "pending",
@@ -753,6 +783,21 @@
    "last_checked": null
   },
   {
+   "slug": "877463346484050",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T06:31:13+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "926737556348507",
    "name": null,
    "status": "pending",
@@ -855,6 +900,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T02:20:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "aidevsbd",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T06:31:13+00:00",
    "last_checked": null
   },
   {
@@ -1005,6 +1065,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T09:43:10+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "n8n.automations.ai.agents.support.group",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T06:31:13+00:00",
    "last_checked": null
   },
   {
