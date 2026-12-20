@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-20T08:57:01+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-20T20:29:41+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -55,7 +55,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (114)
+## Not yet probed (128)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -172,4 +172,18 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `1266824747259615` (found via leads_db)
 - `1509753565994833` (found via leads_db)
 - `n8ncommunitybangladesh` (found via leads_db)
+- `1594913907742304` (found via leads_db)
+- `website.designer.developer` (found via leads_db)
+- `Flutter.io` (found via leads_db)
+- `132728896890594` (found via leads_db)
+- `2412908382430631` (found via leads_db)
+- `573518645176483` (found via leads_db)
+- `318710670839611` (found via leads_db)
+- `finearts.grad` (found via leads_db)
+- `industrialcommunity` (found via leads_db)
+- `1228828027258672` (found via leads_db)
+- `1025166646935100` (found via leads_db)
+- `478046407140553` (found via leads_db)
+- `marketingngrowth` (found via leads_db)
+- `aiautomationagenticsystemsaiagents` (found via leads_db)
 - `1271378943826323` (found via config)
