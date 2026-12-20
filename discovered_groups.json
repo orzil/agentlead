@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19T23:03:56+00:00",
- "count": 94,
+ "generated": "2026-12-20T01:56:55+00:00",
+ "count": 95,
  "groups": [
   {
    "slug": "1027511938680919",
@@ -150,6 +150,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-17T20:41:57+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1266824747259615",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-19T23:58:48+00:00",
    "last_checked": null
   },
   {
