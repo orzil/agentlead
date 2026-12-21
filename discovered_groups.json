@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T23:47:59+00:00",
- "count": 111,
+ "generated": "2026-12-21T03:41:27+00:00",
+ "count": 117,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -663,6 +663,21 @@
    "last_checked": null
   },
   {
+   "slug": "272621200663323",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T02:18:51+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "2786770884931764",
    "name": null,
    "status": "pending",
@@ -675,6 +690,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-17T02:05:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "284839226619755",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T00:29:05+00:00",
    "last_checked": null
   },
   {
@@ -735,6 +765,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T20:37:00+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "343024351671899",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T00:29:05+00:00",
    "last_checked": null
   },
   {
@@ -1173,6 +1218,21 @@
    "last_checked": null
   },
   {
+   "slug": "DigitalJobsBoard",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T00:29:05+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "Flutter.io",
    "name": null,
    "status": "pending",
@@ -1230,6 +1290,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T02:20:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "MDLearing",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T00:29:05+00:00",
    "last_checked": null
   },
   {
@@ -1425,6 +1500,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T09:43:10+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "indianexpatsmalaysia",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T00:29:05+00:00",
    "last_checked": null
   },
   {
