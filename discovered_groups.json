@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21T09:59:40+00:00",
- "count": 117,
+ "generated": "2026-12-21T23:29:13+00:00",
+ "count": 131,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -405,6 +405,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T14:33:46+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1697568391059848",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T13:10:38+00:00",
    "last_checked": null
   },
   {
@@ -843,6 +858,36 @@
    "last_checked": null
   },
   {
+   "slug": "3911494005615553",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T23:12:46+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "410937069238237",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T13:10:38+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "418977675096",
    "name": null,
    "status": "pending",
@@ -870,6 +915,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T10:55:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "4425462437542717",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T13:10:38+00:00",
    "last_checked": null
   },
   {
@@ -1038,6 +1098,36 @@
    "last_checked": null
   },
   {
+   "slug": "629437286313102",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T13:10:38+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "642143127097367",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T13:10:38+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "647718825333067",
    "name": null,
    "status": "pending",
@@ -1050,6 +1140,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T19:55:28+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "693522324528823",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T23:12:46+00:00",
    "last_checked": null
   },
   {
@@ -1125,6 +1230,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T11:27:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "792930267460454",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T13:10:38+00:00",
    "last_checked": null
   },
   {
@@ -1308,6 +1428,36 @@
    "last_checked": null
   },
   {
+   "slug": "PHILHEC",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T23:12:46+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "VacancyAnnouncementBD",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T23:12:46+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "aiautomationagenticsystemsaiagents",
    "name": null,
    "status": "pending",
@@ -1320,6 +1470,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T20:13:59+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "aidevelopers.vibecoders",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T23:12:46+00:00",
    "last_checked": null
   },
   {
@@ -1443,6 +1608,21 @@
    "last_checked": null
   },
   {
+   "slug": "drusim.ksafim",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T10:44:57+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "entrepreneurs.israel",
    "name": null,
    "status": "pending",
@@ -1500,6 +1680,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T09:43:10+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "hrdeskctg",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T23:12:46+00:00",
    "last_checked": null
   },
   {
@@ -1575,6 +1770,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T02:03:41+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "project.management.israel",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-21T13:10:38+00:00",
    "last_checked": null
   },
   {

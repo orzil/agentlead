@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-21T09:59:40+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-21T23:29:13+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -25,6 +25,16 @@ it over IMAP. This is the ban-proof channel and it scales to unlimited groups.
 | 1 | GLOBAL | Mobile Developers Israel | https://www.facebook.com/groups/Mobile.Developers.Israel/ |
 | 1 | IL | מפתחים בשביל אחוזים | https://www.facebook.com/groups/1644220639231386/ |
 | 1 | IL | עבודה למפתחי אינטרנט (Web Devs IL) | https://www.facebook.com/groups/111444215533299/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/developersmeetstartups/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/chatbotjobs/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/makeautomation/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/nodemation/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/2133987156657804/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/aibusinesstools/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/aiautomationagency.aaa/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/3501761776707095/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/556739801135588/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/361717460552082/ |
 
 ## Scraped automatically (public, 22)
 
@@ -55,26 +65,16 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (134)
+## Not yet probed (138)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
-- `3501761776707095` (found via config)
-- `aiautomationagency.aaa` (found via config)
-- `2133987156657804` (found via config)
-- `aibusinesstools` (found via config)
-- `chatbotjobs` (found via config)
-- `361717460552082` (found via config)
-- `556739801135588` (found via config)
-- `developersmeetstartups` (found via config)
 - `ComputerVisionGroup` (found via config)
 - `findyourcofounder` (found via config)
 - `Founder.CEOs` (found via config)
 - `foundersspace` (found via config)
-- `makeautomation` (found via config)
 - `inventivehub` (found via config)
 - `remotestartupjobs` (found via config)
-- `nodemation` (found via config)
 - `ITRecruitmentPhilippines` (found via leads_db)
 - `220623222829761` (found via leads_db)
 - `dotnetdevelopers` (found via leads_db)
@@ -192,4 +192,18 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `indianexpatsmalaysia` (found via leads_db)
 - `DigitalJobsBoard` (found via leads_db)
 - `272621200663323` (found via leads_db)
+- `drusim.ksafim` (found via leads_db)
+- `project.management.israel` (found via leads_db)
+- `410937069238237` (found via leads_db)
+- `1697568391059848` (found via leads_db)
+- `642143127097367` (found via leads_db)
+- `629437286313102` (found via leads_db)
+- `4425462437542717` (found via leads_db)
+- `792930267460454` (found via leads_db)
+- `hrdeskctg` (found via leads_db)
+- `PHILHEC` (found via leads_db)
+- `VacancyAnnouncementBD` (found via leads_db)
+- `3911494005615553` (found via leads_db)
+- `aidevelopers.vibecoders` (found via leads_db)
+- `693522324528823` (found via leads_db)
 - `1271378943826323` (found via config)
