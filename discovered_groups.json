@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-23T01:59:50+00:00",
- "count": 147,
+ "generated": "2026-12-23T04:30:56+00:00",
+ "count": 148,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -1830,6 +1830,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T11:27:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "directvahiring",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T03:25:29+00:00",
    "last_checked": null
   },
   {
