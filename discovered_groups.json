@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-23T09:28:58+00:00",
- "count": 148,
+ "generated": "2026-12-23T21:51:23+00:00",
+ "count": 159,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -240,6 +240,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T16:17:47+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1363316023837274",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T10:05:53+00:00",
    "last_checked": null
   },
   {
@@ -528,6 +543,21 @@
    "last_checked": null
   },
   {
+   "slug": "1953444125189828",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T18:10:06+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1967905846766337",
    "name": null,
    "status": "pending",
@@ -693,6 +723,21 @@
    "last_checked": null
   },
   {
+   "slug": "249922232051021",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T18:10:06+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "2554796524766408",
    "name": null,
    "status": "pending",
@@ -843,6 +888,36 @@
    "last_checked": null
   },
   {
+   "slug": "300177644441165",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T18:10:06+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "317363215121384",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T18:10:06+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "318710670839611",
    "name": null,
    "status": "pending",
@@ -990,6 +1065,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T06:48:17+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "379850912753489",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T21:31:57+00:00",
    "last_checked": null
   },
   {
@@ -1185,6 +1275,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-17T02:05:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "563297302882280",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T12:31:13+00:00",
    "last_checked": null
   },
   {
@@ -1485,6 +1590,36 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T06:31:13+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "880414337416788",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T18:10:06+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "884943635929882",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T21:31:57+00:00",
    "last_checked": null
   },
   {
@@ -2028,6 +2163,21 @@
    "last_checked": null
   },
   {
+   "slug": "openclawgroup",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T21:31:57+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "project.management.israel",
    "name": null,
    "status": "pending",
@@ -2055,6 +2205,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T19:55:28+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "runlocalai",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-23T18:10:06+00:00",
    "last_checked": null
   },
   {
