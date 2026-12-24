@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-23T21:51:23+00:00",
- "count": 159,
+ "generated": "2026-12-24T02:18:16+00:00",
+ "count": 161,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -1443,6 +1443,21 @@
    "last_checked": null
   },
   {
+   "slug": "652876986853140",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T01:38:46+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "693522324528823",
    "name": null,
    "status": "pending",
@@ -1830,6 +1845,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-21T23:12:46+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "ZionismInAction",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T01:38:46+00:00",
    "last_checked": null
   },
   {
