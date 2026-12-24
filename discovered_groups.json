@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24T04:38:09+00:00",
- "count": 164,
+ "generated": "2026-12-24T09:45:42+00:00",
+ "count": 167,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -420,6 +420,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-17T02:05:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1650532735222523",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T07:43:01+00:00",
    "last_checked": null
   },
   {
@@ -2133,6 +2148,21 @@
    "last_checked": null
   },
   {
+   "slug": "gohighlevel1",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T07:43:01+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "hiring.here",
    "name": null,
    "status": "pending",
@@ -2265,6 +2295,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-21T13:10:38+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "react.native.community",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T07:43:01+00:00",
    "last_checked": null
   },
   {
