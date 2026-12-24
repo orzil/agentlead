@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24T09:45:42+00:00",
- "count": 167,
+ "generated": "2026-12-24T21:52:22+00:00",
+ "count": 174,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -588,6 +588,21 @@
    "last_checked": null
   },
   {
+   "slug": "1994663707435322",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T10:43:24+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "202822876239934",
    "name": null,
    "status": "pending",
@@ -690,6 +705,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T08:26:40+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "2354904998044132",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T10:43:24+00:00",
    "last_checked": null
   },
   {
@@ -1323,6 +1353,36 @@
    "last_checked": null
   },
   {
+   "slug": "541706780338837",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T17:54:44+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "560426204696005",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T10:43:24+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "563297302882280",
    "name": null,
    "status": "pending",
@@ -1470,6 +1530,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-21T13:10:38+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "646961952787500",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T21:28:20+00:00",
    "last_checked": null
   },
   {
@@ -2148,6 +2223,21 @@
    "last_checked": null
   },
   {
+   "slug": "freelancesyria",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T10:43:24+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "gohighlevel1",
    "name": null,
    "status": "pending",
@@ -2460,6 +2550,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T02:20:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "uxdjcommunity",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-24T21:28:20+00:00",
    "last_checked": null
   },
   {
