@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25T09:48:13+00:00",
- "count": 180,
+ "generated": "2026-12-25T21:51:59+00:00",
+ "count": 187,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -75,6 +75,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-22T07:50:26+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1059962457447549",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-25T18:00:25+00:00",
    "last_checked": null
   },
   {
@@ -480,6 +495,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-17T20:41:57+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1672836116341572",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-25T21:31:29+00:00",
    "last_checked": null
   },
   {
@@ -1293,6 +1323,21 @@
    "last_checked": null
   },
   {
+   "slug": "477672601311190",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-25T18:00:25+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "478046407140553",
    "name": null,
    "status": "pending",
@@ -1563,6 +1608,21 @@
    "last_checked": null
   },
   {
+   "slug": "634986183912591",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-25T10:42:19+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "642143127097367",
    "name": null,
    "status": "pending",
@@ -1680,6 +1740,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-25T07:54:02+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "735395363138298",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-25T21:31:29+00:00",
    "last_checked": null
   },
   {
@@ -2388,6 +2463,21 @@
    "last_checked": null
   },
   {
+   "slug": "lost.geographers",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-25T10:42:19+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "marketingngrowth",
    "name": null,
    "status": "pending",
@@ -2475,6 +2565,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-21T13:10:38+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "pypcom",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-25T21:31:29+00:00",
    "last_checked": null
   },
   {
