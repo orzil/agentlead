@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26T09:19:58+00:00",
- "count": 191,
+ "generated": "2026-12-26T20:40:54+00:00",
+ "count": 200,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -675,6 +675,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-23T01:32:53+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "2072567003027959",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T17:08:14+00:00",
    "last_checked": null
   },
   {
@@ -1608,6 +1623,21 @@
    "last_checked": null
   },
   {
+   "slug": "624553443131849",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T10:07:23+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "629437286313102",
    "name": null,
    "status": "pending",
@@ -1863,6 +1893,21 @@
    "last_checked": null
   },
   {
+   "slug": "7925788827506545",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T11:54:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "792930267460454",
    "name": null,
    "status": "pending",
@@ -1890,6 +1935,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T19:55:28+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "846637957931870",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T17:08:14+00:00",
    "last_checked": null
   },
   {
@@ -2058,6 +2118,21 @@
    "last_checked": null
   },
   {
+   "slug": "IIT.Freshers.15",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T11:54:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "IMSoftwareEngineer",
    "name": null,
    "status": "pending",
@@ -2148,6 +2223,21 @@
    "last_checked": null
   },
   {
+   "slug": "SoFlJobs",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T17:08:14+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "VacancyAnnouncementBD",
    "name": null,
    "status": "pending",
@@ -2190,6 +2280,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T20:13:59+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "aibuildersph",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T17:08:14+00:00",
    "last_checked": null
   },
   {
@@ -2325,6 +2430,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T11:27:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "developerkaki",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T20:18:11+00:00",
    "last_checked": null
   },
   {
@@ -2655,6 +2775,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-24T07:43:01+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "remote.hybrid.jobs.for.vietnam",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T11:54:47+00:00",
    "last_checked": null
   },
   {
