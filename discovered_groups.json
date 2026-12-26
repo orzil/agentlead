@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26T04:16:44+00:00",
- "count": 190,
+ "generated": "2026-12-26T09:19:58+00:00",
+ "count": 191,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -2040,6 +2040,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T10:55:10+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "GoogleFlutterAndroidGroup",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T07:33:12+00:00",
    "last_checked": null
   },
   {
