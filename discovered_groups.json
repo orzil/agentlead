@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25T21:51:59+00:00",
- "count": 187,
+ "generated": "2026-12-26T02:05:07+00:00",
+ "count": 190,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -420,6 +420,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T09:29:04+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "161616437580654",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T01:31:30+00:00",
    "last_checked": null
   },
   {
@@ -2208,6 +2223,21 @@
    "last_checked": null
   },
   {
+   "slug": "asp.netjobs",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T01:31:30+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "bnpaiprompts",
    "name": null,
    "status": "pending",
@@ -2280,6 +2310,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T11:27:23+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "digitalgenius007",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-26T01:31:30+00:00",
    "last_checked": null
   },
   {
