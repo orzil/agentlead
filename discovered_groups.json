@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27T03:56:49+00:00",
- "count": 206,
+ "generated": "2026-12-27T09:45:30+00:00",
+ "count": 208,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -1395,6 +1395,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T20:13:59+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "480467268809018",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T07:29:08+00:00",
    "last_checked": null
   },
   {
@@ -2925,6 +2940,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T10:19:28+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "somaliprogrammers",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T07:29:08+00:00",
    "last_checked": null
   },
   {
