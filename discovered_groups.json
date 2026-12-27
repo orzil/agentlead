@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27T09:45:30+00:00",
- "count": 208,
+ "generated": "2026-12-27T21:17:38+00:00",
+ "count": 214,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -138,6 +138,21 @@
    "last_checked": null
   },
   {
+   "slug": "1203250850698031",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T17:38:42+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1228828027258672",
    "name": null,
    "status": "pending",
@@ -270,6 +285,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T16:17:47+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "133541049756120",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T10:25:05+00:00",
    "last_checked": null
   },
   {
@@ -420,6 +450,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T09:29:04+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "160290458054861",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T10:25:05+00:00",
    "last_checked": null
   },
   {
@@ -1365,6 +1410,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T23:08:49+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "469131266520886",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T10:25:05+00:00",
    "last_checked": null
   },
   {
@@ -2808,6 +2868,21 @@
    "last_checked": null
   },
   {
+   "slug": "phpcoder",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T17:38:42+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "project.management.israel",
    "name": null,
    "status": "pending",
@@ -2925,6 +3000,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-27T01:03:10+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "software.dev.ph",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T10:25:05+00:00",
    "last_checked": null
   },
   {
