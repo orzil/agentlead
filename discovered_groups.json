@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27T00:07:30+00:00",
- "count": 200,
+ "generated": "2026-12-27T03:56:49+00:00",
+ "count": 206,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -555,6 +555,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-21T13:10:38+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1742889560356398",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T02:49:53+00:00",
    "last_checked": null
   },
   {
@@ -2283,6 +2298,21 @@
    "last_checked": null
   },
   {
+   "slug": "aiautomationsforbusiness",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T01:03:10+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "aibuildersph",
    "name": null,
    "status": "pending",
@@ -2553,6 +2583,21 @@
    "last_checked": null
   },
   {
+   "slug": "freelancersfrompak",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T02:49:53+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "freelancesyria",
    "name": null,
    "status": "pending",
@@ -2565,6 +2610,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-24T10:43:24+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "generativeaiandagenticaicommunity",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T01:03:10+00:00",
    "last_checked": null
   },
   {
@@ -2838,6 +2898,21 @@
    "last_checked": null
   },
   {
+   "slug": "smallbusinessesaregrowing",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T01:03:10+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "software.devopers.jobs",
    "name": null,
    "status": "pending",
@@ -2985,6 +3060,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-20T09:29:04+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "wordpress.israel.open",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-27T02:49:53+00:00",
    "last_checked": null
   },
   {
