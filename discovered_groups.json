@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28T04:23:23+00:00",
- "count": 221,
+ "generated": "2026-12-28T10:45:17+00:00",
+ "count": 226,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -330,6 +330,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T10:55:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1446487525659236",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T08:33:54+00:00",
    "last_checked": null
   },
   {
@@ -1338,6 +1353,21 @@
    "last_checked": null
   },
   {
+   "slug": "423980376358408",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T08:33:54+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "4335121609874173",
    "name": null,
    "status": "pending",
@@ -2343,6 +2373,21 @@
    "last_checked": null
   },
   {
+   "slug": "PythonMLAIDL",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T08:33:54+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "Rahitv62942",
    "name": null,
    "status": "pending",
@@ -3003,6 +3048,21 @@
    "last_checked": null
   },
   {
+   "slug": "qajob",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T08:33:54+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "react.native.community",
    "name": null,
    "status": "pending",
@@ -3315,6 +3375,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-17T09:56:33+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "workfromhomeisrael1",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T08:33:54+00:00",
    "last_checked": null
   }
  ]
