@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-29T10:21:12+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-29T22:36:44+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -75,7 +75,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (233)
+## Not yet probed (245)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -312,3 +312,15 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `virtualassistantcommunityph` (found via leads_db)
 - `claudecommunity` (found via leads_db)
 - `2045714238815121` (found via leads_db)
+- `pssmf` (found via leads_db)
+- `1434192021161150` (found via leads_db)
+- `502358520410866` (found via leads_db)
+- `vibecodingforbeginners` (found via leads_db)
+- `505061546319599` (found via leads_db)
+- `agenticly` (found via leads_db)
+- `1390724241690012` (found via leads_db)
+- `1559947325325863` (found via leads_db)
+- `382725476048708` (found via leads_db)
+- `609641652802760` (found via leads_db)
+- `1075132295870219` (found via leads_db)
+- `ineedadesigner` (found via leads_db)
