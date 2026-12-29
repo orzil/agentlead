@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28T10:45:17+00:00",
- "count": 226,
+ "generated": "2026-12-29T00:52:40+00:00",
+ "count": 235,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -273,6 +273,21 @@
    "last_checked": null
   },
   {
+   "slug": "1311913152868251",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T11:43:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "132728896890594",
    "name": null,
    "status": "pending",
@@ -315,6 +330,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-23T10:05:53+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1410697268942643",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T11:43:47+00:00",
    "last_checked": null
   },
   {
@@ -390,6 +420,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-22T12:51:05+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1496493847457241",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T11:43:47+00:00",
    "last_checked": null
   },
   {
@@ -843,7 +888,7 @@
    "last_checked": null
   },
   {
-   "slug": "220623222829761",
+   "slug": "217943755213924",
    "name": null,
    "status": "pending",
    "relevance": 0,
@@ -854,8 +899,23 @@
    "posts_seen": 0,
    "gate_passed": 0,
    "scrapes": 0,
-   "first_seen": "2026-12-16T08:26:40+00:00",
+   "first_seen": "2026-12-28T11:43:47+00:00",
    "last_checked": null
+  },
+  {
+   "slug": "220623222829761",
+   "name": "Log into Facebook",
+   "status": "private",
+   "relevance": 0,
+   "region": "GLOBAL",
+   "found_via": "leads_db",
+   "activity": "posts=0 recent=0",
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-16T08:26:40+00:00",
+   "last_checked": "2026-12-28T12:04:02+00:00"
   },
   {
    "slug": "2354904998044132",
@@ -2223,6 +2283,21 @@
    "last_checked": null
   },
   {
+   "slug": "DRUSHIMSALES",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T11:43:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "DigitalJobsBoard",
    "name": null,
    "status": "pending",
@@ -2314,18 +2389,18 @@
   },
   {
    "slug": "ITRecruitmentPhilippines",
-   "name": null,
-   "status": "pending",
+   "name": "Log into Facebook",
+   "status": "private",
    "relevance": 0,
-   "region": null,
+   "region": "GLOBAL",
    "found_via": "leads_db",
-   "activity": null,
+   "activity": "posts=0 recent=0",
    "in_rotation": 0,
    "posts_seen": 0,
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T08:26:40+00:00",
-   "last_checked": null
+   "last_checked": "2026-12-28T12:03:35+00:00"
   },
   {
    "slug": "MATLABandSIMULINK",
@@ -2400,6 +2475,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-28T03:07:15+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "SGRAPHICDESIGNONLINE",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T11:43:47+00:00",
    "last_checked": null
   },
   {
@@ -2613,6 +2703,21 @@
    "last_checked": null
   },
   {
+   "slug": "claudecommunity",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-29T00:47:11+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "claudeph",
    "name": null,
    "status": "pending",
@@ -2674,18 +2779,18 @@
   },
   {
    "slug": "dotnetdevelopers",
-   "name": null,
-   "status": "pending",
+   "name": "Log into Facebook",
+   "status": "private",
    "relevance": 0,
-   "region": null,
+   "region": "GLOBAL",
    "found_via": "leads_db",
-   "activity": null,
+   "activity": "posts=0 recent=0",
    "in_rotation": 0,
    "posts_seen": 0,
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T09:45:12+00:00",
-   "last_checked": null
+   "last_checked": "2026-12-28T12:04:30+00:00"
   },
   {
    "slug": "drusim.ksafim",
@@ -3048,6 +3153,21 @@
    "last_checked": null
   },
   {
+   "slug": "qablog",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-28T11:43:47+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "qajob",
    "name": null,
    "status": "pending",
@@ -3330,6 +3450,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T10:19:28+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "virtualassistantcommunityph",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-29T00:47:11+00:00",
    "last_checked": null
   },
   {

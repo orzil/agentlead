@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-28T10:45:17+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-29T00:52:40+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -26,15 +26,25 @@ it over IMAP. This is the ban-proof channel and it scales to unlimited groups.
 | 1 | IL | מפתחים בשביל אחוזים | https://www.facebook.com/groups/1644220639231386/ |
 | 1 | IL | עבודה למפתחי אינטרנט (Web Devs IL) | https://www.facebook.com/groups/111444215533299/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/developersmeetstartups/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/1271378943826323/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/chatbotjobs/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/makeautomation/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/nodemation/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/2133987156657804/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/Founder.CEOs/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/foundersspace/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/aibusinesstools/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/aiautomationagency.aaa/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/3501761776707095/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/ComputerVisionGroup/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/remotestartupjobs/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/inventivehub/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/556739801135588/ |
 | 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/361717460552082/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/findyourcofounder/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/ITRecruitmentPhilippines/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/220623222829761/ |
+| 0 | GLOBAL | Log into Facebook | https://www.facebook.com/groups/dotnetdevelopers/ |
 
 ## Scraped automatically (public, 22)
 
@@ -65,19 +75,10 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (233)
+## Not yet probed (232)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
-- `ComputerVisionGroup` (found via config)
-- `findyourcofounder` (found via config)
-- `Founder.CEOs` (found via config)
-- `foundersspace` (found via config)
-- `inventivehub` (found via config)
-- `remotestartupjobs` (found via config)
-- `ITRecruitmentPhilippines` (found via leads_db)
-- `220623222829761` (found via leads_db)
-- `dotnetdevelopers` (found via leads_db)
 - `claudeaicommunity` (found via leads_db)
 - `vibecodinglife` (found via leads_db)
 - `1967905846766337` (found via leads_db)
@@ -301,4 +302,12 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `qajob` (found via leads_db)
 - `423980376358408` (found via leads_db)
 - `1446487525659236` (found via leads_db)
-- `1271378943826323` (found via config)
+- `DRUSHIMSALES` (found via leads_db)
+- `217943755213924` (found via leads_db)
+- `SGRAPHICDESIGNONLINE` (found via leads_db)
+- `1311913152868251` (found via leads_db)
+- `1410697268942643` (found via leads_db)
+- `qablog` (found via leads_db)
+- `1496493847457241` (found via leads_db)
+- `virtualassistantcommunityph` (found via leads_db)
+- `claudecommunity` (found via leads_db)
