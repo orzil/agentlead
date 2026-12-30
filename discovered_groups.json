@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T10:12:55+00:00",
- "count": 251,
+ "generated": "2026-12-30T22:41:34+00:00",
+ "count": 259,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -105,6 +105,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-29T19:10:06+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1099698603777663",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T10:54:18+00:00",
    "last_checked": null
   },
   {
@@ -1488,6 +1503,21 @@
    "last_checked": null
   },
   {
+   "slug": "3989249071208661",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T10:54:18+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "410937069238237",
    "name": null,
    "status": "pending",
@@ -1575,6 +1605,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T10:55:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "4397799500294232",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T22:21:53+00:00",
    "last_checked": null
   },
   {
@@ -1800,6 +1845,36 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-24T17:54:44+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "554754680575159",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T22:21:53+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "555018647134607",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T22:21:53+00:00",
    "last_checked": null
   },
   {
@@ -2448,6 +2523,21 @@
    "last_checked": null
   },
   {
+   "slug": "BuckinghamRecommends",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T22:21:53+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "DRUSHIMSALES",
    "name": null,
    "status": "pending",
@@ -2808,6 +2898,21 @@
    "last_checked": null
   },
   {
+   "slug": "appdeveloperworld",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T22:21:53+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "asp.netjobs",
    "name": null,
    "status": "pending",
@@ -3015,6 +3120,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T16:14:02+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "findwebdeveloperbd",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T18:38:49+00:00",
    "last_checked": null
   },
   {
