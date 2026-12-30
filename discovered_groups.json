@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T04:40:28+00:00",
- "count": 249,
+ "generated": "2026-12-30T10:12:55+00:00",
+ "count": 251,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -2373,6 +2373,21 @@
    "last_checked": null
   },
   {
+   "slug": "969355417390987",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T08:12:54+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "980298767865372",
    "name": null,
    "status": "pending",
@@ -2805,6 +2820,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-26T01:31:30+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "avodot",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-30T08:12:54+00:00",
    "last_checked": null
   },
   {
