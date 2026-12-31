@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T03:07:21+00:00",
- "count": 262,
+ "generated": "2026-12-31T04:45:47+00:00",
+ "count": 266,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -720,6 +720,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-25T21:31:29+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1679033762172679",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T03:52:30+00:00",
    "last_checked": null
   },
   {
@@ -2538,6 +2553,21 @@
    "last_checked": null
   },
   {
+   "slug": "AIschool",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T03:52:30+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "AppDevelopersBd",
    "name": null,
    "status": "pending",
@@ -2973,6 +3003,21 @@
    "last_checked": null
   },
   {
+   "slug": "automationcommunity.bd",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T03:52:30+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "avodot",
    "name": null,
    "status": "pending",
@@ -3285,6 +3330,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-24T07:43:01+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "gohighleveljobs",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T03:52:30+00:00",
    "last_checked": null
   },
   {
