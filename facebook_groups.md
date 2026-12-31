@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2026-12-31T10:04:40+00:00 by `discover_fb_groups.py`.*
+*Generated 2026-12-31T22:30:58+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -75,7 +75,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (267)
+## Not yet probed (283)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -346,3 +346,19 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `Software.Developers.Israel` (found via leads_db)
 - `1942419502675158` (found via leads_db)
 - `645409222247058` (found via leads_db)
+- `863405793773506` (found via leads_db)
+- `141731599757253` (found via leads_db)
+- `eujobs4il` (found via leads_db)
+- `workfromhomenospam` (found via leads_db)
+- `1742256996048310` (found via leads_db)
+- `265893208051540` (found via leads_db)
+- `685365692058233` (found via leads_db)
+- `jobsinisraelellers` (found via leads_db)
+- `digitalmarketingjobsil` (found via leads_db)
+- `363712861430957` (found via leads_db)
+- `2249498416` (found via leads_db)
+- `3409270045956988` (found via leads_db)
+- `1606735556215678` (found via leads_db)
+- `174667083116391` (found via leads_db)
+- `402509973260699` (found via leads_db)
+- `1711242029529166` (found via leads_db)

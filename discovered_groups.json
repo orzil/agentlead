@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T10:04:40+00:00",
- "count": 270,
+ "generated": "2026-12-31T22:30:58+00:00",
+ "count": 286,
  "groups": [
   {
    "slug": "1025166646935100",
@@ -408,6 +408,21 @@
    "last_checked": null
   },
   {
+   "slug": "141731599757253",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T11:09:29+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1434192021161150",
    "name": null,
    "status": "pending",
@@ -618,6 +633,21 @@
    "last_checked": null
   },
   {
+   "slug": "1606735556215678",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T18:53:33+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "161616437580654",
    "name": null,
    "status": "pending",
@@ -783,6 +813,36 @@
    "last_checked": null
   },
   {
+   "slug": "1711242029529166",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T22:02:22+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1742256996048310",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T11:09:29+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1742889560356398",
    "name": null,
    "status": "pending",
@@ -795,6 +855,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-27T02:49:53+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "174667083116391",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T18:53:33+00:00",
    "last_checked": null
   },
   {
@@ -1068,6 +1143,21 @@
    "last_checked": "2026-12-28T12:04:02+00:00"
   },
   {
+   "slug": "2249498416",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T18:53:33+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "2354904998044132",
    "name": null,
    "status": "pending",
@@ -1200,6 +1290,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T00:37:17+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "265893208051540",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T11:09:29+00:00",
    "last_checked": null
   },
   {
@@ -1413,6 +1518,21 @@
    "last_checked": null
   },
   {
+   "slug": "3409270045956988",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T18:53:33+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "342043664298173",
    "name": null,
    "status": "pending",
@@ -1455,6 +1575,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T09:20:53+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "363712861430957",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T18:53:33+00:00",
    "last_checked": null
   },
   {
@@ -1575,6 +1710,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-30T10:54:18+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "402509973260699",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T22:02:22+00:00",
    "last_checked": null
   },
   {
@@ -2253,6 +2403,21 @@
    "last_checked": null
   },
   {
+   "slug": "685365692058233",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T11:09:29+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "693522324528823",
    "name": null,
    "status": "pending",
@@ -2490,6 +2655,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-26T17:08:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "863405793773506",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T11:09:29+00:00",
    "last_checked": null
   },
   {
@@ -3213,6 +3393,21 @@
    "last_checked": null
   },
   {
+   "slug": "digitalmarketingjobsil",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T13:25:24+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "directvahiring",
    "name": null,
    "status": "pending",
@@ -3270,6 +3465,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-16T16:14:02+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "eujobs4il",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T11:09:29+00:00",
    "last_checked": null
   },
   {
@@ -3510,6 +3720,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-28T03:07:15+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "jobsinisraelellers",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T11:09:29+00:00",
    "last_checked": null
   },
   {
@@ -4050,6 +4275,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-28T08:33:54+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "workfromhomenospam",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2026-12-31T11:09:29+00:00",
    "last_checked": null
   }
  ]
