@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2027-01-01T10:35:44+00:00 by `discover_fb_groups.py`.*
+*Generated 2027-01-01T22:36:53+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -75,7 +75,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (285)
+## Not yet probed (293)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -364,3 +364,11 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `1711242029529166` (found via leads_db)
 - `flutter.dev.community` (found via leads_db)
 - `1010144649026816` (found via leads_db)
+- `3042291352651679` (found via leads_db)
+- `616469398883520` (found via leads_db)
+- `266707590808` (found via leads_db)
+- `3233125866750875` (found via leads_db)
+- `1045721936572751` (found via leads_db)
+- `ITRecruitmentPHJobOpportunity` (found via leads_db)
+- `ITProfessionalsIND` (found via leads_db)
+- `144343989338049` (found via leads_db)

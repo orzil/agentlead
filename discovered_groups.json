@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T10:35:44+00:00",
- "count": 288,
+ "generated": "2027-01-01T22:36:53+00:00",
+ "count": 296,
  "groups": [
   {
    "slug": "1010144649026816",
@@ -60,6 +60,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T10:55:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "1045721936572751",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-01T19:03:14+00:00",
    "last_checked": null
   },
   {
@@ -465,6 +480,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-19T10:55:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "144343989338049",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-01T22:25:00+00:00",
    "last_checked": null
   },
   {
@@ -1323,6 +1353,21 @@
    "last_checked": null
   },
   {
+   "slug": "266707590808",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-01T13:53:03+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "267330199599984",
    "name": null,
    "status": "pending",
@@ -1458,6 +1503,21 @@
    "last_checked": null
   },
   {
+   "slug": "3042291352651679",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-01T11:10:38+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "317363215121384",
    "name": null,
    "status": "pending",
@@ -1500,6 +1560,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-23T01:32:53+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "3233125866750875",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-01T13:53:03+00:00",
    "last_checked": null
   },
   {
@@ -2298,6 +2373,21 @@
    "last_checked": null
   },
   {
+   "slug": "616469398883520",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-01T13:53:03+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "624553443131849",
    "name": null,
    "status": "pending",
@@ -2955,6 +3045,36 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-22T04:03:30+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "ITProfessionalsIND",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-01T19:03:14+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "ITRecruitmentPHJobOpportunity",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-01T19:03:14+00:00",
    "last_checked": null
   },
   {
