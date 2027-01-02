@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T22:36:53+00:00",
- "count": 296,
+ "generated": "2027-01-02T02:56:23+00:00",
+ "count": 297,
  "groups": [
   {
    "slug": "1010144649026816",
@@ -3615,6 +3615,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-31T11:09:29+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "extrajob9",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-02T02:09:26+00:00",
    "last_checked": null
   },
   {
