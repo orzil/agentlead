@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-02T04:35:11+00:00",
- "count": 299,
+ "generated": "2027-01-02T09:50:45+00:00",
+ "count": 302,
  "groups": [
   {
    "slug": "1010144649026816",
@@ -1023,6 +1023,21 @@
    "last_checked": null
   },
   {
+   "slug": "199102517230857",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-02T07:57:32+00:00",
+   "last_checked": null
+  },
+  {
    "slug": "1994663707435322",
    "name": null,
    "status": "pending",
@@ -1335,6 +1350,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-18T06:48:17+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "260007447375870",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-02T07:57:32+00:00",
    "last_checked": null
   },
   {
@@ -2145,6 +2175,21 @@
    "gate_passed": 0,
    "scrapes": 0,
    "first_seen": "2026-12-24T03:25:15+00:00",
+   "last_checked": null
+  },
+  {
+   "slug": "524502131324052",
+   "name": null,
+   "status": "pending",
+   "relevance": 0,
+   "region": null,
+   "found_via": "leads_db",
+   "activity": null,
+   "in_rotation": 0,
+   "posts_seen": 0,
+   "gate_passed": 0,
+   "scrapes": 0,
+   "first_seen": "2027-01-02T07:57:32+00:00",
    "last_checked": null
   },
   {

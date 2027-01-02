@@ -1,6 +1,6 @@
 # Facebook groups
 
-*Generated 2027-01-02T04:35:11+00:00 by `discover_fb_groups.py`.*
+*Generated 2027-01-02T09:50:45+00:00 by `discover_fb_groups.py`.*
 
 ## Join these by hand (private groups)
 
@@ -75,7 +75,7 @@ No action needed — the logged-out scraper reads these on GitHub's IPs.
 | 1 | IL | משרות פרילאנסר/שכיר בRemote | yes |
 | 0 | GLOBAL | UK Software Developers Group | yes |
 
-## Not yet probed (296)
+## Not yet probed (299)
 
 Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 
@@ -375,3 +375,6 @@ Run `discover_fb_groups.py --probe` **in the cloud** to classify these.
 - `extrajob9` (found via leads_db)
 - `219163168148764` (found via leads_db)
 - `LeanStartupCircleEgypt` (found via leads_db)
+- `199102517230857` (found via leads_db)
+- `524502131324052` (found via leads_db)
+- `260007447375870` (found via leads_db)
